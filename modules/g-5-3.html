@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Divergence and Curl of B · Electromagnetic Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/units.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Electromagnetic Theory</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">Syllabus</a><a href="../modules/module-1.html">Module 1</a><a href="../modules/module-2.html" aria-current="page">Module 2</a><a href="../modules/module-3.html">Module 3</a><a href="../modules/module-4.html">Module 4</a><a href="../resources.html">Resources</a></nav>
+  </div>
+</header>
+<main id="main"><noscript><p class="fig-note">The interactive explorers on this page need JavaScript. The text and figures are still available.</p></noscript>
+
+<div class="unit">
+  <p class="crumbs"><a href="module-2.html">Module 2 · Magnetostatics</a> › The Divergence and Curl of B</p>
+  <h1>The Divergence and Curl of B</h1>
+  <p class="lede">Unlike the electric field, the magnetic field has a curl. Ampère’s law captures that curl, and together with the absence of magnetic monopoles it completes the set of equations for magnetostatics.</p>
+  <div class="meta"><span>Unit 2.2 and 2.3</span><span>Griffiths §5.3</span><span><a href="../about.html#co3">CO 3</a>, <a href="../about.html#co4">CO 4</a></span></div>
+  
+  <div class="goals"><h2>Syllabus coverage</h2><p><strong>Unit 2.2 Biot–Savart law and Ampère’s law.</strong> Biot–Savart law, Magnetic field of steady current, Divergence of B, Straight line currents, Ampère’s law.</p><p><strong>Unit 2.3 Applications of Ampère’s law.</strong> Long straight current, Solenoid. Comparison of magnetostatics and electrostatics. Magnetic vector potential. Magnetostatic boundary conditions.</p>
+    <h2>By the end of this lesson you should be able to</h2><ul><li>State \(\nabla\cdot\vec B=0\) and \(\nabla\times\vec B=\mu_0\vec J\) and interpret them.</li><li>Use Ampère’s law for an infinite wire, a sheet, a solenoid and a toroid.</li><li>Compare magnetostatics with electrostatics.</li></ul></div>
+  
+
+<section id="straight">
+  <h2>5.3.1 Straight-line currents</h2>
+  <p>The field of an infinite straight wire, <span>\(B = \mu_0 I/2\pi s\)</span>, circles around the wire. Its line integral around a circle of radius s is</p>
+  <p>\[ \oint \vec{B}\cdot d\vec{l} = \frac{\mu_0 I}{2\pi s}\cdot 2\pi s = \mu_0 I \]</p>
+  <p>The answer does not depend on s, because B falls off exactly as the circumference grows. Any loop around the wire gives the same result, and a loop that encloses no current gives zero. For a bundle of wires, each one piercing the loop contributes <span>\(\mu_0 I\)</span>, and the total is</p>
+  <p>\[ \oint \vec{B}\cdot d\vec{l} = \mu_0 I_{\text{enc}} \]</p>
+  <p>Stokes’ theorem then turns this into <span>\(\nabla\times\vec{B} = \mu_0\vec{J}\)</span>. That result was obtained only for straight wires, which cannot build every current configuration, so the general derivation follows in the next subsection.</p>
+
+  <div class="panel">
+    <canvas id="amp" class="fig" style="height:auto;aspect-ratio:1;max-height:320px" aria-label="Three long wires piercing a circular Amperian loop"></canvas>
+    <div class="legend"><span class="pos">wire carrying current out of the page</span><span class="neg">wire carrying current into the page</span><span class="ink">Amperian loop</span></div>
+    <div class="row"><label for="aI1">I₁ (wire A)</label><input type="range" id="aI1" min="-2" max="2" step="0.1" value="1"><output id="aI1v" for="aI1"></output></div>
+    <div class="row"><label for="aI2">I₂ (wire B)</label><input type="range" id="aI2" min="-2" max="2" step="0.1" value="-1.5"><output id="aI2v" for="aI2"></output></div>
+    <div class="row"><label for="aI3">I₃ (wire C)</label><input type="range" id="aI3" min="-2" max="2" step="0.1" value="0.5"><output id="aI3v" for="aI3"></output></div>
+    <div class="row"><label for="as">loop radius s</label><input type="range" id="as" min="0.2" max="2.5" step="0.05" value="1.3"><output id="asv" for="as"></output></div>
+    <div id="ampOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">Units: μ₀ = 1. Each wire has the field I/(2πr) circulating around it, and the line integral around the loop is computed by summing over the field of all three wires. Wires outside the loop contribute zero net circulation.</p>
+</section>
+
+<section id="divcurl">
+  <h2>5.3.2 The divergence and curl of B</h2>
+  <p>Start from the Biot-Savart law for a volume current, <span>\(\vec{B} = \frac{\mu_0}{4\pi}\int \vec{J}(\vec{r}\,')\times\hat{\gamma}/\gamma^2\,d\tau'\)</span>. Taking the divergence and using a product rule, the first term is proportional to <span>\(\nabla\times\vec{J} = 0\)</span>, since J does not depend on the field coordinates, and the second term is proportional to <span>\(\nabla\times(\hat{\gamma}/\gamma^2) = 0\)</span>. So</p>
+  <p>\[ \nabla\cdot\vec{B} = 0 \]</p>
+  <p>This is the statement that there are no magnetic monopoles. Field lines of B never begin or end, and they close on themselves or run to infinity.</p>
+  <p>Taking the curl produces the delta function identity <span>\(\nabla\cdot(\hat{\gamma}/\gamma^2) = 4\pi\delta^3(\vec{\gamma})\)</span>. The steady-current condition <span>\(\nabla\cdot\vec{J}=0\)</span> then ensures that the surface term from integration by parts vanishes, and the result is</p>
+  <p>\[ \nabla\times\vec{B} = \mu_0\vec{J} \]</p>
+  <p>This is Ampère’s law in differential form. In integral form, <span>\(\oint\vec{B}\cdot d\vec{l} = \mu_0 I_{\text{enc}}\)</span>, which is the law we checked numerically above.</p>
+  <details>
+    <summary>Where the steady-current condition enters</summary>
+    <p>The curl of B is built from a term that is a divergence of J multiplied by a gradient, and the steady-current condition removes that term. Without it, the magnetic curl would acquire an extra piece involving the time derivative of the electric field. That extra piece is exactly the displacement current that Maxwell later added to Ampère’s law, which is beyond magnetostatics.</p>
+  </details>
+</section>
+
+<section id="ampere">
+  <figure class="sfig"><svg viewBox="0 0 640 250" role="img" aria-label="Field-line maps for three symmetric currents: a long straight wire, an ideal solenoid and a toroid."><defs><marker id="ai106" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa106" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><circle cx="110" cy="115" r="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><circle cx="110" cy="115" r="1.5" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="110" cy="115" r="25" fill="none" style="stroke:var(--accent)" stroke-width="1.6"/><path d="M102,90 l10,-4 v8z" style="fill:var(--accent)"/><path d="M118,140 l-10,-4 v8z" style="fill:var(--accent)"/><circle cx="110" cy="115" r="45" fill="none" style="stroke:var(--accent)" stroke-width="1.6"/><path d="M102,70 l10,-4 v8z" style="fill:var(--accent)"/><path d="M118,160 l-10,-4 v8z" style="fill:var(--accent)"/><circle cx="110" cy="115" r="65" fill="none" style="stroke:var(--accent)" stroke-width="1.6"/><path d="M102,50 l10,-4 v8z" style="fill:var(--accent)"/><path d="M118,180 l-10,-4 v8z" style="fill:var(--accent)"/><circle cx="110" cy="115" r="85" fill="none" style="stroke:var(--accent)" stroke-width="1.6"/><path d="M102,30 l10,-4 v8z" style="fill:var(--accent)"/><path d="M118,200 l-10,-4 v8z" style="fill:var(--accent)"/><text x="110" y="235" text-anchor="middle" font-size="13" fill="currentColor">wire (I out of page): circles</text><rect x="230" y="75" width="180" height="80" fill="none" style="stroke:currentColor" stroke-width="1.6"/><circle cx="250" cy="75" r="5" fill="var(--paper)" style="stroke:currentColor" stroke-width="1.6"/><circle cx="250" cy="75" r="1.4" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="250" cy="155" r="5" fill="var(--paper)" style="stroke:currentColor" stroke-width="1.6"/><line x1="246.5" y1="151.5" x2="253.5" y2="158.5" style="stroke:currentColor" stroke-width="1.2"/><line x1="253.5" y1="151.5" x2="246.5" y2="158.5" style="stroke:currentColor" stroke-width="1.2"/><circle cx="290" cy="75" r="5" fill="var(--paper)" style="stroke:currentColor" stroke-width="1.6"/><circle cx="290" cy="75" r="1.4" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="290" cy="155" r="5" fill="var(--paper)" style="stroke:currentColor" stroke-width="1.6"/><line x1="286.5" y1="151.5" x2="293.5" y2="158.5" style="stroke:currentColor" stroke-width="1.2"/><line x1="293.5" y1="151.5" x2="286.5" y2="158.5" style="stroke:currentColor" stroke-width="1.2"/><circle cx="330" cy="75" r="5" fill="var(--paper)" style="stroke:currentColor" stroke-width="1.6"/><circle cx="330" cy="75" r="1.4" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="330" cy="155" r="5" fill="var(--paper)" style="stroke:currentColor" stroke-width="1.6"/><line x1="326.5" y1="151.5" x2="333.5" y2="158.5" style="stroke:currentColor" stroke-width="1.2"/><line x1="333.5" y1="151.5" x2="326.5" y2="158.5" style="stroke:currentColor" stroke-width="1.2"/><circle cx="370" cy="75" r="5" fill="var(--paper)" style="stroke:currentColor" stroke-width="1.6"/><circle cx="370" cy="75" r="1.4" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="370" cy="155" r="5" fill="var(--paper)" style="stroke:currentColor" stroke-width="1.6"/><line x1="366.5" y1="151.5" x2="373.5" y2="158.5" style="stroke:currentColor" stroke-width="1.2"/><line x1="373.5" y1="151.5" x2="366.5" y2="158.5" style="stroke:currentColor" stroke-width="1.2"/><circle cx="410" cy="75" r="5" fill="var(--paper)" style="stroke:currentColor" stroke-width="1.6"/><circle cx="410" cy="75" r="1.4" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="410" cy="155" r="5" fill="var(--paper)" style="stroke:currentColor" stroke-width="1.6"/><line x1="406.5" y1="151.5" x2="413.5" y2="158.5" style="stroke:currentColor" stroke-width="1.2"/><line x1="413.5" y1="151.5" x2="406.5" y2="158.5" style="stroke:currentColor" stroke-width="1.2"/><line x1="245" y1="95" x2="395" y2="95" style="stroke:var(--accent)" stroke-width="1.5" marker-end="url(#aa106)"/><line x1="245" y1="115" x2="395" y2="115" style="stroke:var(--accent)" stroke-width="1.5" marker-end="url(#aa106)"/><line x1="245" y1="135" x2="395" y2="135" style="stroke:var(--accent)" stroke-width="1.5" marker-end="url(#aa106)"/><text x="320" y="200" text-anchor="middle" font-size="12" fill="currentColor">B ≈ 0 outside</text><text x="320" y="235" text-anchor="middle" font-size="13" fill="currentColor">solenoid: uniform inside</text><circle cx="530" cy="115" r="85" fill="none" style="stroke:currentColor" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="530" cy="115" r="40" fill="none" style="stroke:currentColor" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="530" cy="115" r="62" fill="none" style="stroke:var(--accent)" stroke-width="1.6"/><path d="M522,53 l10,-4 v8z" style="fill:var(--accent)"/><path d="M538,177 l-10,-4 v8z" style="fill:var(--accent)"/><text x="530" y="235" text-anchor="middle" font-size="13" fill="currentColor">toroid: B only inside the coil</text></svg><figcaption>Field-line maps for three symmetric currents: a long straight wire, an ideal solenoid and a toroid.</figcaption></figure>
+<h2>5.3.3 Ampère’s law</h2>
+  <p>Ampère’s law can be used like Gauss’s law. When symmetry lets you pull B out of the line integral, it gives the magnitude directly. The direction of the integration and the direction of positive current are fixed by the right-hand rule. Curl the fingers of your right hand along the path, and your thumb gives the positive current direction.</p>
+
+  <div class="example">
+    <p class="tag">Example 5.7</p>
+    <p class="question">Find the field a distance s from a long straight wire carrying current I, this time with Ampère’s law.</p>
+    <p>By symmetry, B is circumferential and constant in magnitude around a circle of radius s centred on the wire. Then <span>\(B\cdot 2\pi s = \mu_0 I\)</span>, so <span>\(B = \mu_0 I/2\pi s\)</span>. This is the same answer as the Biot-Savart calculation, with much less work.</p>
+  </div>
+
+  <div class="example">
+    <p class="tag">Example 5.8</p>
+    <p class="question">Find the field of an infinite uniform surface current <span>\(\vec{K} = K\hat{x}\)</span> flowing over the xy plane.</p>
+    <p>B has no x or z component, so it points along y. It points one way above the plane and the opposite way below. A rectangular Amperian loop straddling the plane has two sides of length l carrying field B, so <span>\(2Bl = \mu_0 K l\)</span>, giving</p>
+    <p>\[ \vec{B} = \begin{cases} +\dfrac{\mu_0 K}{2}\hat{y}, & z < 0 \\[6pt] -\dfrac{\mu_0 K}{2}\hat{y}, & z > 0 \end{cases} \]</p>
+    <p>The field has constant magnitude, like the electric field of a uniform surface charge. The plot below shows the sign flip across the sheet.</p>
+
+    <div class="panel">
+      <canvas id="plane" class="fig" style="height:200px" aria-label="Magnetic field of an infinite current sheet against height"></canvas>
+      <div class="legend"><span class="ink">B_y(z)</span></div>
+      <div class="row"><label for="pK">surface current K</label><input type="range" id="pK" min="0.2" max="2" step="0.1" value="1"><output id="pKv" for="pK"></output></div>
+      <div id="planeOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </div>
+
+  <div class="example">
+    <p class="tag">Example 5.9</p>
+    <p class="question">Find the field of a very long solenoid with n closely wound turns per unit length and current I.</p>
+    <p>Symmetry forces B to be parallel to the axis, and the field outside vanishes: a loop lying entirely outside encloses no current, so the field at its two sides is equal, and it must be zero far away. A loop half inside and half outside encloses <span>\(nIL\)</span> of current, so <span>\(BL = \mu_0 nIL\)</span>. The field is uniform inside:</p>
+    <p>\[ \vec{B} = \begin{cases} \mu_0 n I\,\hat{z}, & \text{inside} \\ 0, & \text{outside} \end{cases} \]</p>
+    <p>A solenoid is to magnetostatics what the parallel-plate capacitor is to electrostatics: a simple device for producing a strong uniform field. The plot below shows the field against radius.</p>
+
+    <div class="panel">
+      <canvas id="sol" class="fig" style="height:200px" aria-label="Solenoid field against radius, uniform inside and zero outside"></canvas>
+      <div class="legend"><span class="ink">B(s), μ₀ = 1</span></div>
+      <div class="row"><label for="sn">turns per length n</label><input type="range" id="sn" min="1" max="10" step="0.5" value="4"><output id="snv" for="sn"></output></div>
+      <div class="row"><label for="sI">current I</label><input type="range" id="sI" min="0.2" max="3" step="0.1" value="1"><output id="sIv" for="sI"></output></div>
+      <div class="row"><label for="sR">solenoid radius R</label><input type="range" id="sR" min="0.3" max="2" step="0.05" value="1"><output id="sRv" for="sR"></output></div>
+      <div id="solOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </div>
+
+  <div class="example">
+    <p class="tag">Example 5.10</p>
+    <p class="question">A toroidal coil has N turns carrying current I and a cross section between inner radius a and outer radius b. Find the field.</p>
+    <p>Each turn is a plane loop, so B is circumferential, pointing along <span>\(\hat{\phi}\)</span>, and its magnitude is constant on a circle of radius s about the axis. Ampère’s law around that circle encloses all N turns inside the coil and none outside:</p>
+    <p>\[ \vec{B} = \begin{cases} \dfrac{\mu_0 N I}{2\pi s}\,\hat{\phi}, & a < s < b \\[8pt] 0, & \text{outside the coil} \end{cases} \]</p>
+    <p>Only the circumferential direction and the symmetry are needed, and the cross section can have any shape as long as it is the same all the way round.</p>
+
+    <div class="panel">
+      <canvas id="tor" class="fig" style="height:200px" aria-label="Toroid field against radius, nonzero only between the inner and outer radii"></canvas>
+      <div class="legend"><span class="ink">B(s), μ₀ = 1</span></div>
+      <div class="row"><label for="tN">turns N</label><input type="range" id="tN" min="10" max="200" step="5" value="60"><output id="tNv" for="tN"></output></div>
+      <div class="row"><label for="tI">current I</label><input type="range" id="tI" min="0.2" max="3" step="0.1" value="1"><output id="tIv" for="tI"></output></div>
+      <div class="row"><label for="ta">inner radius a</label><input type="range" id="ta" min="0.4" max="1.5" step="0.05" value="1"><output id="tav" for="ta"></output></div>
+      <div class="row"><label for="tb">outer radius b</label><input type="range" id="tb" min="1.6" max="3" step="0.05" value="2.2"><output id="tbv" for="tb"></output></div>
+      <div id="torOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <h2>5.3.4 Comparison of magnetostatics and electrostatics</h2>
+  <p>The two theories have parallel structures, and the table below sets them side by side. Each has a divergence equation and a curl equation, and each is completed by a condition at infinity.</p>
+  <table class="compare">
+    <thead>
+      <tr><th></th><th>Electrostatics</th><th>Magnetostatics</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Divergence</td><td class="mono">∇·E = ρ/ε₀ (Gauss)</td><td class="mono">∇·B = 0 (no monopoles)</td></tr>
+      <tr><td>Curl</td><td class="mono">∇×E = 0 (conservative)</td><td class="mono">∇×B = μ₀J (Ampère)</td></tr>
+      <tr><td>Source</td><td>charge, a point source of E</td><td>current, a circulation source of B</td></tr>
+      <tr><td>Lines of force</td><td>begin on + and end on −</td><td>closed loops, or infinite</td></tr>
+      <tr><td>Force</td><td class="mono">F = Q(E + v×B)</td><td class="mono">F = Q(E + v×B)</td></tr>
+    </tbody>
+  </table>
+  <p>Electric forces are normally far larger than magnetic forces, because the constants ε₀ and μ₀ are very different in size. Magnetic effects show up in practice because the current, and not the charge, is what matters for both production and detection. A neutral wire, with equal and opposite stationary charges, has no electric field, so the magnetic field stands alone.</p>
+</section>
+
+<section id="check">
+  <h2>Check yourself</h2>
+  <div class="quiz">
+    <div class="q" data-why="The divergence of B vanishes because there are no magnetic monopoles, so B has no point sources and its field lines never begin or end.">
+      <p class="stem">What does ∇·B = 0 tell you about magnetic field lines?</p>
+      <button data-ok="0">They always begin on positive magnetic charges.</button>
+      <button data-ok="1">They never begin or end, so they form closed loops or run to infinity.</button>
+      <button data-ok="0">They always point radially away from the source.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="The enclosed current is the sum of the wires piercing the loop, and wires outside contribute nothing to the circulation. Here I₁ + I₂ with these signs gives zero net current inside the loop.">
+      <p class="stem">A loop encloses a wire carrying +1 A and another carrying −1 A. With μ₀ = 1, ∮B·dl around the loop is</p>
+      <button data-ok="0">2 A.</button>
+      <button data-ok="1">0.</button>
+      <button data-ok="0">−2 A.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="The field inside an ideal solenoid is μ₀nI, uniform in magnitude and parallel to the axis, and zero outside.">
+      <p class="stem">The magnetic field inside a long, closely wound solenoid is</p>
+      <button data-ok="0">zero, with the field entirely outside.</button>
+      <button data-ok="1">uniform, μ₀nI along the axis, and zero outside.</button>
+      <button data-ok="0">circumferential, falling off as 1/s.</button>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>Keep in mind</h2>
+  <ul class="takeaways">
+    <li>∇·B = 0, so there are no magnetic monopoles and field lines close on themselves.</li>
+    <li>∇×B = μ₀J, and in integral form ∮B·dl = μ₀I_enc. Ampère’s law is efficient when symmetry lets you pull B out of the integral.</li>
+    <li>Ampère’s law gives the fields of infinite wires, infinite current sheets, solenoids and toroids, with the direction fixed by symmetry.</li>
+    <li>Electrostatics has ∇·E = ρ/ε₀ and ∇×E = 0, while magnetostatics has ∇·B = 0 and ∇×B = μ₀J. Together with the force law they form the complete magnetostatic theory.</li>
+  </ul>
+</section>
+
+
+  <section id="practice" class="practice">
+    <h2>Exam practice</h2>
+    <p>Questions in the style of the end semester paper: 3 marks for short answers, 5 marks for short essays. Try each before opening the answer.</p>
+    <div class="q"><p class="mark">3 marks</p><p>State \(\nabla\cdot\vec B=0\) and \(\nabla\times\vec B=\mu_0\vec J\) and give the meaning of each.</p><details><summary>Show answer</summary><p>\(\nabla\cdot\vec B=0\): there are no magnetic monopoles, and field lines never begin or end. \(\nabla\times\vec B=\mu_0\vec J\): Ampère’s law in differential form, with the integral form \(\oint\vec B\cdot d\vec l=\mu_0I_{\text{enc}}\). It holds for steady currents.</p></details></div><div class="q"><p class="mark">3 marks</p><p>Use Ampère’s law to find the field inside a long solenoid with \(n\) turns per unit length carrying current \(I\).</p><details><summary>Show answer</summary><p>By symmetry \(\vec B\) is along the axis and the field outside is zero. Take a rectangular Amperian loop of length \(L\), half inside and half outside. It encloses \(nIL\), so \(BL=\mu_0nIL\) and \(\vec B=\mu_0nI\,\hat z\) inside, uniform, and zero outside.</p></details></div><div class="q"><p class="mark">5 marks</p><p>Use Ampère’s law to find the magnetic field of a toroidal coil with \(N\) turns carrying current \(I\). Compare the structure of magnetostatics and electrostatics.</p><details><summary>Show answer</summary><p>By symmetry \(\vec B\) is circumferential with constant magnitude on a circle of radius \(s\) about the axis. A circle inside the coil (\(a<s<b\)) encloses all \(N\) turns: \(B\,2\pi s=\mu_0NI\), so \(B=\mu_0NI/2\pi s\). A circle outside encloses zero net current, so \(B=0\).</p><p>Comparison: electrostatics has \(\nabla\cdot\vec E=\rho/\epsilon_0\) and \(\nabla\times\vec E=0\) (field lines begin and end on charge, \(E\) is conservative). Magnetostatics has \(\nabla\cdot\vec B=0\) and \(\nabla\times\vec B=\mu_0\vec J\) (field lines close on themselves, \(\vec B\) circulates around currents).</p></details></div>
+  </section>
+  <footer class="source">Adapted from Griffiths, <em>Introduction to Electrodynamics</em> (4th ed.), §5.3, and the chapter notes at <a href="https://peppyhare.github.io/r/notes/griffiths/ch5-3/">peppyhare.github.io</a>.</footer>
+  <nav class="pager" aria-label="Lesson navigation"><a href="g-5-2.html">Previous: The Biot-Savart Law</a><a href="g-5-4.html">Next: The Magnetic Vector Potential</a></nav>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const TWO_PI = 2 * Math.PI;
+
+  function fit(c) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h, ctx };
+  }
+
+  // Slider readouts
+  [['aI1', 'aI1v'], ['aI2', 'aI2v'], ['aI3', 'aI3v'], ['as', 'asv'], ['pK', 'pKv'],
+   ['sn', 'snv'], ['sI', 'sIv'], ['sR', 'sRv'], ['tN', 'tNv'], ['tI', 'tIv'], ['ta', 'tav'], ['tb', 'tbv']]
+    .forEach(([id, out]) => {
+      const f = () => { $(out).textContent = $(id).value; };
+      $(id).addEventListener('input', f);
+      f();
+    });
+
+  // ---------- Ampère loop with three wires (μ₀ = 1) ----------
+  const WIRES = [
+    { x: -0.8, y: 0.3 },
+    { x: 0.5, y: -0.4 },
+    { x: 1.6, y: 0.9 }
+  ];
+
+  function Bwires(x, y, currents) {
+    // each wire along z: B = (I/2π) ẑ × r / r² with ẑ × (dx, dy) = (−dy, dx)
+    let bx = 0, by = 0;
+    for (let i = 0; i < WIRES.length; i++) {
+      const dx = x - WIRES[i].x, dy = y - WIRES[i].y;
+      const r2 = dx * dx + dy * dy;
+      if (r2 < 1e-9) continue;
+      const f = currents[i] / (TWO_PI * r2);
+      bx += -dy * f;
+      by += dx * f;
+    }
+    return [bx, by];
+  }
+
+  function drawAmp() {
+    const I = [+$('aI1').value, +$('aI2').value, +$('aI3').value];
+    const s = +$('as').value;
+    const { w, h, ctx } = fit($('amp'));
+    const L = 3;
+    const sc = Math.min(w, h) / (2 * L);
+    const X = (x) => w / 2 + x * sc, Y = (y) => h / 2 - y * sc;
+    const ink = css('--ink'), pos = css('--pos'), neg = css('--neg'), muted = css('--muted');
+    ctx.clearRect(0, 0, w, h);
+
+    // loop
+    ctx.beginPath(); ctx.arc(X(0), Y(0), s * sc, 0, TWO_PI);
+    ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke();
+
+    // wires
+    WIRES.forEach((wr, i) => {
+      ctx.beginPath(); ctx.arc(X(wr.x), Y(wr.y), 9, 0, TWO_PI);
+      ctx.fillStyle = I[i] >= 0 ? pos : neg; ctx.fill();
+      ctx.fillStyle = css('--paper'); ctx.font = '600 13px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(I[i] >= 0 ? '•' : '×', X(wr.x), Y(wr.y));
+      ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText(['A', 'B', 'C'][i], X(wr.x) + 12, Y(wr.y) - 10);
+    });
+
+    // numerical ∮B·dl around the loop
+    const N = 720;
+    let circ = 0;
+    for (let k = 0; k < N; k++) {
+      const th = (k + 0.5) * TWO_PI / N;
+      const x = s * Math.cos(th), y = s * Math.sin(th);
+      const dlx = -s * Math.sin(th) * TWO_PI / N, dly = s * Math.cos(th) * TWO_PI / N;
+      const [bx, by] = Bwires(x, y, I);
+      circ += bx * dlx + by * dly;
+    }
+    // enclosed current: wires whose distance from origin is less than s
+    let enc = 0;
+    WIRES.forEach((wr, i) => { if (Math.hypot(wr.x, wr.y) < s) enc += I[i]; });
+
+    $('ampOut').innerHTML =
+      `∮B·dl (numerical) = ${circ.toFixed(5)}<br>` +
+      `μ₀ I_enc (wires inside the loop) = ${enc.toFixed(5)}<br>` +
+      `wires inside the loop: ${WIRES.map((wr, i) => (Math.hypot(wr.x, wr.y) < s ? ['A', 'B', 'C'][i] : null)).filter(Boolean).join(', ') || 'none'}`;
+  }
+
+  // ---------- Infinite current sheet ----------
+  function drawPlane() {
+    const K = +$('pK').value;
+    const { w, h, ctx } = fit($('plane'));
+    const pad = 18, zmin = -2, zmax = 2;
+    const ymax = 1.3 * K / 2, ymin = -ymax;
+    const X = (z) => pad + (z - zmin) / (zmax - zmin) * (w - 2 * pad);
+    const Y = (B) => h - pad - (B - ymin) / (ymax - ymin) * (h - 2 * pad);
+    const ink = css('--ink'), muted = css('--muted'), rule = css('--rule');
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = rule; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(X(zmin), Y(0)); ctx.lineTo(X(zmax), Y(0)); ctx.stroke();
+    ctx.setLineDash([3, 4]);
+    ctx.beginPath(); ctx.moveTo(X(0), pad); ctx.lineTo(X(0), h - pad); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = ink; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(X(zmin), Y(K / 2)); ctx.lineTo(X(-0.02), Y(K / 2));
+    ctx.moveTo(X(0.02), Y(-K / 2)); ctx.lineTo(X(zmax), Y(-K / 2));
+    ctx.stroke();
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'right'; ctx.fillText('z', w - pad, h - 4);
+    ctx.textAlign = 'left'; ctx.fillText('B_y', pad + 2, pad + 8);
+    $('planeOut').innerHTML =
+      `below the sheet (z < 0): B_y = +μ₀K/2 = ${(K / 2).toFixed(4)}<br>` +
+      `above the sheet (z > 0): B_y = −μ₀K/2 = ${(-K / 2).toFixed(4)}<br>` +
+      `magnitude independent of distance from the sheet`;
+  }
+
+  // ---------- Solenoid ----------
+  function drawSol() {
+    const n = +$('sn').value, I = +$('sI').value, R = +$('sR').value;
+    const Bin = n * I;
+    const { w, h, ctx } = fit($('sol'));
+    const pad = 18, smax = 2 * R;
+    const X = (s) => pad + s / smax * (w - 2 * pad);
+    const Y = (B) => h - pad - B / (1.3 * Bin) * (h - 2 * pad);
+    const ink = css('--ink'), muted = css('--muted'), rule = css('--rule');
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = rule; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(smax), Y(0)); ctx.stroke();
+    ctx.setLineDash([3, 4]);
+    ctx.beginPath(); ctx.moveTo(X(R), pad); ctx.lineTo(X(R), h - pad); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = ink; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(X(0), Y(Bin)); ctx.lineTo(X(R), Y(Bin)); ctx.lineTo(X(R), Y(0)); ctx.lineTo(X(smax), Y(0));
+    ctx.stroke();
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'right'; ctx.fillText('s', w - pad, h - 4);
+    ctx.textAlign = 'left'; ctx.fillText('B', pad + 2, pad + 8);
+
+    // Ampère check on a loop of length L straddling the wall: B·L = μ₀ n I L
+    const L = 1;
+    $('solOut').innerHTML =
+      `inside: B = μ₀nI = ${Bin.toFixed(4)} (uniform, along the axis)<br>` +
+      `outside: B = 0<br>` +
+      `Ampère check on a half-inside loop of length L: B·L = ${(Bin * L).toFixed(4)} = μ₀ n I L`;
+  }
+
+  // ---------- Toroid ----------
+  function drawTor() {
+    const N = +$('tN').value, I = +$('tI').value;
+    let a = +$('ta').value, b = +$('tb').value;
+    if (b <= a + 0.05) b = a + 0.05;
+    const K = N * I;
+    const B = (s) => (s > a && s < b ? K / (TWO_PI * s) : NaN);
+    const smin = 0.3, smax = 3.2;
+    const bmax = K / (TWO_PI * a);
+    const { w, h, ctx } = fit($('tor'));
+    const pad = 18;
+    const X = (s) => pad + (s - smin) / (smax - smin) * (w - 2 * pad);
+    const Y = (v) => h - pad - v / (1.15 * bmax) * (h - 2 * pad);
+    const ink = css('--ink'), muted = css('--muted'), rule = css('--rule');
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = rule; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(X(smin), Y(0)); ctx.lineTo(X(smax), Y(0)); ctx.stroke();
+    ctx.setLineDash([3, 4]);
+    [a, b].forEach((x) => { ctx.beginPath(); ctx.moveTo(X(x), pad); ctx.lineTo(X(x), h - pad); ctx.stroke(); });
+    ctx.setLineDash([]);
+    ctx.strokeStyle = ink; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    let pen = false;
+    for (let i = 0; i <= 400; i++) {
+      const s = smin + (smax - smin) * i / 400;
+      const v = B(s);
+      if (!isFinite(v)) { pen = false; continue; }
+      if (!pen) { ctx.moveTo(X(s), Y(v)); pen = true; } else ctx.lineTo(X(s), Y(v));
+    }
+    ctx.stroke();
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'right'; ctx.fillText('s', w - pad, h - 4);
+    ctx.textAlign = 'left'; ctx.fillText('B', pad + 2, pad + 8);
+
+    // Ampère check: ∮B·dl around a circle of radius s inside the coil
+    const sm = 0.5 * (a + b);
+    const N2 = 2000;
+    let circ = 0;
+    for (let k = 0; k < N2; k++) {
+      const th = (k + 0.5) * TWO_PI / N2;
+      const Bphi = K / (TWO_PI * sm);
+      circ += Bphi * sm * TWO_PI / N2;
+    }
+    $('torOut').innerHTML =
+      `inside the coil: B = μ₀NI/2πs, with N = ${N} turns and I = ${I.toFixed(2)}<br>` +
+      `B at the mid-radius s = ${sm.toFixed(2)}: ${(K / (TWO_PI * sm)).toFixed(4)}<br>` +
+      `Ampère loop at s = ${sm.toFixed(2)}: ∮B·dl = ${circ.toFixed(4)} = μ₀NI = ${K.toFixed(4)}<br>` +
+      `outside the coil, B = 0`;
+  }
+
+  // ---------- Wiring ----------
+  function updateAll() {
+    drawAmp();
+    drawPlane();
+    drawSol();
+    drawTor();
+  }
+  ['aI1', 'aI2', 'aI3', 'as'].forEach((id) => $(id).addEventListener('input', drawAmp));
+  $('pK').addEventListener('input', drawPlane);
+  ['sn', 'sI', 'sR'].forEach((id) => $(id).addEventListener('input', drawSol));
+  ['tN', 'tI', 'ta', 'tb'].forEach((id) => $(id).addEventListener('input', drawTor));
+  window.addEventListener('resize', updateAll);
+
+  // Quiz
+  document.querySelectorAll('.quiz .q').forEach((q) => {
+    q.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const ok = b.dataset.ok === '1';
+        q.querySelectorAll('button').forEach((x) => {
+          x.disabled = true;
+          if (x.dataset.ok === '1') x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        q.querySelector('.fb').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.dataset.why;
+      });
+    });
+  });
+
+  updateAll();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">MG4DSCPHY201 · Electromagnetic Theory · 4 credits · 60 hours<br>This page is maintained by: <strong>Dr. Noble P. Abraham</strong>, Mar Thoma College, Tiruvalla</div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

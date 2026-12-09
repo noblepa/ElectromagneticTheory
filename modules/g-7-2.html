@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electromagnetic Induction · Electromagnetic Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/units.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Electromagnetic Theory</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">Syllabus</a><a href="../modules/module-1.html">Module 1</a><a href="../modules/module-2.html">Module 2</a><a href="../modules/module-3.html">Module 3</a><a href="../modules/module-4.html" aria-current="page">Module 4</a><a href="../resources.html">Resources</a></nav>
+  </div>
+</header>
+<main id="main"><noscript><p class="fig-note">The interactive explorers on this page need JavaScript. The text and figures are still available.</p></noscript>
+
+<div class="unit">
+  <p class="crumbs"><a href="module-4.html">Module 4 · Maxwell’s Equations</a> › Electromagnetic Induction</p>
+  <h1>Electromagnetic Induction</h1>
+  <p class="lede">A changing magnetic flux induces an electromotive force, whatever causes the change. Faraday’s discovery turns a magnetic change into an electric field, and that single idea leads to inductance, energy in magnetic fields, and the forces behind jumping rings.</p>
+  <div class="meta"><span>Unit 4.1</span><span>Griffiths §7.2</span><span><a href="../about.html#co6">CO 6</a></span></div>
+  
+  <div class="goals"><h2>Syllabus coverage</h2><p><strong>Unit 4.1 Electromagnetic induction.</strong> Ohm’s law, electromotive force, motional emf. Electromagnetic induction, Faraday’s law, induced electric field.</p>
+    <h2>By the end of this lesson you should be able to</h2><ul><li>State Faraday’s law in integral and differential form and explain Lenz’s law.</li><li>Explain how a changing magnetic field produces an electric field.</li><li>Enrichment: relate emf to mutual and self inductance and write the magnetic energy.</li></ul></div>
+  
+
+<section id="faraday">
+  <h2>7.2.1 Faraday’s law</h2>
+  <p>Faraday reported three experiments. Pulling a loop through a field produces a current, and so does moving the magnet while the loop stays still, and so does changing the field strength with both at rest. The first case is motional emf, given by the flux rule. Motion of the magnet produces the same emf, because only relative motion matters, which is a coincidence in classical physics and a clue to special relativity.</p>
+  <p>The third case is harder to explain. A stationary loop feels no magnetic force, so something else must act on the charges. Faraday’s insight was that a changing magnetic field induces an electric field, and that this field drives the emf. Summing around the loop gives the integral form of Faraday’s law:</p>
+  <p>\[ \oint\vec{E}\cdot d\vec{l} = -\frac{d\Phi}{dt} = -\int\frac{\partial\vec{B}}{\partial t}\cdot d\vec{a} \]</p>
+  <p>and by Stokes’ theorem, the differential form <span>\(\nabla\times\vec{E} = -\partial\vec{B}/\partial t\)</span>. The explorer below takes a loop in a sinusoidally varying field, so you can see the flux, the induced emf, and their phase relation.</p>
+
+  <div class="panel">
+    <canvas id="fara" class="fig" style="height:240px" aria-label="Flux and induced emf against time for a loop in a varying field"></canvas>
+    <div class="legend"><span class="ink">flux Φ(t)</span><span class="pos">emf 𝓔(t) = −dΦ/dt</span></div>
+    <div class="row"><label for="fB">field amplitude B₀</label><input type="range" id="fB" min="0.2" max="2" step="0.05" value="1"><output id="fBv" for="fB"></output></div>
+    <div class="row"><label for="fw">frequency ω</label><input type="range" id="fw" min="0.5" max="4" step="0.05" value="1.5"><output id="fwv" for="fw"></output></div>
+    <div class="row"><label for="fA">loop area A</label><input type="range" id="fA" min="0.2" max="2" step="0.05" value="1"><output id="fAv" for="fA"></output></div>
+    <div class="row"><label for="ft">time t</label><input type="range" id="ft" min="0" max="6.28" step="0.02" value="1"><output id="ftv" for="ft"></output></div>
+    <div id="faraOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">With B(t) = B₀ sin ωt and the field taken positive upward, the flux is Φ = AB₀ sin ωt, and the emf is −AB₀ω cos ωt. The emf lags the flux by a quarter cycle: it is zero when the flux is at its peak, and largest when the flux is changing fastest. Units are arbitrary.</p>
+</section>
+
+<section id="lenz">
+  <figure class="sfig"><svg viewBox="0 0 640 250" role="img" aria-label="Electric field lines of static charge (left) versus the induced electric field of a changing magnetic field (right). Induced lines have no start or end, and they circulate clockwise when B out of the page is increasing (Lenz’s law)."><defs><marker id="ai5" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa5" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><circle cx="150" cy="120" r="6" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><text x="150" y="124" text-anchor="middle" font-size="10" fill="var(--paper)">+</text><line x1="162.0" y1="120.0" x2="242.0" y2="120.0" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa5)"/><line x1="158.48528137423858" y1="128.48528137423858" x2="215.0538238691624" y2="185.0538238691624" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa5)"/><line x1="150.0" y1="132.0" x2="150.0" y2="212.0" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa5)"/><line x1="141.51471862576142" y1="128.48528137423858" x2="84.94617613083763" y2="185.0538238691624" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa5)"/><line x1="138.0" y1="120.0" x2="58.0" y2="120.00000000000001" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa5)"/><line x1="141.51471862576142" y1="111.51471862576143" x2="84.94617613083761" y2="54.94617613083763" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa5)"/><line x1="150.0" y1="108.0" x2="149.99999999999997" y2="28.0" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa5)"/><line x1="158.48528137423858" y1="111.51471862576143" x2="215.05382386916236" y2="54.946176130837614" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa5)"/><text x="150" y="238" text-anchor="middle" font-size="13" fill="currentColor">Coulomb field: lines start and end on charge</text><circle cx="490" cy="120" r="35" fill="none" style="stroke:var(--accent)" stroke-width="1.6"/><path d="M525,128 l-5,-11 h10z" style="fill:var(--accent)"/><path d="M455,112 l-5,11 h10z" style="fill:var(--accent)"/><circle cx="490" cy="120" r="62" fill="none" style="stroke:var(--accent)" stroke-width="1.6"/><path d="M552,128 l-5,-11 h10z" style="fill:var(--accent)"/><path d="M428,112 l-5,11 h10z" style="fill:var(--accent)"/><circle cx="490" cy="120" r="90" fill="none" style="stroke:var(--accent)" stroke-width="1.6"/><path d="M580,128 l-5,-11 h10z" style="fill:var(--accent)"/><path d="M400,112 l-5,11 h10z" style="fill:var(--accent)"/><circle cx="470" cy="100" r="4" fill="none" style="stroke:currentColor" stroke-width="1.6"/><circle cx="470" cy="100" r="1" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="470" cy="120" r="4" fill="none" style="stroke:currentColor" stroke-width="1.6"/><circle cx="470" cy="120" r="1" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="470" cy="140" r="4" fill="none" style="stroke:currentColor" stroke-width="1.6"/><circle cx="470" cy="140" r="1" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="490" cy="100" r="4" fill="none" style="stroke:currentColor" stroke-width="1.6"/><circle cx="490" cy="100" r="1" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="490" cy="120" r="4" fill="none" style="stroke:currentColor" stroke-width="1.6"/><circle cx="490" cy="120" r="1" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="490" cy="140" r="4" fill="none" style="stroke:currentColor" stroke-width="1.6"/><circle cx="490" cy="140" r="1" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="510" cy="100" r="4" fill="none" style="stroke:currentColor" stroke-width="1.6"/><circle cx="510" cy="100" r="1" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="510" cy="120" r="4" fill="none" style="stroke:currentColor" stroke-width="1.6"/><circle cx="510" cy="120" r="1" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="510" cy="140" r="4" fill="none" style="stroke:currentColor" stroke-width="1.6"/><circle cx="510" cy="140" r="1" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><text x="490" y="238" text-anchor="middle" font-size="13" fill="currentColor">Induced E: closed loops (rising B, out of page)</text></svg><figcaption>Electric field lines of static charge (left) versus the induced electric field of a changing magnetic field (right). Induced lines have no start or end, and they circulate clockwise when B out of the page is increasing (Lenz’s law).</figcaption></figure>
+<figure class="sfig"><svg viewBox="0 0 640 215" role="img" aria-label="Three ways to change the flux through a loop. Faraday’s experiments show the same induced emf in each case, because only dΦ/dt matters."><defs><marker id="ai112" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa112" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><rect x="25" y="78" width="30" height="24" style="fill:none;stroke:currentColor" stroke-width="1.8"/><rect x="55" y="78" width="30" height="24" style="fill:var(--accent-soft);stroke:currentColor" stroke-width="1.8"/><text x="40" y="94" text-anchor="middle" font-size="11" fill="currentColor">N</text><text x="70" y="94" text-anchor="middle" font-size="11" fill="currentColor">S</text><ellipse cx="165" cy="90" rx="9" ry="34" fill="none" style="stroke:currentColor" stroke-width="2"/><line x1="187" y1="150" x2="143" y2="150" style="stroke:var(--accent)" stroke-width="2" marker-end="url(#aa112)"/><text x="150" y="175" text-anchor="middle" font-size="12" fill="currentColor">loop moves</text><rect x="220" y="78" width="30" height="24" style="fill:none;stroke:currentColor" stroke-width="1.8"/><rect x="250" y="78" width="30" height="24" style="fill:var(--accent-soft);stroke:currentColor" stroke-width="1.8"/><text x="235" y="94" text-anchor="middle" font-size="11" fill="currentColor">N</text><text x="265" y="94" text-anchor="middle" font-size="11" fill="currentColor">S</text><line x1="250" y1="150" x2="300" y2="150" style="stroke:var(--accent)" stroke-width="2" marker-end="url(#aa112)"/><ellipse cx="370" cy="90" rx="9" ry="34" fill="none" style="stroke:currentColor" stroke-width="2"/><text x="320" y="175" text-anchor="middle" font-size="12" fill="currentColor">magnet moves</text><ellipse cx="480" cy="90" rx="9" ry="34" fill="none" style="stroke:currentColor" stroke-width="2"/><ellipse cx="555" cy="90" rx="9" ry="34" fill="none" style="stroke:currentColor" stroke-width="2"/><text x="480" y="38" text-anchor="middle" font-size="12" fill="currentColor">I(t)</text><line x1="500" y1="150" x2="540" y2="150" style="stroke:var(--accent)" stroke-width="2" marker-end="url(#aa112)"/><text x="520" y="175" text-anchor="middle" font-size="12" fill="currentColor">field strength changes</text></svg><figcaption>Three ways to change the flux through a loop. Faraday’s experiments show the same induced emf in each case, because only dΦ/dt matters.</figcaption></figure>
+<h2>Lenz’s law and the jumping ring</h2>
+  <p>The sign in Faraday’s law has a physical meaning, given by Lenz’s rule: nature abhors a change in flux. The induced current produces a field that tends to cancel the change, not the flux itself. A conducting loop maintains its flux if it can, and so the induced current pushes back against any change.</p>
+
+  <div class="example">
+    <p class="tag">Example 7.5</p>
+    <p class="question">A long cylindrical magnet, with uniform magnetization M along its axis, passes at constant velocity through a ring of slightly larger radius. Graph the emf induced in the ring as a function of time.</p>
+    <p>The magnet’s field inside is μ₀M, so the flux through the ring rises from zero to a maximum of μ₀Mπa² as the leading end passes through, then falls back to zero as the trailing end leaves. The emf is minus the derivative of the flux, so it consists of two spikes of opposite sign. The explorer models the flux as two smooth steps, one at the leading end and one at the trailing end, and shows the emf.</p>
+
+    <div class="panel">
+      <canvas id="ring" class="fig" style="height:220px" aria-label="Flux and emf for a magnet passing through a ring"></canvas>
+      <div class="legend"><span class="ink">flux through ring</span><span class="pos">induced emf</span></div>
+      <div class="row"><label for="rL">magnet length (time)</label><input type="range" id="rL" min="0.5" max="3" step="0.05" value="1.5"><output id="rLv" for="rL"></output></div>
+      <div class="row"><label for="rs">edge sharpness</label><input type="range" id="rs" min="0.05" max="0.5" step="0.01" value="0.15"><output id="rsv" for="rs"></output></div>
+      <div class="row"><label for="rP">peak flux Φ₀</label><input type="range" id="rP" min="0.2" max="2" step="0.05" value="1"><output id="rPv" for="rP"></output></div>
+      <div id="ringOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <p class="hint">The first spike is negative and the second positive, as Lenz’s law requires: the flux rises during the first and falls during the second. The readout reports the sign of the current in the ring at the marked instant.</p>
+  </div>
+
+  <div class="example">
+    <p class="tag">Example 7.6: the jumping ring</p>
+    <p>A metal ring over a solenoid gets a flux that appears when the current is switched on. Lenz’s law says the induced current in the ring runs opposite to the solenoid current, so the two repel and the ring flies off.</p>
+  </div>
+</section>
+
+<section id="inductance">
+  <figure class="sfig"><svg viewBox="0 0 640 200" role="img" aria-label="Lenz’s law: the induced current always produces a field that opposes the change in flux. Approaching the N pole makes the loop push back (induced B points left); withdrawing it makes the loop pull along (induced B points right)."><defs><marker id="ai204" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa204" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><rect x="30" y="78" width="30" height="24" style="fill:none;stroke:currentColor" stroke-width="1.8"/><rect x="60" y="78" width="30" height="24" style="fill:var(--accent-soft);stroke:currentColor" stroke-width="1.8"/><text x="45" y="94" text-anchor="middle" font-size="11" fill="currentColor">S</text><text x="75" y="94" text-anchor="middle" font-size="11" fill="currentColor">N</text><line x1="60" y1="140" x2="120" y2="140" style="stroke:#c2410c" stroke-width="2.4" marker-end="url(#aa204)"/><ellipse cx="230" cy="90" rx="9" ry="36" fill="none" style="stroke:currentColor" stroke-width="2"/><line x1="180" y1="85" x2="200" y2="85" style="stroke:currentColor" stroke-width="1.5" marker-end="url(#ai204)"/><line x1="180" y1="95" x2="200" y2="95" style="stroke:currentColor" stroke-width="1.5" marker-end="url(#ai204)"/><line x1="255" y1="150" x2="205" y2="150" style="stroke:var(--accent)" stroke-width="2.4" marker-end="url(#aa204)"/><text x="120" y="182" text-anchor="middle" font-size="12" fill="currentColor">magnet approaches: flux grows</text><text x="230" y="170" text-anchor="middle" font-size="12" fill="currentColor">induced B opposes</text><rect x="370" y="78" width="30" height="24" style="fill:none;stroke:currentColor" stroke-width="1.8"/><rect x="400" y="78" width="30" height="24" style="fill:var(--accent-soft);stroke:currentColor" stroke-width="1.8"/><text x="385" y="94" text-anchor="middle" font-size="11" fill="currentColor">S</text><text x="415" y="94" text-anchor="middle" font-size="11" fill="currentColor">N</text><line x1="430" y1="140" x2="370" y2="140" style="stroke:#c2410c" stroke-width="2.4" marker-end="url(#aa204)"/><ellipse cx="560" cy="90" rx="9" ry="36" fill="none" style="stroke:currentColor" stroke-width="2"/><line x1="510" y1="85" x2="530" y2="85" style="stroke:currentColor" stroke-width="1.5" marker-end="url(#ai204)"/><line x1="510" y1="95" x2="530" y2="95" style="stroke:currentColor" stroke-width="1.5" marker-end="url(#ai204)"/><line x1="535" y1="150" x2="585" y2="150" style="stroke:var(--accent)" stroke-width="2.4" marker-end="url(#aa204)"/><text x="450" y="182" text-anchor="middle" font-size="12" fill="currentColor">magnet withdraws: flux falls</text><text x="560" y="170" text-anchor="middle" font-size="12" fill="currentColor">induced B supports</text></svg><figcaption>Lenz’s law: the induced current always produces a field that opposes the change in flux. Approaching the N pole makes the loop push back (induced B points left); withdrawing it makes the loop pull along (induced B points right).</figcaption></figure>
+<figure class="sfig"><svg viewBox="0 0 760 250" role="img" aria-label="Mutual inductance: the flux of loop 1 through loop 2 is proportional to I₁, so a changing I₁ induces an emf in loop 2. The same constant M appears in both directions (M₁₂ = M₂₁)."><defs><marker id="ai301" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa301" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><ellipse cx="120" cy="115" rx="12" ry="62" fill="none" style="stroke:currentColor" stroke-width="2.2"/><ellipse cx="400" cy="115" rx="9" ry="42" fill="none" style="stroke:currentColor" stroke-width="2.2"/><line x1="140" y1="85" x2="540" y2="85" style="stroke:var(--accent)" stroke-width="1.5" marker-end="url(#aa301)"/><line x1="140" y1="115" x2="540" y2="115" style="stroke:var(--accent)" stroke-width="1.5" marker-end="url(#aa301)"/><line x1="140" y1="145" x2="540" y2="145" style="stroke:var(--accent)" stroke-width="1.5" marker-end="url(#aa301)"/><path d="M540,70 C560,20 90,10 112,60" fill="none" style="stroke:var(--accent)" stroke-width="1.5" marker-end="url(#aa301)"/><path d="M540,160 C560,215 90,225 112,170" fill="none" style="stroke:var(--accent)" stroke-width="1.5" marker-end="url(#aa301)"/><line x1="100" y1="50" x2="140" y2="50" style="stroke:#c2410c" stroke-width="2.2" marker-end="url(#aa301)"/><text x="120" y="38" text-anchor="middle" font-size="14" fill="currentColor">I<tspan baseline-shift="sub" font-size="9">1</tspan>(t)</text><text x="120" y="236" text-anchor="middle" font-size="13" fill="currentColor">loop 1</text><text x="400" y="236" text-anchor="middle" font-size="13" fill="currentColor">loop 2</text><text x="300" y="18" text-anchor="middle" font-size="14" fill="currentColor">Φ<tspan baseline-shift="sub" font-size="9">2</tspan> = M I<tspan baseline-shift="sub" font-size="9">1</tspan></text><text x="560" y="120" text-anchor="start" font-size="13" fill="currentColor">emf<tspan baseline-shift="sub" font-size="9">2</tspan> = −M dI<tspan baseline-shift="sub" font-size="9">1</tspan>/dt</text></svg><figcaption>Mutual inductance: the flux of loop 1 through loop 2 is proportional to I₁, so a changing I₁ induces an emf in loop 2. The same constant M appears in both directions (M₁₂ = M₂₁).</figcaption></figure>
+<h2>7.2.3 Inductance<span class="badge">Enrichment</span></h2>
+  <p>If current I₁ flows around loop 1, its field produces a flux Φ₂ through a nearby loop 2. Because the Biot-Savart law makes B₁ proportional to I₁, so is Φ₂:</p>
+  <p>\[ \Phi_2 = M_{21}I_1, \qquad \mathcal{E}_2 = -M\frac{dI_1}{dt} \]</p>
+  <p>The mutual inductance M depends only on geometry, and <span>\(M_{21} = M_{12}\)</span> by the Neumann formula. A current also induces an emf in its own circuit. Writing the flux as <span>\(\Phi = LI\)</span> defines the self inductance L, and the emf is <span>\(\mathcal{E} = -L\,dI/dt\)</span>, a back emf that opposes any change in current. Inductance is measured in henries.</p>
+
+  <div class="panel">
+    <div class="row"><label for="indM">geometry</label><select id="indM"><option value="tor">toroid, self L (eq. 7.28)</option><option value="coax">coaxial cable, self L (Ex. 7.13)</option><option value="mut">short solenoid inside long one, M (Ex. 7.10)</option></select></div>
+    <div class="row"><label for="p1" id="l1">N</label><input type="range" id="p1" min="10" max="200" step="5" value="60"><output id="p1v" for="p1"></output></div>
+    <div class="row"><label for="p2" id="l2">h</label><input type="range" id="p2" min="0.2" max="2" step="0.05" value="0.6"><output id="p2v" for="p2"></output></div>
+    <div class="row"><label for="p3" id="l3">a</label><input type="range" id="p3" min="0.3" max="1.5" step="0.05" value="0.6"><output id="p3v" for="p3"></output></div>
+    <div class="row" id="rowp4"><label for="p4" id="l4">b</label><input type="range" id="p4" min="0.5" max="3" step="0.05" value="1.4"><output id="p4v" for="p4"></output></div>
+    <div id="indOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">Units: μ₀ = 1 in the readouts. The SI value is shown for comparison, with μ₀ = 4π × 10⁻⁷ H/m.</p>
+</section>
+
+<section id="rl">
+  <h2>Example 7.12: the LR circuit</h2>
+  <p>Connect a battery with emf 𝓔₀ to a resistor R and an inductance L. Ohm’s law, with the back emf, gives a first-order equation whose solution is</p>
+  <p>\[ I(t) = \frac{\mathcal{E}_0}{R}\left(1 - e^{-(R/L)t}\right) \]</p>
+  <p>The current rises smoothly, approaching 𝓔₀/R with time constant τ = L/R. Had there been no inductance, the current would have jumped instantly. Cutting the wire of a live circuit does the opposite, and the induced emf can spark across the gap.</p>
+
+  <div class="panel">
+    <canvas id="lr" class="fig" style="height:220px" aria-label="Current rising in an LR circuit"></canvas>
+    <div class="legend"><span class="ink">I(t)/(𝓔₀/R)</span></div>
+    <div class="row"><label for="lE">emf 𝓔₀</label><input type="range" id="lE" min="0.5" max="5" step="0.1" value="2"><output id="lEv" for="lE"></output></div>
+    <div class="row"><label for="lR">resistance R</label><input type="range" id="lR" min="0.5" max="5" step="0.1" value="2"><output id="lRv" for="lR"></output></div>
+    <div class="row"><label for="lL">inductance L</label><input type="range" id="lL" min="0.1" max="5" step="0.05" value="1.5"><output id="lLv" for="lL"></output></div>
+    <div id="lrOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">The marker shows the current at the time shown by the time constant. Energy stored in the inductor is ½LI², which the readout reports at the final current.</p>
+</section>
+
+<section id="energy">
+  <figure class="sfig"><svg viewBox="0 0 660 222" role="img" aria-label="The LR circuit: after the switch closes the inductor opposes the change, so the current climbs as I = (ε/R)(1 − e^(−t/τ)) with time constant τ = L/R."><defs><marker id="ai302" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa302" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><rect x="60" y="45" width="260" height="130" fill="none" style="stroke:currentColor" stroke-width="2"/><rect x="52" y="85" width="16" height="50" style="fill:var(--paper)" stroke="none"/><line x1="44" y1="100" x2="76" y2="100" style="stroke:currentColor" stroke-width="2.4"/><line x1="54" y1="120" x2="66" y2="120" style="stroke:currentColor" stroke-width="4"/><text x="36" y="115" text-anchor="end" font-size="15" fill="currentColor">ε</text><rect x="150" y="38" width="70" height="14" style="fill:var(--paper)" stroke="none"/><line x1="150" y1="45" x2="205" y2="22" style="stroke:currentColor" stroke-width="2"/><circle cx="150" cy="45" r="3" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="220" cy="45" r="3" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><text x="185" y="15" text-anchor="middle" font-size="12" fill="currentColor">switch</text><rect x="312" y="80" width="16" height="60" style="fill:var(--paper)" stroke="none"/><polyline points="320,80 326,88 314,96 326,104 314,112 326,120 314,128 320,136" fill="none" style="stroke:currentColor" stroke-width="2"/><text x="342" y="115" text-anchor="start" font-size="15" fill="currentColor">R</text><rect x="130" y="167" width="120" height="16" style="fill:var(--paper)" stroke="none"/><path d="M135,175 a14,14 0 0 1 28,0" fill="none" style="stroke:currentColor" stroke-width="2"/><path d="M163,175 a14,14 0 0 1 28,0" fill="none" style="stroke:currentColor" stroke-width="2"/><path d="M191,175 a14,14 0 0 1 28,0" fill="none" style="stroke:currentColor" stroke-width="2"/><path d="M219,175 a14,14 0 0 1 28,0" fill="none" style="stroke:currentColor" stroke-width="2"/><text x="190" y="205" text-anchor="middle" font-size="15" fill="currentColor">L</text><path d="M190.0,45.0 L190.0,48.2 L190.0,41.8z" style="fill:currentColor"/><line x1="430" y1="185" x2="630" y2="185" style="stroke:currentColor" stroke-width="1.4" marker-end="url(#ai302)"/><line x1="430" y1="185" x2="430" y2="50" style="stroke:currentColor" stroke-width="1.4" marker-end="url(#ai302)"/><text x="630" y="203" text-anchor="end" font-size="13" fill="currentColor">t</text><text x="420" y="56" text-anchor="end" font-size="14" fill="currentColor">I</text><polyline points="430.0,185.0 432.0,180.0 434.0,175.2 436.0,170.6 438.0,166.3 440.0,162.1 442.0,158.1 444.0,154.3 446.0,150.6 448.0,147.1 450.0,143.7 452.0,140.5 454.0,137.5 456.0,134.5 458.0,131.7 460.0,129.0 462.0,126.5 464.0,124.0 466.0,121.7 468.0,119.4 470.0,117.3 472.0,115.2 474.0,113.3 476.0,111.4 478.0,109.6 480.0,107.9 482.0,106.2 484.0,104.6 486.0,103.1 488.0,101.7 490.0,100.3 492.0,99.0 494.0,97.7 496.0,96.5 498.0,95.4 500.0,94.3 502.0,93.2 504.0,92.2 506.0,91.2 508.0,90.3 510.0,89.4 512.0,88.6 514.0,87.8 516.0,87.0 518.0,86.3 520.0,85.6 522.0,84.9 524.0,84.2 526.0,83.6 528.0,83.0 530.0,82.5 532.0,81.9 534.0,81.4 536.0,80.9 538.0,80.4 540.0,80.0 542.0,79.5 544.0,79.1 546.0,78.7 548.0,78.4 550.0,78.0 552.0,77.6 554.0,77.3 556.0,77.0 558.0,76.7 560.0,76.4 562.0,76.1 564.0,75.9 566.0,75.6 568.0,75.4 570.0,75.1 572.0,74.9 574.0,74.7 576.0,74.5 578.0,74.3 580.0,74.1 582.0,73.9 584.0,73.8 586.0,73.6 588.0,73.4 590.0,73.3 592.0,73.1 594.0,73.0 596.0,72.9 598.0,72.7 600.0,72.6 602.0,72.5 604.0,72.4 606.0,72.3 608.0,72.2 610.0,72.1 612.0,72.0 614.0,71.9 616.0,71.8 618.0,71.8 620.0,71.7 622.0,71.6 624.0,71.5 626.0,71.5 628.0,71.4 630.0,71.4" fill="none" style="stroke:var(--accent)" stroke-width="1.6"/><line x1="430" y1="70" x2="630" y2="70" style="stroke:currentColor" stroke-width="1" stroke-dasharray="5 4"/><text x="626" y="62" text-anchor="end" font-size="12" fill="currentColor">ε/R</text><line x1="475" y1="70" x2="475" y2="185" style="stroke:currentColor" stroke-width="1" stroke-dasharray="5 4"/><text x="475" y="203" text-anchor="middle" font-size="12" fill="currentColor">τ = L/R</text></svg><figcaption>The LR circuit: after the switch closes the inductor opposes the change, so the current climbs as I = (ε/R)(1 − e^(−t/τ)) with time constant τ = L/R.</figcaption></figure>
+<h2>7.2.4 Energy in magnetic fields<span class="badge">Enrichment</span></h2>
+  <p>Building up a current against the back emf costs work, and that work is recoverable when the current is switched off. Integrating the power <span>\(-\mathcal{E}I = LI\,dI/dt\)</span> from zero to a final current gives</p>
+  <p>\[ W = \tfrac{1}{2}LI^2 \]</p>
+  <p>Writing the flux as a line integral of A and using the identity for the curl gives the volume form, and over all space this becomes the magnetic energy density <span>\(B^2/2\mu_0\)</span>. The field itself does no work, but building it up requires a changing B, which induces an electric field, and that electric field does the work. The coaxial cable of Example 7.13 gives both the energy and the self inductance, with L = (μ₀l/2π) ln(b/a).</p>
+</section>
+
+<section id="check">
+  <h2>Check yourself</h2>
+  <div class="quiz">
+    <div class="q" data-why="A changing magnetic field induces an electric field whose circulation around a loop equals minus the rate of change of flux through it.">
+      <p class="stem">Faraday’s law, in integral form, states that</p>
+      <button data-ok="0">the electric field is zero around any closed loop.</button>
+      <button data-ok="1">∮E·dl = −dΦ/dt, a changing magnetic flux induces an electric field.</button>
+      <button data-ok="0">the magnetic field is proportional to the electric current.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="Lenz’s law says the induced current produces a field that tends to cancel the change in flux, not the flux itself.">
+      <p class="stem">According to Lenz’s law, the current induced in a loop by an increasing flux flows in a direction that</p>
+      <button data-ok="0">increases the flux further.</button>
+      <button data-ok="1">produces a field opposing the increase.</button>
+      <button data-ok="0">has no particular direction.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="The energy stored in an inductor is ½LI², recovered when the current is switched off, just as a capacitor stores ½CV².">
+      <p class="stem">The energy stored in an inductor carrying current I is</p>
+      <button data-ok="0">LI, linear in the current.</button>
+      <button data-ok="1">½LI².</button>
+      <button data-ok="0">zero, since magnetic fields do no work.</button>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>Keep in mind</h2>
+  <ul class="takeaways">
+    <li>∮E·dl = −dΦ/dt: a changing magnetic flux induces an electric field. The same emf formula holds for motional emf, although the mechanisms differ.</li>
+    <li>Lenz’s law fixes the direction: the induced current opposes the change in flux.</li>
+    <li>Mutual and self inductance are geometric. A changing current induces an emf in a neighbouring loop or in its own circuit, with M = M₂₁ = M₁₂ and back emf −L dI/dt.</li>
+    <li>An LR circuit approaches its final current with time constant τ = L/R, and the energy stored is ½LI², recoverable as magnetic energy density B²/2μ₀.</li>
+  </ul>
+</section>
+
+
+  <section id="practice" class="practice">
+    <h2>Exam practice</h2>
+    <p>Questions in the style of the end semester paper: 3 marks for short answers, 5 marks for short essays. Try each before opening the answer.</p>
+    <div class="q"><p class="mark">3 marks</p><p>State Faraday’s law in integral and differential form.</p><details><summary>Show answer</summary><p>\[\oint\vec E\cdot d\vec l=-\frac{d\Phi}{dt}=-\int\frac{\partial\vec B}{\partial t}\cdot d\vec a,\qquad\nabla\times\vec E=-\frac{\partial\vec B}{\partial t}.\] A changing magnetic field induces an electric field, which drives the emf around a loop.</p></details></div><div class="q"><p class="mark">3 marks</p><p>State Lenz’s law. A magnet’s north pole is pushed toward a closed loop. In which sense does the induced current flow?</p><details><summary>Show answer</summary><p>Lenz’s law: the induced current flows in the direction that produces a field opposing the change in flux. As the north pole approaches, the flux through the loop (pointing away from the magnet) increases. The induced current therefore sets up a field pointing toward the magnet, so the loop faces the magnet as a north pole, which repels it. Seen from the magnet’s side the current is anticlockwise.</p></details></div><div class="q"><p class="mark">5 marks</p><p>A loop of area \(A\) lies in a uniform field \(B(t)=B_0\sin\omega t\) perpendicular to its plane. Find the induced emf, and its phase relative to the flux. Why is the electric field induced even though the loop is at rest?</p><details><summary>Show answer</summary><p>The flux is \(\Phi=AB_0\sin\omega t\), so \(\mathcal E=-d\Phi/dt=-AB_0\omega\cos\omega t\). The emf has the amplitude \(AB_0\omega\) and lags the flux by a quarter cycle: it is zero when \(\Phi\) is at its maximum and largest in magnitude when \(\Phi\) passes through zero.</p><p>A stationary loop feels no magnetic force, so the force on its charges must be electric. Faraday’s law says a changing \(\vec B\) is accompanied by an electric field with \(\nabla\times\vec E=-\partial\vec B/\partial t\), and this field drives the current. (Enrichment: the self-inductance \(L\) of a circuit gives a back emf \(-L\,dI/dt\), and the energy stored is \(\tfrac12LI^2\).)</p></details></div>
+  </section>
+  <footer class="source">Adapted from Griffiths, <em>Introduction to Electrodynamics</em> (4th ed.), §7.2, and the chapter notes at <a href="https://peppyhare.github.io/r/notes/griffiths/ch7-2/">peppyhare.github.io</a>.</footer>
+  <nav class="pager" aria-label="Lesson navigation"><a href="g-7-1.html">Previous: Electromotive Force</a><a href="g-7-3.html">Next: Maxwell’s Equations</a></nav>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+  function fit(c) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h, ctx };
+  }
+
+  // Slider readouts
+  [['fB', 'fBv'], ['fw', 'fwv'], ['fA', 'fAv'], ['ft', 'ftv'], ['rL', 'rLv'], ['rs', 'rsv'], ['rP', 'rPv'],
+   ['lE', 'lEv'], ['lR', 'lRv'], ['lL', 'lLv']].forEach(([id, out]) => {
+    const f = () => { $(out).textContent = $(id).value; };
+    $(id).addEventListener('input', f);
+    f();
+  });
+
+  // generic plot
+  function plot(cv, o) {
+    const { w, h, ctx } = fit(cv);
+    const pad = 22;
+    const X = (x) => pad + (x - o.xmin) / (o.xmax - o.xmin) * (w - 2 * pad);
+    const Y = (y) => h - pad - (y - o.ymin) / (o.ymax - o.ymin) * (h - 2 * pad);
+    const ink = css('--ink'), muted = css('--muted'), rule = css('--rule');
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = rule; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(X(o.xmin), Y(0)); ctx.lineTo(X(o.xmax), Y(0)); ctx.stroke();
+    (o.vlines || []).forEach((x) => {
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath(); ctx.moveTo(X(x), pad); ctx.lineTo(X(x), h - pad); ctx.stroke();
+      ctx.setLineDash([]);
+    });
+    const N = 500;
+    for (const c of o.curves) {
+      ctx.strokeStyle = c.color || ink; ctx.lineWidth = c.lw || 2.5;
+      ctx.setLineDash(c.dash || []);
+      ctx.beginPath(); let pen = false;
+      for (let i = 0; i <= N; i++) {
+        const x = o.xmin + (o.xmax - o.xmin) * i / N;
+        const y = c.f(x);
+        if (!isFinite(y)) { pen = false; continue; }
+        if (!pen) { ctx.moveTo(X(x), Y(y)); pen = true; } else ctx.lineTo(X(x), Y(y));
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    (o.markers || []).forEach((m) => {
+      ctx.beginPath(); ctx.arc(X(m.x), Y(m.y), 5, 0, Math.PI * 2);
+      ctx.fillStyle = m.color || ink; ctx.fill();
+    });
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'right'; ctx.fillText(o.xl || '', w - pad, h - 4);
+    ctx.textAlign = 'left'; ctx.fillText(o.yl || '', pad + 2, pad + 8);
+  }
+
+  // ---------- Faraday: sinusoidal field ----------
+  function drawFara() {
+    const B0 = +$('fB').value, om = +$('fw').value, A = +$('fA').value, t = +$('ft').value;
+    const flux = (x) => A * B0 * Math.sin(om * x);
+    const emf = (x) => -A * B0 * om * Math.cos(om * x);
+    const tmax = 2 * Math.PI / om * 2;
+    const ymax = 1.2 * A * B0 * Math.max(1, om);
+    plot($('fara'), {
+      xmin: 0, xmax: tmax, ymin: -ymax, ymax,
+      curves: [{ f: flux, color: css('--ink') }, { f: emf, color: css('--pos') }],
+      markers: [{ x: t, y: flux(t), color: css('--ink') }, { x: t, y: emf(t), color: css('--pos') }],
+      vlines: [t],
+      xl: 't', yl: 'Φ, 𝓔'
+    });
+    const Phi = flux(t), E = emf(t);
+    $('faraOut').innerHTML =
+      `Φ(t) = AB₀ sin ωt = ${Phi.toFixed(4)}<br>` +
+      `𝓔(t) = −dΦ/dt = −AB₀ω cos ωt = ${E.toFixed(4)}<br>` +
+      (E > 0 ? 'emf is positive: the induced current runs counterclockwise (viewed from above) so its field points up, opposing the flux change' :
+               E < 0 ? 'emf is negative: the induced current runs clockwise (viewed from above)' : 'emf is zero at this instant');
+  }
+
+  // ---------- Example 7.5: magnet through a ring ----------
+  function erf(x) {
+    // Abramowitz & Stegun 7.1.26
+    const s = x < 0 ? -1 : 1; x = Math.abs(x);
+    const t = 1 / (1 + 0.3275911 * x);
+    const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+    return s * y;
+  }
+  function drawRing() {
+    const L = +$('rL').value, w = +$('rs').value, P0 = +$('rP').value;
+    const t1 = 1.0, t2 = t1 + L;
+    const flux = (t) => P0 * 0.5 * (erf((t - t1) / w) - erf((t - t2) / w));
+    const emf = (t) => -P0 * (1 / (w * Math.sqrt(Math.PI))) * (Math.exp(-Math.pow((t - t1) / w, 2)) - Math.exp(-Math.pow((t - t2) / w, 2))) * 0.5 * 2;
+    const tmax = t2 + 1.5;
+    const ymax = 1.2 * P0;
+    const emfMax = Math.max(1, Math.abs(emf(t1)) * 1.1, Math.abs(emf(t2)) * 1.1);
+    const sc = ymax / emfMax;
+    plot($('ring'), {
+      xmin: 0, xmax: tmax, ymin: -ymax, ymax,
+      curves: [
+        { f: flux, color: css('--ink') },
+        { f: (t) => sc * emf(t), color: css('--pos'), lw: 2 }
+      ],
+      vlines: [t1, t2],
+      xl: 't', yl: 'Φ, 𝓔 (scaled)'
+    });
+    $('ringOut').innerHTML =
+      `peak flux = μ₀Mπa² in the model: Φ₀ = ${P0.toFixed(3)}<br>` +
+      `first spike (flux rising) emf = ${emf(t1).toExponential(2)}, current clockwise<br>` +
+      `second spike (flux falling) emf = ${emf(t2).toExponential(2)}, current counterclockwise<br>` +
+      `the emf graph is scaled to fit the axis; its shape is what matters`;
+  }
+
+  // ---------- Inductance calculator ----------
+  const MU = 1;
+  function setupLabels() {
+    const mode = $('indM').value;
+    const labels = mode === 'tor' ? ['N turns', 'height h', 'inner a', 'outer b']
+                 : mode === 'coax' ? ['length l', 'inner a', 'outer b', '']
+                 : ['n₁ (short)', 'n₂ (long)', 'radius a', 'length l'];
+    ['l1', 'l2', 'l3', 'l4'].forEach((id, i) => { $(id).textContent = labels[i]; });
+    $('rowp4').hidden = mode === 'coax';
+  }
+  function drawInd() {
+    setupLabels();
+    const mode = $('indM').value;
+    const p1 = +$('p1').value, p2 = +$('p2').value, p3 = +$('p3').value;
+    let p4 = +$('p4').value;
+    let out;
+    if (mode === 'tor') {
+      const a = p3, b = Math.max(p4, a + 0.1), N = p1, h = p2;
+      const L = MU * N * N * h / (2 * Math.PI) * Math.log(b / a);
+      out = `self inductance L = μ₀N²h/(2π) ln(b/a) = ${L.toFixed(5)} (μ₀ = 1)<br>` +
+            `SI: L = ${(4 * Math.PI * 1e-7 * N * N * h / (2 * Math.PI) * Math.log(b / a)).toExponential(3)} H`;
+    } else if (mode === 'coax') {
+      const l = p1, a = p2, b = Math.max(p3, a + 0.1);
+      const L = MU * l / (2 * Math.PI) * Math.log(b / a);
+      const W = MU * 1 * 1 * l / (4 * Math.PI) * Math.log(b / a);
+      out = `self inductance L = μ₀l/(2π) ln(b/a) = ${L.toFixed(5)} (μ₀ = 1)<br>` +
+            `energy per unit current squared, W/I² = μ₀l/4π ln(b/a) = ${W.toFixed(5)}, which gives L = 2W/I² as the notes show<br>` +
+            `SI: L = ${(4 * Math.PI * 1e-7 * l / (2 * Math.PI) * Math.log(b / a)).toExponential(3)} H`;
+    } else {
+      const n1 = p1, n2 = p2, a = p3, l = p4;
+      const M = MU * Math.PI * a * a * n1 * n2 * l;
+      out = `mutual inductance M = μ₀πa²n₁n₂l = ${M.toFixed(5)} (μ₀ = 1)<br>` +
+            `flux through the long solenoid per unit current = M, the same as the reverse calculation<br>` +
+            `SI: M = ${(4 * Math.PI * 1e-7 * Math.PI * a * a * n1 * n2 * l).toExponential(3)} H`;
+    }
+    $('indOut').innerHTML = out;
+  }
+
+  // ---------- LR circuit ----------
+  function drawLR() {
+    const E = +$('lE').value, R = +$('lR').value, L = +$('lL').value;
+    const I0 = E / R, tau = L / R;
+    const I = (t) => I0 * (1 - Math.exp(-t / tau));
+    const tmax = 5 * tau;
+    plot($('lr'), {
+      xmin: 0, xmax: tmax, ymin: 0, ymax: 1.1 * I0,
+      curves: [{ f: I, color: css('--ink') }],
+      markers: [{ x: tau, y: I(tau), color: css('--pos') }],
+      vlines: [tau],
+      xl: 't', yl: 'I'
+    });
+    const Ifin = I0;
+    $('lrOut').innerHTML =
+      `final current 𝓔₀/R = ${Ifin.toFixed(4)}<br>` +
+      `time constant τ = L/R = ${tau.toFixed(4)}; I(τ) = (1 − 1/e) I₀ = ${I(tau).toFixed(4)}<br>` +
+      `stored energy at the final current ½LI₀² = ${(0.5 * L * Ifin * Ifin).toFixed(4)}<br>` +
+      `back emf at t = 0 is −L dI/dt = −𝓔₀ (it balances the battery exactly at switch-on)`;
+  }
+
+  // ---------- Wiring ----------
+  function updateAll() { drawFara(); drawRing(); drawInd(); drawLR(); }
+  ['fB', 'fw', 'fA', 'ft'].forEach((id) => $(id).addEventListener('input', drawFara));
+  ['rL', 'rs', 'rP'].forEach((id) => $(id).addEventListener('input', drawRing));
+  ['p1', 'p2', 'p3', 'p4'].forEach((id) => $(id).addEventListener('input', drawInd));
+  $('indM').addEventListener('change', () => { drawInd(); });
+  ['lE', 'lR', 'lL'].forEach((id) => $(id).addEventListener('input', drawLR));
+  window.addEventListener('resize', updateAll);
+
+  // Quiz
+  document.querySelectorAll('.quiz .q').forEach((q) => {
+    q.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const ok = b.dataset.ok === '1';
+        q.querySelectorAll('button').forEach((x) => {
+          x.disabled = true;
+          if (x.dataset.ok === '1') x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        q.querySelector('.fb').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.dataset.why;
+      });
+    });
+  });
+
+  updateAll();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">MG4DSCPHY201 · Electromagnetic Theory · 4 credits · 60 hours<br>This page is maintained by: <strong>Dr. Noble P. Abraham</strong>, Mar Thoma College, Tiruvalla</div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

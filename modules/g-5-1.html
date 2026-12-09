@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lorentz Force Law · Electromagnetic Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/units.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Electromagnetic Theory</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">Syllabus</a><a href="../modules/module-1.html">Module 1</a><a href="../modules/module-2.html" aria-current="page">Module 2</a><a href="../modules/module-3.html">Module 3</a><a href="../modules/module-4.html">Module 4</a><a href="../resources.html">Resources</a></nav>
+  </div>
+</header>
+<main id="main"><noscript><p class="fig-note">The interactive explorers on this page need JavaScript. The text and figures are still available.</p></noscript>
+
+<div class="unit">
+  <p class="crumbs"><a href="module-2.html">Module 2 · Magnetostatics</a> › The Lorentz Force Law</p>
+  <h1>The Lorentz Force Law</h1>
+  <p class="lede">Moving charges feel a force that has no electrostatic counterpart. The magnetic force is perpendicular to velocity, so it bends trajectories without doing work. The explorers below let you watch that happen.</p>
+  <div class="meta"><span>Unit 2.1</span><span>Griffiths §5.1</span><span><a href="../about.html#co3">CO 3</a></span></div>
+  
+  <div class="goals"><h2>Syllabus coverage</h2><p><strong>Unit 2.1 Lorentz force law.</strong> Lorentz force law, Magnetic fields, Magnetic forces, Currents.</p>
+    <h2>By the end of this lesson you should be able to</h2><ul><li>Write the Lorentz force and explain why the magnetic force does no work.</li><li>Find the radius, frequency and drift of a charge in uniform \(\vec B\) and crossed \(\vec E\) and \(\vec B\).</li><li>Relate \(\vec J\), \(\vec K\) and \(I\) and write the force on a current.</li></ul></div>
+  
+
+<section id="magnetic">
+  <h2>5.1.1 Magnetic fields</h2>
+  <p>The basic problem of classical electrodynamics is the force that a set of source charges exerts on a test charge. Electrostatics covers sources at rest. Once sources move, something new appears. Two parallel wires carrying current in the same direction attract, and wires carrying opposite currents repel. Neither wire is electrically charged, so the force cannot be electrostatic. A moving charge produces a magnetic field <span>\(\vec{B}\)</span> in addition to <span>\(\vec{E}\)</span>. Compass needles follow <span>\(\vec{B}\)</span>.</p>
+  <p>Unlike the electric field, a magnetic field circles the wire rather than pointing toward or away from it. The right-hand rule gives its direction: thumb along the current, fingers curling in the direction of <span>\(\vec{B}\)</span>. That circulation is why the force on a parallel wire points sideways, not along the line joining the wires.</p>
+
+  <h2>5.1.2 Magnetic forces</h2>
+  <p>The directions fit a cross product. The magnetic force on a charge <span>\(Q\)</span> moving with velocity <span>\(\vec{v}\)</span> is</p>
+  <p>\[ \vec{F}_{\text{mag}} = Q(\vec{v}\times\vec{B}) \]</p>
+  <p>This is the magnetic part of the Lorentz force law. With electric fields as well, the total force is</p>
+  <p>\[ \vec{F} = Q\left[\vec{E} + (\vec{v}\times\vec{B})\right] \]</p>
+  <p>The magnetic force is an axiom, justified by experiment. Its most distinctive property follows directly from the cross product: the force is always perpendicular to the velocity. It can change the direction of motion but never the speed.</p>
+
+  <h3>Example 5.1: cyclotron motion</h3>
+  <p>A uniform field <span>\(\vec{B}\)</span> points into the page, and a charge moves in a circle of radius <span>\(R\)</span> with speed <span>\(v\)</span>. The magnetic force must supply the centripetal acceleration:</p>
+  <p>\[ QvB = m\frac{v^2}{R} \quad\Longrightarrow\quad p = QBR \]</p>
+  <p>This is the cyclotron formula. Measuring the radius of the path in a known field gives the momentum of the particle, which is how momenta of elementary particles are measured. If the particle also has a velocity component along <span>\(\vec{B}\)</span>, that component is unaffected, and the path becomes a helix. The explorer below uses a uniform field and a free start, so you can watch the cyclotron motion and the drift that an added electric field produces.</p>
+</section>
+
+<section id="crossed">
+  <h2>Example 5.2: cycloid motion in crossed fields</h2>
+  <p>Add a uniform electric field perpendicular to the magnetic one. A particle released from rest is first accelerated by the electric field. As it speeds up, the magnetic force bends its path around, and when it moves against the electric force it slows down. The result is a cycloid, and the average motion is perpendicular to <span>\(\vec{E}\)</span>.</p>
+  <p>In the coordinates of the explorer, the particle obeys</p>
+  <p>\[ \ddot{x} = \frac{q}{m}\left(E + \dot{y}B\right), \qquad \ddot{y} = -\frac{q}{m}\dot{x}B \]</p>
+  <p>The cyclotron frequency is <span>\(\omega = qB/m\)</span>. The drift velocity <span>\(E/B\)</span> is the speed at which the cycloid’s guiding centre moves, and it is perpendicular to both fields.</p>
+
+  <div class="panel">
+    <canvas id="traj" class="fig" style="height:auto;aspect-ratio:1;max-height:340px" aria-label="Charged particle trajectory in crossed electric and magnetic fields"></canvas>
+    <div class="legend"><span class="pos">particle path</span><span class="ink">velocity</span></div>
+    <div class="row"><label for="tB">magnetic B (out of page)</label><input type="range" id="tB" min="0.2" max="2" step="0.05" value="1"><output id="tBv" for="tB"></output></div>
+    <div class="row"><label for="tE">electric E (along x)</label><input type="range" id="tE" min="-1.5" max="1.5" step="0.05" value="0.6"><output id="tEv" for="tE"></output></div>
+    <div class="row"><label for="tvx">initial vₓ</label><input type="range" id="tvx" min="-2" max="2" step="0.05" value="0"><output id="tvxv" for="tvx"></output></div>
+    <div class="row"><label for="tvy">initial v_y</label><input type="range" id="tvy" min="-2" max="2" step="0.05" value="0"><output id="tvyv" for="tvy"></output></div>
+    <div class="btns">
+      <button class="btn" id="tRun">pause</button>
+      <button class="btn" id="tReset">restart</button>
+    </div>
+    <div id="trajOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">Units: q = m = 1. With the default settings the particle starts at rest and traces a cycloid, drifting along −y at speed E/B. Set the initial velocity to a nonzero value with E = 0 to see a pure circle of radius v/B.</p>
+</section>
+
+<section id="workless">
+  <figure class="sfig"><svg viewBox="0 0 640 200" role="img" aria-label="A charge entering a uniform B at an angle: the component of v perpendicular to B circles, the parallel component is untouched, and the path is a helix about the field line."><defs><marker id="ai105" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa105" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><line x1="30" y1="100" x2="615" y2="100" style="stroke:#c2410c" stroke-width="1.6" marker-end="url(#aa105)"/><polyline points="88.0,100.0 88.4,101.1 88.8,102.3 89.2,103.4 89.6,104.6 89.9,105.7 90.2,106.8 90.5,108.0 90.8,109.1 91.1,110.2 91.3,111.3 91.5,112.4 91.7,113.5 91.9,114.6 92.1,115.6 92.2,116.7 92.4,117.7 92.5,118.8 92.5,119.8 92.6,120.8 92.7,121.8 92.7,122.7 92.7,123.7 92.7,124.6 92.7,125.5 92.7,126.4 92.6,127.3 92.5,128.2 92.4,129.0 92.3,129.8 92.2,130.6 92.1,131.4 92.0,132.1 91.8,132.9 91.6,133.6 91.5,134.2 91.3,134.9 91.1,135.5 90.9,136.1 90.6,136.7 90.4,137.2 90.2,137.7 89.9,138.2 89.6,138.7 89.4,139.1 89.1,139.5 88.8,139.9 88.5,140.2 88.2,140.5 87.9,140.8 87.6,141.1 87.3,141.3 87.0,141.5 86.7,141.7 86.3,141.8 86.0,141.9 85.7,142.0 85.4,142.0 85.0,142.0 84.7,142.0 84.4,141.9 84.1,141.8 83.7,141.7 83.4,141.6 83.1,141.4 82.8,141.2 82.5,140.9 82.2,140.7 81.9,140.4 81.6,140.0 81.3,139.7 81.0,139.3 80.7,138.9 80.5,138.4 80.2,137.9 80.0,137.4 79.7,136.9 79.5,136.3 79.3,135.7 79.1,135.1 78.9,134.5 78.7,133.8 78.5,133.1 78.4,132.4 78.2,131.7 78.1,130.9 78.0,130.1 77.9,129.3 77.8,128.5 77.7,127.6 77.6,126.8 77.6,125.9 77.6,125.0 77.6,124.0 77.6,123.1 77.6,122.1 77.6,121.2 77.7,120.2 77.8,119.1 77.9,118.1 78.0,117.1 78.1,116.0 78.3,115.0 78.4,113.9 78.6,112.8 78.9,111.7 79.1,110.6 79.3,109.5 79.6,108.4 79.9,107.3 80.2,106.1 80.6,105.0 80.9,103.9 81.3,102.7 81.7,101.6 82.1,100.4 82.5,99.3 83.0,98.2 83.5,97.0 84.0,95.9 84.5,94.7 85.0,93.6 85.6,92.5 86.2,91.4 86.8,90.2 87.4,89.1 88.1,88.0 88.7,86.9 89.4,85.9 90.1,84.8 90.8,83.7 91.6,82.7 92.3,81.6 93.1,80.6 93.9,79.6 94.7,78.6 95.5,77.6 96.4,76.7 97.3,75.7 98.1,74.8 99.0,73.9 100.0,73.0 100.9,72.2 101.8,71.3 102.8,70.5 103.8,69.7 104.8,68.9 105.8,68.1 106.8,67.4 107.8,66.7 108.9,66.0 109.9,65.4 111.0,64.7 112.1,64.1 113.2,63.5 114.3,63.0 115.4,62.5 116.5,62.0 117.7,61.5 118.8,61.0 119.9,60.6 121.1,60.3 122.3,59.9 123.4,59.6 124.6,59.3 125.8,59.0 127.0,58.8 128.1,58.6 129.3,58.4 130.5,58.3 131.7,58.1 132.9,58.1 134.1,58.0 135.3,58.0 136.5,58.0 137.7,58.1 138.9,58.1 140.1,58.2 141.3,58.4 142.5,58.5 143.7,58.7 144.8,59.0 146.0,59.2 147.2,59.5 148.4,59.8 149.5,60.2 150.7,60.6 151.8,61.0 153.0,61.4 154.1,61.9 155.2,62.4 156.3,62.9 157.4,63.5 158.5,64.0 159.6,64.6 160.7,65.3 161.7,65.9 162.8,66.6 163.8,67.3 164.9,68.0 165.9,68.8 166.9,69.6 167.8,70.4 168.8,71.2 169.8,72.0 170.7,72.9 171.6,73.8 172.5,74.7 173.4,75.6 174.3,76.5 175.1,77.5 176.0,78.5 176.8,79.5 177.6,80.5 178.4,81.5 179.1,82.5 179.9,83.6 180.6,84.6 181.3,85.7 182.0,86.8 182.6,87.9 183.3,89.0 183.9,90.1 184.5,91.2 185.1,92.3 185.7,93.4 186.2,94.6 186.7,95.7 187.2,96.8 187.7,98.0 188.2,99.1 188.6,100.3 189.1,101.4 189.5,102.5 189.8,103.7 190.2,104.8 190.5,106.0 190.8,107.1 191.1,108.2 191.4,109.3 191.7,110.4 191.9,111.5 192.1,112.6 192.3,113.7 192.5,114.8 192.7,115.9 192.8,116.9 192.9,118.0 193.0,119.0 193.1,120.0 193.2,121.0 193.2,122.0 193.2,122.9 193.2,123.9 193.2,124.8 193.2,125.7 193.2,126.6 193.1,127.5 193.0,128.4 193.0,129.2 192.9,130.0 192.7,130.8 192.6,131.6 192.5,132.3 192.3,133.0 192.1,133.7 192.0,134.4 191.8,135.0 191.6,135.6 191.3,136.2 191.1,136.8 190.9,137.3 190.6,137.9 190.4,138.3 190.1,138.8 189.8,139.2 189.6,139.6 189.3,140.0 189.0,140.3 188.7,140.6 188.4,140.9 188.1,141.1 187.7,141.4 187.4,141.5 187.1,141.7 186.8,141.8 186.5,141.9 186.1,142.0 185.8,142.0 185.5,142.0 185.2,142.0 184.8,141.9 184.5,141.8 184.2,141.7 183.9,141.5 183.6,141.3 183.2,141.1 182.9,140.9 182.6,140.6 182.3,140.3 182.0,139.9 181.8,139.6 181.5,139.2 181.2,138.8 180.9,138.3 180.7,137.8 180.4,137.3 180.2,136.8 180.0,136.2 179.8,135.6 179.6,135.0 179.4,134.3 179.2,133.7 179.0,133.0 178.9,132.2 178.7,131.5 178.6,130.7 178.5,129.9 178.4,129.1 178.3,128.3 178.2,127.4 178.2,126.6 178.1,125.7 178.1,124.8 178.1,123.8 178.1,122.9 178.1,121.9 178.2,120.9 178.2,119.9 178.3,118.9 178.4,117.9 178.5,116.8 178.7,115.8 178.8,114.7 179.0,113.6 179.2,112.6 179.4,111.5 179.7,110.4 179.9,109.2 180.2,108.1 180.5,107.0 180.8,105.9 181.2,104.7 181.5,103.6 181.9,102.5 182.3,101.3 182.7,100.2 183.2,99.0 183.6,97.9 184.1,96.7 184.6,95.6 185.2,94.5 185.7,93.3 186.3,92.2 186.9,91.1 187.5,90.0 188.1,88.9 188.7,87.8 189.4,86.7 190.1,85.6 190.8,84.5 191.5,83.5 192.3,82.4 193.0,81.4 193.8,80.4 194.6,79.4 195.4,78.4 196.3,77.4 197.1,76.5 198.0,75.5 198.9,74.6 199.8,73.7 200.7,72.8 201.6,72.0 202.6,71.1 203.6,70.3 204.5,69.5 205.5,68.7 206.6,68.0 207.6,67.2 208.6,66.5 209.7,65.9 210.7,65.2 211.8,64.6 212.9,64.0 214.0,63.4 215.1,62.9 216.2,62.3 217.3,61.8 218.4,61.4 219.6,60.9 220.7,60.5 221.9,60.2 223.1,59.8 224.2,59.5 225.4,59.2 226.6,59.0 227.8,58.7 228.9,58.5 230.1,58.4 231.3,58.2 232.5,58.1 233.7,58.1 234.9,58.0 236.1,58.0 237.3,58.0 238.5,58.1 239.7,58.2 240.9,58.3 242.1,58.4 243.3,58.6 244.5,58.8 245.6,59.0 246.8,59.3 248.0,59.6 249.2,59.9 250.3,60.3 251.5,60.7 252.6,61.1 253.8,61.5 254.9,62.0 256.0,62.5 257.1,63.0 258.2,63.6 259.3,64.2 260.4,64.8 261.5,65.4 262.5,66.1 263.6,66.8 264.6,67.5 265.6,68.2 266.6,69.0 267.6,69.7 268.6,70.6 269.6,71.4 270.5,72.2 271.4,73.1 272.4,74.0 273.3,74.9 274.1,75.8 275.0,76.8 275.8,77.7 276.7,78.7 277.5,79.7 278.3,80.7 279.1,81.7 279.8,82.8 280.6,83.8 281.3,84.9 282.0,85.9 282.7,87.0 283.3,88.1 284.0,89.2 284.6,90.3 285.2,91.4 285.8,92.6 286.3,93.7 286.9,94.8 287.4,96.0 287.9,97.1 288.4,98.2 288.8,99.4 289.3,100.5 289.7,101.7 290.1,102.8 290.4,104.0 290.8,105.1 291.1,106.2 291.4,107.4 291.7,108.5 292.0,109.6 292.3,110.7 292.5,111.8 292.7,112.9 292.9,114.0 293.1,115.1 293.2,116.1 293.4,117.2 293.5,118.2 293.6,119.2 293.6,120.2 293.7,121.2 293.7,122.2 293.8,123.2 293.8,124.1 293.8,125.0 293.7,126.0 293.7,126.8 293.6,127.7 293.6,128.6 293.5,129.4 293.4,130.2 293.2,131.0 293.1,131.7 293.0,132.5 292.8,133.2 292.6,133.9 292.4,134.5 292.2,135.2 292.0,135.8 291.8,136.4 291.6,136.9 291.3,137.5 291.1,138.0 290.8,138.4 290.6,138.9 290.3,139.3 290.0,139.7 289.7,140.1 289.4,140.4 289.1,140.7 288.8,140.9 288.5,141.2 288.2,141.4 287.9,141.6 287.6,141.7 287.2,141.8 286.9,141.9 286.6,142.0 286.3,142.0 285.9,142.0 285.6,142.0 285.3,141.9 285.0,141.8 284.6,141.6 284.3,141.5 284.0,141.3 283.7,141.1 283.4,140.8 283.1,140.5 282.8,140.2 282.5,139.9 282.2,139.5 281.9,139.1 281.7,138.6 281.4,138.2 281.2,137.7 280.9,137.2 280.7,136.6 280.5,136.1 280.2,135.5 280.0,134.8 279.8,134.2 279.7,133.5 279.5,132.8 279.3,132.1 279.2,131.3 279.1,130.6 279.0,129.8 278.9,128.9 278.8,128.1 278.7,127.2 278.7,126.4 278.6,125.5 278.6,124.5 278.6,123.6 278.6,122.7 278.7,121.7 278.7,120.7 278.8,119.7 278.9,118.7 279.0,117.6 279.1,116.6 279.2,115.5 279.4,114.5 279.6,113.4 279.8,112.3 280.0,111.2 280.3,110.1 280.5,109.0 280.8,107.9 281.1,106.7 281.4,105.6 281.8,104.5 282.1,103.3 282.5,102.2 282.9,101.1 283.4,99.9 283.8,98.8 284.3,97.6 284.8,96.5 285.3,95.3 285.8,94.2 286.4,93.1 286.9,92.0 287.5,90.8 288.1,89.7 288.8,88.6 289.4,87.5 290.1,86.4 290.8,85.4 291.5,84.3 292.2,83.2 293.0,82.2 293.7,81.2 294.5,80.2 295.3,79.2 296.2,78.2 297.0,77.2 297.9,76.2 298.7,75.3" fill="none" style="stroke:var(--accent)" stroke-width="1.6"/><path d="M298.7,75.3 L296.2,82.6 L291.6,78.2z" style="fill:var(--accent)"/><text x="615" y="88" text-anchor="end" font-size="16" fill="currentColor">B</text><text x="60" y="40" text-anchor="start" font-size="13" fill="currentColor">v</text><text x="330" y="185" text-anchor="middle" font-size="12" fill="currentColor">radius r = mv⊥/(qB)   ·   pitch set by v∥</text></svg><figcaption>A charge entering a uniform B at an angle: the component of v perpendicular to B circles, the parallel component is untouched, and the path is a helix about the field line.</figcaption></figure>
+<h2>Magnetic forces do no work</h2>
+  <p>Because the magnetic force is perpendicular to the velocity, the power it delivers, <span>\(\vec{F}\cdot\vec{v}\)</span>, is always zero. Magnetic forces redirect particles but cannot speed them up or slow them down. That is an elementary consequence of the law, but in practice it can look false. A magnetic crane lifts a car, and something is clearly doing work. The example below shows who the working agent really is.</p>
+
+  <h3>Example 5.3: a current loop in a field</h3>
+  <p>A rectangular loop of width <span>\(a\)</span> hangs with one horizontal segment in a uniform field <span>\(\vec{B}\)</span>, and supports a mass <span>\(m\)</span>. The magnetic force on the horizontal segment is <span>\(IBa\)</span>, and balancing gravity gives</p>
+  <p>\[ I = \frac{mg}{Ba} \]</p>
+  <p>Increasing the current lifts the weight, and the magnetic force seems to do the work <span>\(IBah\)</span>. But once the loop moves, the charges in the wire acquire an upward velocity component. The magnetic force on them now tilts backward, perpendicular to their net motion, so it does no work on each charge. Its backward horizontal component opposes the current, and the battery must push harder against it. The battery does the work, and the magnetic force only redirects the battery’s effort from horizontal to vertical.</p>
+
+  <div class="panel">
+    <div class="row"><label for="lI">current I (A)</label><input type="range" id="lI" min="0.5" max="6" step="0.1" value="2"><output id="lIv" for="lI"></output></div>
+    <div class="row"><label for="lB">field B (T)</label><input type="range" id="lB" min="0.2" max="2" step="0.05" value="1"><output id="lBv" for="lB"></output></div>
+    <div class="row"><label for="la">width a (m)</label><input type="range" id="la" min="0.1" max="1" step="0.05" value="0.5"><output id="lav" for="la"></output></div>
+    <div id="loopOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">The gravitational weight is taken as mg with m = 0.1 kg and g = 9.8 m/s² for the readout. The balancing current I = mg/Ba is the value at which the loop just hangs in mid-air.</p>
+</section>
+
+<section id="spec">
+  <figure class="sfig"><svg viewBox="0 0 640 236" role="img" aria-label="A velocity selector: crossed E and B exert opposite forces on a positive charge, which cancel only for v = E/B. This is the first stage of the mass spectrometer."><defs><marker id="ai206" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa206" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><line x1="130" y1="50" x2="500" y2="50" style="stroke:currentColor" stroke-width="5"/><line x1="130" y1="190" x2="500" y2="190" style="stroke:currentColor" stroke-width="5"/><text x="112" y="56" text-anchor="end" font-size="16" fill="currentColor">+</text><text x="112" y="196" text-anchor="end" font-size="16" fill="currentColor">−</text><circle cx="170" cy="85" r="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><line x1="166" y1="81" x2="174" y2="89" style="stroke:currentColor" stroke-width="1.2"/><line x1="174" y1="81" x2="166" y2="89" style="stroke:currentColor" stroke-width="1.2"/><circle cx="170" cy="155" r="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><line x1="166" y1="151" x2="174" y2="159" style="stroke:currentColor" stroke-width="1.2"/><line x1="174" y1="151" x2="166" y2="159" style="stroke:currentColor" stroke-width="1.2"/><circle cx="220" cy="85" r="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><line x1="216" y1="81" x2="224" y2="89" style="stroke:currentColor" stroke-width="1.2"/><line x1="224" y1="81" x2="216" y2="89" style="stroke:currentColor" stroke-width="1.2"/><circle cx="220" cy="155" r="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><line x1="216" y1="151" x2="224" y2="159" style="stroke:currentColor" stroke-width="1.2"/><line x1="224" y1="151" x2="216" y2="159" style="stroke:currentColor" stroke-width="1.2"/><circle cx="270" cy="85" r="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><line x1="266" y1="81" x2="274" y2="89" style="stroke:currentColor" stroke-width="1.2"/><line x1="274" y1="81" x2="266" y2="89" style="stroke:currentColor" stroke-width="1.2"/><circle cx="270" cy="155" r="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><line x1="266" y1="151" x2="274" y2="159" style="stroke:currentColor" stroke-width="1.2"/><line x1="274" y1="151" x2="266" y2="159" style="stroke:currentColor" stroke-width="1.2"/><circle cx="320" cy="85" r="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><line x1="316" y1="81" x2="324" y2="89" style="stroke:currentColor" stroke-width="1.2"/><line x1="324" y1="81" x2="316" y2="89" style="stroke:currentColor" stroke-width="1.2"/><circle cx="320" cy="155" r="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><line x1="316" y1="151" x2="324" y2="159" style="stroke:currentColor" stroke-width="1.2"/><line x1="324" y1="151" x2="316" y2="159" style="stroke:currentColor" stroke-width="1.2"/><circle cx="370" cy="85" r="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><line x1="366" y1="81" x2="374" y2="89" style="stroke:currentColor" stroke-width="1.2"/><line x1="374" y1="81" x2="366" y2="89" style="stroke:currentColor" stroke-width="1.2"/><circle cx="370" cy="155" r="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><line x1="366" y1="151" x2="374" y2="159" style="stroke:currentColor" stroke-width="1.2"/><line x1="374" y1="151" x2="366" y2="159" style="stroke:currentColor" stroke-width="1.2"/><circle cx="420" cy="85" r="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><line x1="416" y1="81" x2="424" y2="89" style="stroke:currentColor" stroke-width="1.2"/><line x1="424" y1="81" x2="416" y2="89" style="stroke:currentColor" stroke-width="1.2"/><circle cx="420" cy="155" r="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><line x1="416" y1="151" x2="424" y2="159" style="stroke:currentColor" stroke-width="1.2"/><line x1="424" y1="151" x2="416" y2="159" style="stroke:currentColor" stroke-width="1.2"/><circle cx="470" cy="85" r="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><line x1="466" y1="81" x2="474" y2="89" style="stroke:currentColor" stroke-width="1.2"/><line x1="474" y1="81" x2="466" y2="89" style="stroke:currentColor" stroke-width="1.2"/><circle cx="470" cy="155" r="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><line x1="466" y1="151" x2="474" y2="159" style="stroke:currentColor" stroke-width="1.2"/><line x1="474" y1="151" x2="466" y2="159" style="stroke:currentColor" stroke-width="1.2"/><line x1="150" y1="120" x2="330" y2="120" style="stroke:currentColor" stroke-width="2.4" marker-end="url(#ai206)"/><circle cx="330" cy="120" r="6" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><line x1="330" y1="120" x2="330" y2="170" style="stroke:var(--accent)" stroke-width="2.4" marker-end="url(#aa206)"/><line x1="330" y1="120" x2="330" y2="70" style="stroke:#c2410c" stroke-width="2.4" marker-end="url(#aa206)"/><text x="235" y="110" text-anchor="middle" font-size="14" fill="currentColor">v</text><text x="344" y="175" text-anchor="start" font-size="14" fill="currentColor">qE</text><text x="344" y="75" text-anchor="start" font-size="14" fill="currentColor">qvB</text><text x="560" y="95" text-anchor="start" font-size="12" fill="currentColor">B into page</text><text x="560" y="125" text-anchor="start" font-size="12" fill="currentColor">E downward</text><text x="320" y="222" text-anchor="middle" font-size="12" fill="currentColor">only v = E/B passes straight through the slit</text></svg><figcaption>A velocity selector: crossed E and B exert opposite forces on a positive charge, which cancel only for v = E/B. This is the first stage of the mass spectrometer.</figcaption></figure>
+<h2>Example 5.2b: the mass spectrometer</h2>
+  <p>Ions accelerated through a potential difference <span>\(\Delta V\)</span> enter a magnetic field and move in a circle of radius <span>\(R\)</span>. Energy conservation gives the speed, and the cyclotron formula gives the radius:</p>
+  <p>\[ R = \frac{1}{B}\sqrt{\frac{2m\,|\Delta V|}{q}} \]</p>
+  <p>A detector placed half a circle away, at distance <span>\(2R\)</span>, measures the radius and so the mass-to-charge ratio. Different isotopes land at different points.</p>
+
+  <div class="panel">
+    <canvas id="ms" class="fig" style="height:220px" aria-label="Ions following a semicircle to a detector"></canvas>
+    <div class="legend"><span class="ink">ion path (semicircle)</span><span class="pos">detector</span></div>
+    <div class="row"><label for="mm">mass m (u)</label><input type="range" id="mm" min="1" max="240" step="1" value="12"><output id="mmv" for="mm"></output></div>
+    <div class="row"><label for="mV">voltage ΔV (V)</label><input type="range" id="mV" min="100" max="5000" step="50" value="2000"><output id="mVv" for="mV"></output></div>
+    <div class="row"><label for="mB">field B (T)</label><input type="range" id="mB" min="0.1" max="1.5" step="0.05" value="0.5"><output id="mBv" for="mB"></output></div>
+    <div id="msOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">Charge q = e and 1 u = 1.6605 × 10⁻²⁷ kg. Heavier isotopes curve on wider paths, so the detector position separates them.</p>
+</section>
+
+<section id="currents">
+  <h2>5.1.3 Currents</h2>
+  <p>Current is charge per unit time, measured in amperes, and it is a vector. A line charge <span>\(\lambda\)</span> moving at speed <span>\(v\)</span> carries current <span>\(I = \lambda v\)</span>. For a continuous flow, the volume current density is <span>\(\vec{J} = \rho\vec{v}\)</span>, and the current through a surface is</p>
+  <p>\[ I = \int \vec{J}\cdot d\vec{a} \]</p>
+  <p>The magnetic force on a volume current is then <span>\(\int(\vec{J}\times\vec{B})\,d\tau\)</span>, and for a line or surface current the same structure gives <span>\(\int I\,d\vec{l}\times\vec{B}\)</span> or <span>\(\int\vec{K}\times\vec{B}\,da\)</span>.</p>
+
+  <h3>Example 5.4: a non-uniform current</h3>
+  <p>Suppose current density grows with distance from the axis of a wire of radius <span>\(a\)</span>, as <span>\(J = ks\)</span>. Integrating over the cross section, with <span>\(da_\perp = s\,ds\,d\phi\)</span>, gives</p>
+  <p>\[ I = \int_0^a\!\!\int_0^{2\pi} ks\cdot s\,ds\,d\phi = \frac{2\pi k a^3}{3} \]</p>
+
+  <div class="panel">
+    <div class="row"><label for="jk">constant k</label><input type="range" id="jk" min="0.1" max="3" step="0.05" value="1"><output id="jkv" for="jk"></output></div>
+    <div class="row"><label for="ja">radius a</label><input type="range" id="ja" min="0.2" max="2" step="0.05" value="1"><output id="jav" for="ja"></output></div>
+    <div id="jOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+</section>
+
+<section id="check">
+  <h2>Check yourself</h2>
+  <div class="quiz">
+    <div class="q" data-why="The magnetic force is always perpendicular to the velocity, so its power F·v is zero. It changes direction, not speed.">
+      <p class="stem">A charged particle moves through a pure magnetic field. Which statement is true?</p>
+      <button data-ok="0">The magnetic force speeds it up in the direction of motion.</button>
+      <button data-ok="1">The magnetic force does no work, since it is always perpendicular to the velocity.</button>
+      <button data-ok="0">The magnetic force does work whenever the field is nonuniform.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="The average motion of a cycloid is the E×B drift, at speed E/B and perpendicular to both fields.">
+      <p class="stem">A charge released from rest in crossed uniform fields E and B (perpendicular to each other) moves on a cycloid. Its average velocity is</p>
+      <button data-ok="0">along E, at speed E/B.</button>
+      <button data-ok="1">perpendicular to both E and B, at speed E/B.</button>
+      <button data-ok="0">zero, since the path is closed.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="A volume current is J = ρv, and the current through a surface is the flux of J through it.">
+      <p class="stem">The total current crossing a surface S is</p>
+      <button data-ok="0">the volume integral of ρ over S.</button>
+      <button data-ok="1">∫ J·da over S.</button>
+      <button data-ok="0">the magnitude of J at the centre of S.</button>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>Keep in mind</h2>
+  <ul class="takeaways">
+    <li>The total force is F = q(E + v×B). The magnetic part is always perpendicular to v and does no work.</li>
+    <li>A charge in a uniform field circles with radius R = mv⊥/qB and angular frequency ω = qB/m, and momentum is p = qBR.</li>
+    <li>With perpendicular E and B, a charge released from rest drifts at E/B, perpendicular to both.</li>
+    <li>Currents are vectors. J = ρv and I = ∫J·da, and charge conservation gives ∇·J = −∂ρ/∂t.</li>
+  </ul>
+</section>
+
+
+  <section id="practice" class="practice">
+    <h2>Exam practice</h2>
+    <p>Questions in the style of the end semester paper: 3 marks for short answers, 5 marks for short essays. Try each before opening the answer.</p>
+    <div class="q"><p class="mark">3 marks</p><p>State the Lorentz force law and explain why the magnetic force does no work.</p><details><summary>Show answer</summary><p>\(\vec F=Q\,[\vec E+(\vec v\times\vec B)]\). The magnetic part is perpendicular to \(\vec v\), so its power \(\vec F\cdot\vec v\) is zero. It changes the direction of motion but not the speed.</p></details></div><div class="q"><p class="mark">3 marks</p><p>A particle of charge \(q\) and mass \(m\) moves with speed \(v\) perpendicular to a uniform field \(\vec B\). Find the radius of its path and its angular frequency.</p><details><summary>Show answer</summary><p>The magnetic force supplies the centripetal force: \(qvB=mv^2/R\), so \(R=mv/qB\) (equivalently \(p=qBR\)). The angular frequency is \(\omega=v/R=qB/m\), independent of the speed.</p></details></div><div class="q"><p class="mark">5 marks</p><p>A charge \(q\) is released from rest in uniform crossed fields \(\vec E=E\hat x\) and \(\vec B=B\hat z\). Describe the motion and find the drift velocity.</p><details><summary>Show answer</summary><p>With \(\omega=qB/m\), the equations of motion are \(\ddot x=\tfrac qm(E+\dot yB)\) and \(\ddot y=-\tfrac qm\dot xB\). The solution starting from rest is \[x=\frac{E}{\omega B}(1-\cos\omega t),\qquad y=-\frac EB\Big(t-\frac{\sin\omega t}{\omega}\Big).\] This is a cycloid: a circular motion at frequency \(\omega\) superposed on a steady drift. The drift velocity is \(-(E/B)\hat y=\vec E\times\vec B/B^2\), perpendicular to both fields and independent of \(q\) and \(m\).</p></details></div>
+  </section>
+  <footer class="source">Adapted from Griffiths, <em>Introduction to Electrodynamics</em> (4th ed.), §5.1, and the chapter notes at <a href="https://peppyhare.github.io/r/notes/griffiths/ch5-1/">peppyhare.github.io</a>.</footer>
+  <nav class="pager" aria-label="Lesson navigation"><a href="module-2.html">Module 2 overview</a><a href="g-5-2.html">Next: The Biot-Savart Law</a></nav>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+  function fit(c) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h, ctx };
+  }
+
+  function arrow(ctx, x1, y1, x2, y2, color, lw) {
+    ctx.save();
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    const hl = 6 + lw;
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(a - 0.4), y2 - hl * Math.sin(a - 0.4));
+    ctx.lineTo(x2 - hl * Math.cos(a + 0.4), y2 - hl * Math.sin(a + 0.4));
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  // Slider readouts
+  [['tB', 'tBv'], ['tE', 'tEv'], ['tvx', 'tvxv'], ['tvy', 'tvyv'],
+   ['lI', 'lIv'], ['lB', 'lBv'], ['la', 'lav'], ['mm', 'mmv'], ['mV', 'mVv'], ['mB', 'mBv'],
+   ['jk', 'jkv'], ['ja', 'jav']].forEach(([id, out]) => {
+    const f = () => { $(out).textContent = $(id).value; };
+    $(id).addEventListener('input', f);
+    f();
+  });
+
+  // ---------- Crossed fields: particle trajectory ----------
+  // B = B ẑ (out of the page), E = E x̂, q = m = 1.
+  // ẍ = E + ẏB,   ÿ = −ẋB
+  let st = { x: 0, y: 0, vx: 0, vy: 0 };
+  let trail = [];
+  let running = !window.matchMedia('(prefers-reduced-motion: reduce)').matches, animId = null;
+
+  function accel(vx, vy) {
+    const B = +$('tB').value, E = +$('tE').value;
+    return [E + vy * B, -vx * B];
+  }
+  function deriv(s) {
+    const [ax, ay] = accel(s[2], s[3]);
+    return [s[2], s[3], ax, ay];
+  }
+  function rk4(s, dt) {
+    const k1 = deriv(s);
+    const s1 = s.map((v, i) => v + dt / 2 * k1[i]);
+    const k2 = deriv(s1);
+    const s2 = s.map((v, i) => v + dt / 2 * k2[i]);
+    const k3 = deriv(s2);
+    const s3 = s.map((v, i) => v + dt * k3[i]);
+    const k4 = deriv(s3);
+    return s.map((v, i) => v + dt / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+  }
+
+  function resetTraj() {
+    const vx = +$('tvx').value, vy = +$('tvy').value;
+    st = { x: 0, y: 0, vx, vy };
+    trail = [{ x: 0, y: 0 }];
+    drawTraj();
+  }
+
+  function drawTraj() {
+    const { w, h, ctx } = fit($('traj'));
+    const B = +$('tB').value, E = +$('tE').value;
+    const span = 8;                                   // world units across the canvas
+    const sc = Math.min(w, h) / span;
+    const cx = w / 2, cy = h / 2;
+    const X = (x) => cx + (x - st.x) * sc;
+    const Y = (y) => cy - (y - st.y) * sc;
+    const ink = css('--ink'), pos = css('--pos'), muted = css('--muted');
+
+    ctx.clearRect(0, 0, w, h);
+    // grid of faint rules centred on the particle
+    ctx.strokeStyle = css('--rule'); ctx.lineWidth = 1;
+    for (let k = -4; k <= 4; k++) {
+      const gx = Math.round(st.x) + k, gy = Math.round(st.y) + k;
+      ctx.beginPath(); ctx.moveTo(X(gx), 0); ctx.lineTo(X(gx), h); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, Y(gy)); ctx.lineTo(w, Y(gy)); ctx.stroke();
+    }
+
+    // trail
+    if (trail.length > 1) {
+      ctx.strokeStyle = pos; ctx.lineWidth = 2;
+      ctx.beginPath();
+      trail.forEach((p, i) => {
+        if (i === 0) ctx.moveTo(X(p.x), Y(p.y)); else ctx.lineTo(X(p.x), Y(p.y));
+      });
+      ctx.stroke();
+    }
+    // velocity arrow
+    const vs = 0.6 * sc;
+    arrow(ctx, cx, cy, cx + st.vx * vs, cy - st.vy * vs, ink, 2);
+    // particle
+    ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.fillStyle = pos; ctx.fill();
+
+    // readouts
+    const speed = Math.hypot(st.vx, st.vy);
+    const omega = B;                                  // qB/m with q = m = 1
+    const drift = E / B;
+    const R = B > 0 ? Math.hypot(st.vx, st.vy + drift) / B : 0;   // radius of the circular part: |v − v_drift|/B
+    $('trajOut').innerHTML =
+      `cyclotron frequency ω = qB/m = ${omega.toFixed(3)}<br>` +
+      `speed |v| = ${speed.toFixed(3)} &nbsp; circle radius |v − v<sub>drift</sub>|/B = ${R.toFixed(3)}<br>` +
+      `drift velocity E/B = ${drift.toFixed(3)} (along −y for E along +x)<br>` +
+      `position (${st.x.toFixed(2)}, ${st.y.toFixed(2)})`;
+  }
+
+  function animate() {
+    if (!running) return;
+    const dt = 0.02, steps = 4;
+    for (let i = 0; i < steps; i++) {
+      const s = rk4([st.x, st.y, st.vx, st.vy], dt);
+      st = { x: s[0], y: s[1], vx: s[2], vy: s[3] };
+    }
+    trail.push({ x: st.x, y: st.y });
+    if (trail.length > 1500) trail.shift();
+    drawTraj();
+    animId = requestAnimationFrame(animate);
+  }
+
+  $('tRun').addEventListener('click', () => {
+    running = !running;
+    $('tRun').textContent = running ? 'pause' : 'run';
+    if (running) animate();
+  });
+  $('tReset').addEventListener('click', () => {
+    resetTraj();
+    running = true; $('tRun').textContent = 'pause';
+    if (animId) cancelAnimationFrame(animId);
+    animate();
+  });
+  ['tB', 'tE', 'tvx', 'tvy'].forEach((id) => $(id).addEventListener('input', () => {
+    resetTraj();
+  }));
+
+  // ---------- Example 5.3: current loop ----------
+  function drawLoop() {
+    const I = +$('lI').value, B = +$('lB').value, a = +$('la').value;
+    const m = 0.1, g = 9.8;
+    const Fmag = I * B * a, W = m * g;
+    const Iback = W / (B * a);
+    $('loopOut').innerHTML =
+      `magnetic force on the horizontal segment F = IBa = ${Fmag.toFixed(4)} N<br>` +
+      `weight mg (m = 0.1 kg) = ${W.toFixed(4)} N<br>` +
+      `balancing current I = mg/Ba = ${Iback.toFixed(4)} A<br>` +
+      (Fmag > W ? 'upward force exceeds weight: the loop rises' : Fmag < W ? 'weight exceeds magnetic force: the loop falls' : 'balanced: the weight hangs in mid-air');
+  }
+
+  // ---------- Mass spectrometer ----------
+  function drawSpec() {
+    const mu = +$('mm').value, V = +$('mV').value, B = +$('mB').value;
+    const q = 1.602e-19, m = mu * 1.6605e-27;
+    const R = (1 / B) * Math.sqrt(2 * m * V / q);     // metres
+    const { w, h, ctx } = fit($('ms'));
+    const ink = css('--ink'), pos = css('--pos'), muted = css('--muted');
+    ctx.clearRect(0, 0, w, h);
+    // fit the semicircle to the canvas, showing the ratio of path to detector
+    const sc = (h * 0.8) / (2 * R * 1.1);
+    const ox = w * 0.2, oy = h * 0.9;                 // source at left, path centre on the base line
+    const Rpx = R * sc;
+    ctx.strokeStyle = ink; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(ox + Rpx, oy, Rpx, Math.PI, 0, false); ctx.stroke();
+    // source
+    ctx.beginPath(); ctx.arc(ox, oy, 5, 0, Math.PI * 2); ctx.fillStyle = muted; ctx.fill();
+    // detector at 2R, on the base line
+    ctx.beginPath(); ctx.arc(ox + 2 * Rpx, oy, 6, 0, Math.PI * 2); ctx.fillStyle = pos; ctx.fill();
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace'; ctx.textAlign = 'left';
+    ctx.fillText('source', ox - 14, oy + 18);
+    ctx.fillText('detector', ox + 2 * Rpx - 22, oy + 18);
+
+    $('msOut').innerHTML =
+      `ions accelerated to speed v = √(2qΔV/m) = ${Math.sqrt(2 * q * V / m).toExponential(3)} m/s<br>` +
+      `radius R = ${R.toExponential(3)} m &nbsp; detector at 2R = ${(2 * R).toExponential(3)} m<br>` +
+      `check m/q = B²R²/(2ΔV) = ${(B * B * R * R / (2 * V)).toExponential(3)} (kg/C), vs m/q = ${(m / q).toExponential(3)} (kg/C)`;
+  }
+
+  // ---------- Example 5.4: non-uniform current ----------
+  function drawJ() {
+    const k = +$('jk').value, a = +$('ja').value;
+    const I = 2 * Math.PI * k * Math.pow(a, 3) / 3;
+    // numerical check: integrate J·da over the cross section
+    const N = 400;
+    let num = 0;
+    const ds = a / N, dphi = 2 * Math.PI / N;
+    for (let i = 0; i < N; i++) {
+      const s = (i + 0.5) * ds;
+      num += (k * s) * s * ds * dphi * N;             // N copies of dφ fold into 2π
+    }
+    $('jOut').innerHTML =
+      `closed form I = 2πka³/3 = ${I.toFixed(5)}<br>` +
+      `numerical ∫J·da over the cross section = ${num.toFixed(5)}<br>` +
+      `at the edge s = a, J = ka = ${(k * a).toFixed(4)}`;
+  }
+
+  // ---------- Wiring ----------
+  function updateAll() {
+    drawLoop();
+    drawSpec();
+    drawJ();
+    drawTraj();
+  }
+  ['lI', 'lB', 'la'].forEach((id) => $(id).addEventListener('input', drawLoop));
+  ['mm', 'mV', 'mB'].forEach((id) => $(id).addEventListener('input', drawSpec));
+  ['jk', 'ja'].forEach((id) => $(id).addEventListener('input', drawJ));
+  window.addEventListener('resize', updateAll);
+
+  // Quiz
+  document.querySelectorAll('.quiz .q').forEach((q) => {
+    q.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const ok = b.dataset.ok === '1';
+        q.querySelectorAll('button').forEach((x) => {
+          x.disabled = true;
+          if (x.dataset.ok === '1') x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        q.querySelector('.fb').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.dataset.why;
+      });
+    });
+  });
+
+  updateAll();
+  $('tRun').textContent = running ? 'pause' : 'run';
+  if (running) animate(); else drawTraj();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">MG4DSCPHY201 · Electromagnetic Theory · 4 credits · 60 hours<br>This page is maintained by: <strong>Dr. Noble P. Abraham</strong>, Mar Thoma College, Tiruvalla</div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

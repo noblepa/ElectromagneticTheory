@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work and Energy in Electrostatics · Electromagnetic Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/units.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Electromagnetic Theory</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">Syllabus</a><a href="../modules/module-1.html" aria-current="page">Module 1</a><a href="../modules/module-2.html">Module 2</a><a href="../modules/module-3.html">Module 3</a><a href="../modules/module-4.html">Module 4</a><a href="../resources.html">Resources</a></nav>
+  </div>
+</header>
+<main id="main"><noscript><p class="fig-note">The interactive explorers on this page need JavaScript. The text and figures are still available.</p></noscript>
+
+<div class="unit">
+  <p class="crumbs"><a href="module-1.html">Module 1 · Electrostatics</a> › Work and Energy in Electrostatics</p>
+  <h1>Work and Energy in Electrostatics</h1>
+  <p class="lede">Moving a charge through an electric field costs work, and assembling a set of charges stores energy. Both come out of the potential, and this page lets you check each step numerically.</p>
+  <div class="meta"><span>Unit 1.4</span><span>Griffiths §2.4</span><span>3 hours</span><span><a href="../about.html#co2">CO 2</a></span></div>
+  
+  <div class="goals"><h2>Syllabus coverage</h2><p><strong>Unit 1.4 Work and energy in electrostatics.</strong> Energy of a discrete charge distribution, Energy of a continuous charge distribution.</p>
+    <h2>By the end of this lesson you should be able to</h2><ul><li>Calculate the work done in moving a charge through a field.</li><li>Find the energy of a set of point charges and of a continuous distribution.</li><li>Explain the field-energy formula \(\tfrac{\epsilon_0}{2}\int E^2\,d\tau\) and the self-energy problem.</li></ul></div>
+  
+
+<section id="work">
+  <h2>2.4.1 The work it takes to move a charge</h2>
+  <p>Suppose a fixed set of source charges is in place, and you carry a test charge <span>\(Q\)</span> from point <span>\(a\)</span> to point <span>\(b\)</span>. The electric force on <span>\(Q\)</span> is <span>\(Q\vec{E}\)</span>, so you must push against it with <span>\(-Q\vec{E}\)</span>. The work you do is</p>
+  <p>\[ W = -Q\int_a^b \vec{E}\cdot d\vec{l} = Q\,[V(b) - V(a)] \]</p>
+  <p>The answer depends only on the endpoints, which is what you would expect from a conservative force. Dividing by <span>\(Q\)</span> gives the key interpretation: the potential difference between two points is the work per unit charge needed to carry a charge between them. If the reference point is at infinity, bringing a charge <span>\(Q\)</span> in from far away to a point <span>\(\vec{r}\)</span> costs</p>
+  <p>\[ W = Q\,V(\vec{r}) \]</p>
+  <p>So potential is energy per unit charge, just as the field is force per unit charge. The explorer below checks path independence. It uses two fixed source charges, with the field and potential in units where ε₀ = 1, and it moves a test charge from A to B along a bent path and along the straight line.</p>
+
+  <div class="panel">
+    <canvas id="wk" class="fig crosshair" style="height:auto;aspect-ratio:3/2" aria-label="Two fixed charges with a test charge moved from A to B along a bent path"></canvas>
+    <div class="legend">
+      <span class="pos">source +</span>
+      <span class="neg">source −</span>
+      <span class="ink">bent path A → M → B</span>
+      <span class="dash">straight path A → B</span>
+    </div>
+    <div class="row"><label for="wA">source q₁</label><input type="range" id="wA" min="-3" max="3" step="0.5" value="2"><output id="wAv" for="wA"></output></div>
+    <div class="row"><label for="wB">source q₂</label><input type="range" id="wB" min="-3" max="3" step="0.5" value="-2"><output id="wBv" for="wB"></output></div>
+    <div class="row"><label for="wQ">test Q</label><input type="range" id="wQ" min="-2" max="2" step="0.5" value="1"><output id="wQv" for="wQ"></output></div>
+    <div id="wkOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">Click or tap anywhere to move the bend point M. The two work values agree, and both match +Q[V(B) − V(A)].</p>
+</section>
+
+<section id="pointcharges">
+  <h2>2.4.2 The energy of a point charge distribution</h2>
+  <p>How much work does it take to assemble a set of point charges? Bring them in one at a time from far away. The first charge costs nothing, because there is no field yet to push against. Each later charge costs its charge times the potential already present at its final position. Adding up those steps gives a sum over pairs, with each pair counted once:</p>
+  <p>\[ W = \frac{1}{4\pi\epsilon_0}\sum_{i<j}\frac{q_i q_j}{\gamma_{ij}} \]</p>
+  <p>Counting each pair twice and dividing by two gives a form where you can see the potential at each charge, computed from all the other charges:</p>
+  <p>\[ W = \frac{1}{2}\sum_{i} q_i\,V(\vec{r}_i) \]</p>
+  <p>The answer is the same whatever order you assemble the charges in, because every pair appears in the sum. The explorer below assembles three charges in two orders and checks each formula.</p>
+
+  <div class="panel">
+    <canvas id="asm" class="fig" style="height:auto;aspect-ratio:4/3" aria-label="Three point charges placed at the corners of a triangle"></canvas>
+    <div class="legend">
+      <span class="pos">+ charge</span>
+      <span class="neg">− charge</span>
+    </div>
+    <div class="row"><label for="e1">q₁ at bottom left</label><input type="range" id="e1" min="-2" max="2" step="0.5" value="1"><output id="e1v" for="e1"></output></div>
+    <div class="row"><label for="e2">q₂ at bottom right</label><input type="range" id="e2" min="-2" max="2" step="0.5" value="-1.5"><output id="e2v" for="e2"></output></div>
+    <div class="row"><label for="e3">q₃ at top</label><input type="range" id="e3" min="-2" max="2" step="0.5" value="2"><output id="e3v" for="e3"></output></div>
+    <div id="asmOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">Units: ε₀ = 1 throughout, so the prefactor is 1/4π.</p>
+
+  <details>
+    <summary>Why the sum over pairs has no self-energy term</summary>
+    <p>Each charge is brought in only once, so no charge is ever interacting with itself. That is why the formula contains only pairs of different charges. If you write the energy as a continuous integral instead, the self-interaction returns, and for a true point charge it diverges. Griffiths deals with that issue in Section 2.4.4 and returns to it in Chapter 11.</p>
+  </details>
+</section>
+
+<section id="continuous">
+  <h2>2.4.3 The energy of a continuous distribution</h2>
+  <p>For a volume charge <span>\(\rho\)</span>, the sum over charges becomes an integral:</p>
+  <p>\[ W = \frac{1}{2}\int \rho V\,d\tau \]</p>
+  <p>Gauss’s law lets you eliminate <span>\(\rho\)</span> in favour of the field. After an integration by parts, and taking the integration volume to be all of space so that the surface term vanishes, the result is</p>
+  <p>\[ W = \frac{\epsilon_0}{2}\int E^2\,d\tau \qquad \text{(all space)} \]</p>
+  <p>This is an important change in viewpoint. The first formula puts the energy in the charges. The second puts it in the field, with energy density <span>\(\tfrac{1}{2}\epsilon_0 E^2\)</span>. The two agree on the total energy, and they differ only in bookkeeping about where that energy sits. Griffiths is explicit that whether the energy is “really” in the field is not a question electrostatics can settle.</p>
+  <p>The field form has a consequence worth remembering. Because it is quadratic in <span>\(\vec{E}\)</span>, energy does not add like the field does. The total for a combined system has cross terms, <span>\(\epsilon_0\int\vec{E}_1\cdot\vec{E}_2\,d\tau\)</span>. Doubling every charge quadruples the energy.</p>
+
+  <div class="example">
+    <p class="tag">Example 2.9</p>
+    <p class="question">Find the energy of a uniformly charged spherical shell of total charge q and radius R.</p>
+    <p>Two routes give the same answer. The first uses the surface form <span>\(W = \tfrac{1}{2}\int\sigma V\,da\)</span>. The potential on the shell is the constant <span>\(q/(4\pi R)\)</span>, so <span>\(W = q^2/(8\pi R)\)</span>. The second uses the field form. Inside the shell the field is zero, and outside it is <span>\(q/(4\pi r^2)\)</span>. Integrating the energy density over all the space outside the shell gives the same <span>\(q^2/(8\pi R)\)</span>.</p>
+    <p>The plot below shows the second route. It plots the energy stored outside a sphere of radius <span>\(r\)</span>. That amount is <span>\(q^2/(8\pi r)\)</span>, so it is largest just outside the shell and falls off as you move out. The energy is spread through the field, and most of it is close to the shell.</p>
+
+    <div class="panel">
+      <canvas id="shell" class="fig" role="img" aria-label="Energy stored outside radius r for a charged shell"></canvas>
+      <div class="legend"><span class="ink">energy outside radius r</span></div>
+      <div class="row"><label for="shR">shell radius R</label><input type="range" id="shR" min="0.5" max="3" step="0.1" value="1"><output id="shRv" for="shR"></output></div>
+      <div class="row"><label for="shq">charge q</label><input type="range" id="shq" min="0.5" max="3" step="0.5" value="1"><output id="shqv" for="shq"></output></div>
+      <div id="shellOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </div>
+</section>
+
+<section id="comments">
+  <h2>2.4.4 Comments on electrostatic energy</h2>
+  <p>There seems to be a contradiction. The field form in <span>\(\tfrac{\epsilon_0}{2}\int E^2\,d\tau\)</span> is always positive. The pair sum for two opposite charges is negative. Both are correct, but they answer slightly different questions.</p>
+  <p>The pair-sum formula counts only the work needed to bring charges together, and it treats the charges themselves as given. The field formula counts the energy of the whole configuration, including the energy needed to build each point charge in the first place. For a point charge that energy is infinite, which is why the field formula diverges when you apply it to a single point charge. In practice, electrons are handed to us ready made, so the pair-sum formula is the right tool for point charges. The infinite self-energy remains an open problem that carries over into the quantum theory as well.</p>
+  <p>The two formulas also differ in where they integrate. The charge formula integrates over the charge, while the field formula integrates over the field, which can extend far beyond the charge. For a shell, the charge sits on the surface, yet the field fills all the space outside it. Griffiths declines to say where the energy “really” is, because electrostatics cannot answer that question. In radiation theory and general relativity, however, it is natural to regard the energy as stored in the field, with density <span>\(\tfrac{1}{2}\epsilon_0 E^2\)</span>.</p>
+</section>
+
+<section id="check">
+  <h2>Check yourself</h2>
+  <div class="quiz">
+    <div class="q" data-why="The work depends only on the endpoints because the electrostatic force is conservative, so the path does not matter.">
+      <p class="stem">The work needed to carry a test charge from A to B depends on</p>
+      <button data-ok="0">the route taken from A to B.</button>
+      <button data-ok="1">only the endpoints A and B, through +Q[V(B) − V(A)].</button>
+      <button data-ok="0">the time it takes to move the charge.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="The field energy is quadratic in E, so doubling every charge doubles E and quadruples the energy.">
+      <p class="stem">If you double every charge in a configuration, the stored electrostatic energy</p>
+      <button data-ok="0">doubles.</button>
+      <button data-ok="0">stays the same.</button>
+      <button data-ok="1">quadruples.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="The field formula includes the work to build the point charge itself, and that work is infinite for a true point, so the total diverges.">
+      <p class="stem">Using the field form ½ε₀∫E² dτ for a single point charge gives</p>
+      <button data-ok="0">a small finite energy.</button>
+      <button data-ok="1">an infinite energy.</button>
+      <button data-ok="0">zero, since the field outside is simple.</button>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>Keep in mind</h2>
+  <ul class="takeaways">
+    <li>Work to move a charge equals +Q times the potential difference, and it depends only on the endpoints.</li>
+    <li>Assembling point charges costs (1/2)Σ qᵢV(rᵢ), equivalently a sum over distinct pairs. The order of assembly does not matter.</li>
+    <li>For continuous charge, W = ½∫ρV dτ, which can be rewritten as (ε₀/2)∫E² dτ over all space.</li>
+    <li>Electrostatic energy is quadratic in the field, so it does not superpose and it quadruples when charges double.</li>
+    <li>A point charge has infinite field energy. The pair-sum formula avoids this by leaving out the cost of building the charges.</li>
+  </ul>
+</section>
+
+
+  <section id="practice" class="practice">
+    <h2>Exam practice</h2>
+    <p>Questions in the style of the end semester paper: 3 marks for short answers, 5 marks for short essays. Try each before opening the answer.</p>
+    <div class="q"><p class="mark">3 marks</p><p>Show that the work needed to carry a charge \(Q\) from \(a\) to \(b\) in a static field depends only on the endpoints.</p><details><summary>Show answer</summary><p>The force you apply is \(-Q\vec E\), so \[W=-Q\int_a^b\vec E\cdot d\vec l=Q\,[V(b)-V(a)].\] Since \(\nabla\times\vec E=0\) the integral is path independent, so only the endpoints matter.</p></details></div><div class="q"><p class="mark">3 marks</p><p>Three equal charges \(+q\) sit at the corners of an equilateral triangle of side \(a\). Find the energy needed to assemble them.</p><details><summary>Show answer</summary><p>\[W=\frac{1}{4\pi\epsilon_0}\sum_{i<j}\frac{q_iq_j}{r_{ij}}.\] There are three pairs, each at separation \(a\), so \[W=\frac{3q^2}{4\pi\epsilon_0\,a}.\]</p></details></div><div class="q"><p class="mark">5 marks</p><p>Starting from \(W=\tfrac12\int\rho V\,d\tau\), show that the energy of a charge distribution can be written \(W=\dfrac{\epsilon_0}{2}\int E^2\,d\tau\).</p><details><summary>Show answer</summary><p>Use \(\rho=\epsilon_0\nabla\cdot\vec E\): \(W=\dfrac{\epsilon_0}{2}\int V(\nabla\cdot\vec E)\,d\tau\). The product rule gives \(\nabla\cdot(V\vec E)=V\nabla\cdot\vec E+\vec E\cdot\nabla V=V\nabla\cdot\vec E-E^2\), so \[W=\frac{\epsilon_0}{2}\Big[\int E^2\,d\tau+\oint V\vec E\cdot d\vec a\Big].\] Take the volume to be all of space. For a localized distribution \(V\sim1/r\), \(E\sim1/r^2\) and the area grows as \(r^2\), so the surface term falls as \(1/r\) and vanishes. Hence \(W=\dfrac{\epsilon_0}{2}\int E^2\,d\tau\) over all space, with energy density \(\tfrac12\epsilon_0E^2\).</p></details></div>
+  </section>
+  <footer class="source">Adapted from Griffiths, <em>Introduction to Electrodynamics</em> (4th ed.), §2.4, and the chapter notes at <a href="https://peppyhare.github.io/r/notes/griffiths/ch2-4/">peppyhare.github.io</a>.</footer>
+  <nav class="pager" aria-label="Lesson navigation"><a href="g-3-1.html">Previous: Laplace’s Equation</a><a href="unit-1-5.html">Next: Conductors</a></nav>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const PI4 = 4 * Math.PI;
+
+  function fit(c) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h, ctx };
+  }
+
+  // Slider readouts
+  ['wA', 'wB', 'wQ', 'e1', 'e2', 'e3', 'shR', 'shq'].forEach((id) => {
+    const out = () => { $(id + 'v').textContent = $(id).value; };
+    $(id).addEventListener('input', out);
+    out();
+  });
+
+  // ---------- 2.4.1: work along paths (ε₀ = 1) ----------
+  const XMIN = -3, XMAX = 3, YMIN = -2, YMAX = 2;
+  const A = [-2.2, -1.4], B = [2.2, 1.4];
+  let M = [0, 2.0];
+
+  function fieldXY(x, y, charges) {
+    let ex = 0, ey = 0;
+    for (const c of charges) {
+      const dx = x - c.x, dy = y - c.y;
+      const r2 = dx * dx + dy * dy + 0.02;
+      const f = c.q / (PI4 * Math.pow(r2, 1.5));
+      ex += f * dx; ey += f * dy;
+    }
+    return [ex, ey];
+  }
+  function potXY(x, y, charges) {
+    let v = 0;
+    for (const c of charges) {
+      const dx = x - c.x, dy = y - c.y;
+      v += c.q / (PI4 * Math.sqrt(dx * dx + dy * dy + 0.02));
+    }
+    return v;
+  }
+  function lineIntegral(p, q, charges) {
+    const N = 1000;
+    const dx = (q[0] - p[0]) / N, dy = (q[1] - p[1]) / N;
+    let s = 0;
+    for (let i = 0; i < N; i++) {
+      const t = (i + 0.5) / N;
+      const [ex, ey] = fieldXY(p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, charges);
+      s += ex * dx + ey * dy;
+    }
+    return s;
+  }
+
+  function drawWork() {
+    const sA = +$('wA').value, sB = +$('wB').value, Q = +$('wQ').value;
+    const charges = [{ x: -1, y: 0, q: sA }, { x: 1, y: 0, q: sB }];
+    const { w, h, ctx } = fit($('wk'));
+    const toPx = (x, y) => [(x - XMIN) / (XMAX - XMIN) * w, (YMAX - y) / (YMAX - YMIN) * h];
+    const ink = css('--ink'), muted = css('--muted'), pos = css('--pos'), neg = css('--neg'), paper = css('--paper');
+
+    ctx.clearRect(0, 0, w, h);
+    // straight path
+    const [a1, a2] = toPx(A[0], A[1]), [b1, b2] = toPx(B[0], B[1]);
+    ctx.setLineDash([6, 5]); ctx.strokeStyle = muted; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(a1, a2); ctx.lineTo(b1, b2); ctx.stroke();
+    ctx.setLineDash([]);
+    // bent path
+    const [m1, m2] = toPx(M[0], M[1]);
+    ctx.strokeStyle = ink; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(a1, a2); ctx.lineTo(m1, m2); ctx.lineTo(b1, b2); ctx.stroke();
+
+    // charges
+    for (const c of charges) {
+      const [cx, cy] = toPx(c.x, c.y);
+      ctx.beginPath(); ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+      ctx.fillStyle = c.q > 0 ? pos : c.q < 0 ? neg : muted;
+      ctx.fill();
+      ctx.fillStyle = paper;
+      ctx.font = '600 16px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(c.q > 0 ? '+' : c.q < 0 ? '−' : '0', cx, cy);
+    }
+    // points
+    const dot = (px, py, fill) => { ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); };
+    dot(a1, a2, ink); dot(b1, b2, ink); dot(m1, m2, paper);
+    ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(m1, m2, 6, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = ink; ctx.font = '13px "IBM Plex Mono", monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText('A', a1 + 9, a2 - 6); ctx.fillText('B', b1 + 9, b2 - 6); ctx.fillText('M', m1 + 9, m2 - 6);
+
+    const Ibent = lineIntegral(A, M, charges) + lineIntegral(M, B, charges);
+    const Istraight = lineIntegral(A, B, charges);
+    const Wbent = -Q * Ibent, Wstraight = -Q * Istraight;
+    const Wpred = Q * (potXY(B[0], B[1], charges) - potXY(A[0], A[1], charges));
+    $('wkOut').innerHTML =
+      `W, bent path A → M → B = ${Wbent.toFixed(5)}<br>` +
+      `W, straight path A → B = ${Wstraight.toFixed(5)}<br>` +
+      `+Q[V(B) − V(A)] = ${Wpred.toFixed(5)}<br>` +
+      `The work is the same for every route, and the value depends only on the endpoints.`;
+  }
+
+  let dragging = false;
+  $('wk').addEventListener('click', (e) => {
+    const r = $('wk').getBoundingClientRect();
+    M = [XMIN + (e.clientX - r.left) / r.width * (XMAX - XMIN), YMAX - (e.clientY - r.top) / r.height * (YMAX - YMIN)];
+    drawWork();
+  });
+
+  // ---------- 2.4.2: assembling three point charges ----------
+  const P = [{ x: -1.2, y: -0.6 }, { x: 1.2, y: -0.6 }, { x: 0, y: 1.2 }];
+  const k = 1 / PI4;
+  const dist = (i, j) => Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y);
+
+  function drawAssembly() {
+    const q = [+$('e1').value, +$('e2').value, +$('e3').value];
+    const { w, h, ctx } = fit($('asm'));
+    const XL = -2.4, XR = 2.4, YB = -1.6, YT = 1.9;
+    const toPx = (x, y) => [(x - XL) / (XR - XL) * w, (YT - y) / (YT - YB) * h];
+    const ink = css('--ink'), muted = css('--muted'), pos = css('--pos'), neg = css('--neg'), paper = css('--paper');
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = css('--rule'); ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    for (let i = 0; i < 3; i++) {
+      const j = (i + 1) % 3;
+      const [x1, y1] = toPx(P[i].x, P[i].y), [x2, y2] = toPx(P[j].x, P[j].y);
+      ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+    }
+    ctx.stroke();
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (const [i, j] of [[0, 1], [0, 2], [1, 2]]) {
+      const mx = (P[i].x + P[j].x) / 2, my = (P[i].y + P[j].y) / 2;
+      const [px, py] = toPx(mx, my);
+      ctx.fillText(`d${i + 1}${j + 1} = ${dist(i, j).toFixed(2)}`, px + (i === 0 && j === 1 ? 0 : 0), py + (i === 0 && j === 1 ? 14 : -10));
+    }
+    for (let i = 0; i < 3; i++) {
+      const [cx, cy] = toPx(P[i].x, P[i].y);
+      ctx.beginPath(); ctx.arc(cx, cy, 15, 0, Math.PI * 2);
+      ctx.fillStyle = q[i] > 0 ? pos : q[i] < 0 ? neg : muted;
+      ctx.fill();
+      ctx.fillStyle = paper;
+      ctx.font = '600 16px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(`q${i + 1}`, cx, cy);
+    }
+
+    // Order 1 → 2 → 3: the first charge costs nothing
+    const step2 = q[1] * q[0] * k / dist(0, 1);
+    const step3 = q[2] * (q[0] * k / dist(0, 2) + q[1] * k / dist(1, 2));
+    const orderA = step2 + step3;
+    // Order 3 → 2 → 1
+    const rev2 = q[1] * q[2] * k / dist(1, 2);
+    const rev3 = q[0] * (q[2] * k / dist(0, 2) + q[1] * k / dist(0, 1));
+    const orderB = rev2 + rev3;
+    // Pair sum (each pair once)
+    const pairs = q[0] * q[1] * k / dist(0, 1) + q[0] * q[2] * k / dist(0, 2) + q[1] * q[2] * k / dist(1, 2);
+    // Half-sum of qᵢV(rᵢ), with V from the other two charges
+    const V = [0, 1, 2].map((i) => [0, 1, 2].filter((j) => j !== i).reduce((s, j) => s + q[j] * k / dist(i, j), 0));
+    const half = 0.5 * (q[0] * V[0] + q[1] * V[1] + q[2] * V[2]);
+
+    $('asmOut').innerHTML =
+      `bring q₂ into place next to q₁: ${step2.toFixed(5)}<br>` +
+      `bring q₃ into place: ${step3.toFixed(5)}<br>` +
+      `total, order 1 → 2 → 3: ${orderA.toFixed(5)}<br>` +
+      `total, order 3 → 2 → 1: ${orderB.toFixed(5)}<br>` +
+      `pair sum: ${pairs.toFixed(5)}<br>` +
+      `½ Σ qᵢV(rᵢ): ${half.toFixed(5)}`;
+  }
+
+  // ---------- 2.4.3: energy outside a shell (ε₀ = 1) ----------
+  function drawShell() {
+    const R = +$('shR').value, q = +$('shq').value;
+    const Wout = (r) => q * q / (8 * Math.PI * r);
+    plot($('shell'), {
+      xmin: 0.2, xmax: 4, ymin: 0, ymax: 1.15 * Wout(R),
+      curves: [{ f: (r) => (r >= R ? Wout(r) : NaN), color: css('--ink') }],
+      vlines: [R],
+      markers: [{ x: R, y: Wout(R), color: css('--pos') }],
+      xl: 'r', yl: 'W(>r)'
+    });
+
+    // Numerical check: integrate ½E² over the volume outside the shell, in log-spaced steps
+    const Rmax = 500 * R, N = 20000;
+    const t0 = Math.log(R), t1 = Math.log(Rmax), dt = (t1 - t0) / N;
+    let numeric = 0;
+    for (let i = 0; i < N; i++) {
+      const r = Math.exp(t0 + (i + 0.5) * dt);
+      const E = q / (PI4 * r * r);
+      numeric += 0.5 * E * E * PI4 * r * r * r * dt;
+    }
+    const surface = 0.5 * (q / (PI4 * R)) * (q / (PI4 * R * R)) * PI4 * R * R;
+    $('shellOut').innerHTML =
+      `surface form ½∫σV da = ${surface.toFixed(5)}<br>` +
+      `field form, numerically to 500R = ${numeric.toFixed(5)}<br>` +
+      `closed form q²/(8πR) = ${(q * q / (8 * Math.PI * R)).toFixed(5)}<br>` +
+      `inside the shell E = 0, so no energy is stored there`;
+  }
+
+  // Small plotting helper, same style as the other pages
+  function plot(cv, o) {
+    const { w, h, ctx } = fit(cv);
+    const pad = 18;
+    const X = (x) => pad + (x - o.xmin) / (o.xmax - o.xmin) * (w - 2 * pad);
+    const Y = (y) => h - pad - (y - o.ymin) / (o.ymax - o.ymin) * (h - 2 * pad);
+    const ink = css('--ink'), muted = css('--muted'), rule = css('--rule');
+    ctx.clearRect(0, 0, w, h);
+    (o.vlines || []).forEach((x) => {
+      ctx.strokeStyle = rule; ctx.setLineDash([3, 4]); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(X(x), pad); ctx.lineTo(X(x), h - pad); ctx.stroke();
+      ctx.setLineDash([]);
+    });
+    const N = 500;
+    for (const c of o.curves) {
+      ctx.strokeStyle = c.color || ink; ctx.lineWidth = c.lw || 2.5;
+      ctx.setLineDash(c.dash || []);
+      ctx.beginPath();
+      let pen = false;
+      for (let i = 0; i <= N; i++) {
+        const x = o.xmin + (o.xmax - o.xmin) * i / N;
+        const y = c.f(x);
+        if (!isFinite(y)) { pen = false; continue; }
+        if (!pen) { ctx.moveTo(X(x), Y(y)); pen = true; } else ctx.lineTo(X(x), Y(y));
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    (o.markers || []).forEach((m) => {
+      ctx.beginPath(); ctx.arc(X(m.x), Y(m.y), 5, 0, Math.PI * 2);
+      ctx.fillStyle = m.color || ink; ctx.fill();
+    });
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(o.xl || '', w - pad, h - 4);
+    ctx.textAlign = 'left';
+    ctx.fillText(o.yl || '', pad + 2, pad + 8);
+  }
+
+  // ---------- Wiring ----------
+  function updateAll() {
+    drawWork();
+    drawAssembly();
+    drawShell();
+  }
+  document.querySelectorAll('input[type="range"]').forEach((el) => el.addEventListener('input', updateAll));
+  window.addEventListener('resize', updateAll);
+
+  // Quiz
+  document.querySelectorAll('.quiz .q').forEach((q) => {
+    q.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const ok = b.dataset.ok === '1';
+        q.querySelectorAll('button').forEach((x) => {
+          x.disabled = true;
+          if (x.dataset.ok === '1') x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        q.querySelector('.fb').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.dataset.why;
+      });
+    });
+  });
+
+  updateAll();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">MG4DSCPHY201 · Electromagnetic Theory · 4 credits · 60 hours<br>This page is maintained by: <strong>Dr. Noble P. Abraham</strong>, Mar Thoma College, Tiruvalla</div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maxwell’s Equations · Electromagnetic Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/units.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Electromagnetic Theory</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">Syllabus</a><a href="../modules/module-1.html">Module 1</a><a href="../modules/module-2.html">Module 2</a><a href="../modules/module-3.html">Module 3</a><a href="../modules/module-4.html" aria-current="page">Module 4</a><a href="../resources.html">Resources</a></nav>
+  </div>
+</header>
+<main id="main"><noscript><p class="fig-note">The interactive explorers on this page need JavaScript. The text and figures are still available.</p></noscript>
+
+<div class="unit">
+  <p class="crumbs"><a href="module-4.html">Module 4 · Maxwell’s Equations</a> › Maxwell’s Equations</p>
+  <h1>Maxwell’s Equations</h1>
+  <p class="lede">Four equations, put together with the Lorentz force, contain all of classical electrodynamics. The fourth was incomplete until Maxwell added a single term, and that term is what lets electromagnetic waves exist.</p>
+  <div class="meta"><span>Unit 4.2</span><span>Griffiths §7.3</span><span><a href="../about.html#co7">CO 7</a></span></div>
+  
+  <div class="goals"><h2>Syllabus coverage</h2><p><strong>Unit 4.2 Maxwell’s equations.</strong> Maxwell’s equations, Maxwell’s modification of Ampère’s law, Maxwell’s equations in matter.</p>
+    <h2>By the end of this lesson you should be able to</h2><ul><li>Show that Ampère’s law is inconsistent for changing fields and explain Maxwell’s correction.</li><li>Write Maxwell’s four equations in vacuum and in matter.</li><li>State the boundary conditions at an interface.</li></ul></div>
+  
+
+<section id="inconsistency">
+  <h2>7.3.1 Electrodynamics before Maxwell</h2>
+  <p>By the mid-nineteenth century four laws governed the divergence and curl of the fields:</p>
+  <table class="eqs">
+    <tr><th>law</th><th>equation</th></tr>
+    <tr><td>Gauss</td><td>∇·E = ρ/ε₀</td></tr>
+    <tr><td>no magnetic monopoles</td><td>∇·B = 0</td></tr>
+    <tr><td>Faraday</td><td>∇×E = −∂B/∂t</td></tr>
+    <tr><td>Ampère</td><td>∇×B = μ₀J</td></tr>
+  </table>
+  <p>They are inconsistent. Take the divergence of Ampère’s law. The left side is zero, since the divergence of any curl vanishes, but the right side is μ₀∇·J. For steady currents ∇·J = 0 and the conflict disappears. In general, charge conservation requires <span>\(\nabla\cdot\vec{J} = -\partial\rho/\partial t\)</span>, which is not zero when charge builds up somewhere. Ampère’s law, derived from Biot-Savart, cannot apply outside magnetostatics.</p>
+  <p>The charging capacitor shows the same problem. Choose the flat surface spanning the wire, and the current through it is I. Choose a balloon-shaped surface that the wire does not pierce, and the enclosed current is zero. The question “what current is enclosed by the loop” has no single answer.</p>
+</section>
+
+<section id="displacement">
+  <figure class="sfig"><svg viewBox="0 0 640 230" role="img" aria-label="One Amperian loop, two surfaces. The flat surface S₁ is pierced by the wire; the balloon S₂ passes between the plates and is not. Only with the displacement current ε₀∂E/∂t do both give the same answer."><defs><marker id="ai8" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa8" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><line x1="30" y1="120" x2="360" y2="120" style="stroke:currentColor" stroke-width="2.4"/><line x1="440" y1="120" x2="610" y2="120" style="stroke:currentColor" stroke-width="2.4"/><line x1="360" y1="52" x2="360" y2="188" style="stroke:currentColor" stroke-width="5"/><line x1="440" y1="52" x2="440" y2="188" style="stroke:currentColor" stroke-width="5"/><line x1="80" y1="120" x2="140" y2="120" style="stroke:currentColor" stroke-width="2.4" marker-end="url(#ai8)"/><text x="110" y="108" text-anchor="middle" font-size="13" fill="currentColor">I</text><ellipse cx="200" cy="120" rx="11" ry="40" style="fill:var(--accent-soft);stroke:currentColor" stroke-width="1.8"/><path d="M200,80 C225,5 400,0 400,62 L400,178 C400,240 225,235 200,160" fill="none" style="stroke:var(--accent)" stroke-width="2" stroke-dasharray="5 4"/><line x1="368" y1="90" x2="432" y2="90" style="stroke:var(--accent)" stroke-width="1.4" marker-end="url(#aa8)"/><line x1="368" y1="120" x2="432" y2="120" style="stroke:var(--accent)" stroke-width="1.4" marker-end="url(#aa8)"/><line x1="368" y1="150" x2="432" y2="150" style="stroke:var(--accent)" stroke-width="1.4" marker-end="url(#aa8)"/><text x="105" y="185" text-anchor="middle" font-size="12" fill="currentColor">S₁ (flat): I pierces it</text><text x="330" y="16" text-anchor="middle" font-size="12" fill="currentColor">S₂ (balloon): no wire pierces it, but E changes in the gap</text><text x="150" y="66" text-anchor="middle" font-size="12" fill="currentColor">loop</text><text x="470" y="215" text-anchor="start" font-size="12" fill="currentColor">E grows between plates</text></svg><figcaption>One Amperian loop, two surfaces. The flat surface S₁ is pierced by the wire; the balloon S₂ passes between the plates and is not. Only with the displacement current ε₀∂E/∂t do both give the same answer.</figcaption></figure>
+<h2>7.3.2 How Maxwell fixed Ampère’s law</h2>
+  <p>Use continuity together with Gauss’s law to rewrite the offending divergence:</p>
+  <p>\[ \nabla\cdot\vec{J} = -\frac{\partial\rho}{\partial t} = -\nabla\cdot\left(\epsilon_0\frac{\partial\vec{E}}{\partial t}\right) \]</p>
+  <p>Adding <span>\(\mu_0\epsilon_0\,\partial\vec{E}/\partial t\)</span> to Ampère’s law removes the conflict and leaves the magnetostatic result unchanged. Maxwell’s extra term is called the displacement current density, <span>\(\vec{J}_d = \epsilon_0\,\partial\vec{E}/\partial t\)</span>, a misleading name, since it has nothing to do with the motion of charge. Maxwell also had a deeper reason, the symmetry with Faraday’s law: a changing electric field induces a magnetic field, just as a changing magnetic field induces an electric field. Experimental confirmation came from Hertz’s 1888 work on electromagnetic waves.</p>
+
+  <div class="example">
+    <p class="tag">Example 7.14 setup: charging a capacitor</p>
+    <p class="question">A capacitor with plates of area A carries charge Q = It. Between the plates the field is E = Q/(ε₀A). What does each surface see?</p>
+    <p>Between plates <span>\(E = It/(\epsilon_0 A)\)</span>, so <span>\(\partial E/\partial t = I/(\epsilon_0 A)\)</span>, and the displacement current density is <span>\(I/A\)</span>, the same as the conduction current density in the wire. The flat surface sees conduction current I and no displacement current. The balloon surface sees no conduction current and displacement current I. Both give <span>\(\mu_0 I\)</span> for the circulation of B, so the conflict is resolved.</p>
+
+    <div class="panel">
+      <canvas id="cap" class="fig" style="height:240px" aria-label="Field between capacitor plates growing linearly in time"></canvas>
+      <div class="legend"><span class="ink">E(t) between the plates</span><span class="pos">displacement current density</span></div>
+      <div class="row"><label for="cI">current I</label><input type="range" id="cI" min="0.2" max="3" step="0.1" value="1"><output id="cIv" for="cI"></output></div>
+      <div class="row"><label for="cA">plate area A</label><input type="range" id="cA" min="0.5" max="3" step="0.05" value="1"><output id="cAv" for="cA"></output></div>
+      <div class="row"><label for="ct">time t</label><input type="range" id="ct" min="0" max="6" step="0.02" value="2"><output id="ctv" for="ct"></output></div>
+      <div id="capOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <p class="hint">Units: ε₀ = μ₀ = 1. The readout shows the current through each surface at the chosen time. The enclosed current depends on the surface, but the total μ₀I_eff agrees for both.</p>
+  </div>
+</section>
+
+<section id="equations">
+  <h2>7.3.3 Maxwell’s equations</h2>
+  <p>With the displacement current included, Maxwell’s equations in vacuum-like form, together with the Lorentz force law, are</p>
+  <table class="eqs">
+    <tr><th>law</th><th>equation</th></tr>
+    <tr><td>(i) Gauss</td><td>∇·E = ρ/ε₀</td></tr>
+    <tr><td>(ii) no monopoles</td><td>∇·B = 0</td></tr>
+    <tr><td>(iii) Faraday</td><td>∇×E = −∂B/∂t</td></tr>
+    <tr><td>(iv) Ampère–Maxwell</td><td>∇×B = μ₀J + μ₀ε₀ ∂E/∂t</td></tr>
+  </table>
+  <p>and <span>\(\vec{F} = q(\vec{E} + \vec{v}\times\vec{B})\)</span>. Together they summarize classical electrodynamics, apart from the special properties of matter. The divergence of (iv) gives back the continuity equation, so charge conservation is built in.</p>
+  <p>Writing the equations with sources on the right and fields on the left makes the structure clear. Charges produce electric fields, changing magnetic fields produce electric fields, currents produce magnetic fields, and changing electric fields produce magnetic fields. The force law then says how the fields act on charges.</p>
+
+  <h3>Magnetic charge</h3>
+  <p>The equations have a near symmetry between E and B. Replace E by cB and cB by −E (that is, B by −E/c), and the free-space equations swap into each other. The symmetry is broken by the charge term in Gauss’s law and the current term in Ampère’s law. A magnetic charge density ρ<sub>m</sub> and magnetic current J<sub>m</sub> would restore it, but no magnetic monopole has ever been found. Dirac showed that magnetic charge would explain why electric charge comes in discrete units.</p>
+</section>
+
+<section id="matter">
+  <figure class="sfig"><svg viewBox="0 0 640 250" role="img" aria-label="What sources what in Maxwell’s equations: charge and changing B produce E; current and changing E produce B. There is no magnetic-charge source."><defs><marker id="ai113" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa113" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><rect x="30" y="28" width="170" height="34" rx="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><text x="115" y="50" text-anchor="middle" font-size="13" fill="currentColor">charge ρ</text><rect x="30" y="88" width="170" height="34" rx="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><text x="115" y="110" text-anchor="middle" font-size="13" fill="currentColor">changing B  (∂B/∂t)</text><rect x="30" y="148" width="170" height="34" rx="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><text x="115" y="170" text-anchor="middle" font-size="13" fill="currentColor">current J</text><rect x="30" y="208" width="170" height="34" rx="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><text x="115" y="230" text-anchor="middle" font-size="13" fill="currentColor">changing E  (∂E/∂t)</text><rect x="470" y="53" width="70" height="44" rx="8" fill="none" style="stroke:var(--accent)" stroke-width="2.2"/><text x="505" y="81" text-anchor="middle" font-size="20" fill="currentColor">E</text><rect x="470" y="173" width="70" height="44" rx="8" fill="none" style="stroke:var(--accent)" stroke-width="2.2"/><text x="505" y="201" text-anchor="middle" font-size="20" fill="currentColor">B</text><line x1="200" y1="45" x2="468" y2="70" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa113)"/><line x1="200" y1="105" x2="468" y2="82" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa113)"/><line x1="200" y1="165" x2="468" y2="190" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa113)"/><line x1="200" y1="225" x2="468" y2="202" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa113)"/><text x="330" y="42" text-anchor="middle" font-size="12" fill="currentColor">Gauss: ∇·E = ρ/ε₀</text><text x="330" y="116" text-anchor="middle" font-size="12" fill="currentColor">Faraday: ∇×E = −∂B/∂t</text><text x="330" y="158" text-anchor="middle" font-size="12" fill="currentColor">Ampère: ∇×B = μ₀J</text><text x="330" y="238" text-anchor="middle" font-size="12" fill="currentColor">Maxwell: + μ₀ε₀ ∂E/∂t</text><text x="505" y="232" text-anchor="middle" font-size="11" fill="currentColor">∇·B = 0: no magnetic charge</text></svg><figcaption>What sources what in Maxwell’s equations: charge and changing B produce E; current and changing E produce B. There is no magnetic-charge source.</figcaption></figure>
+<h2>7.3.4 Maxwell’s equations in matter</h2>
+  <p>Polarized matter carries bound charge <span>\(\rho_b = -\nabla\cdot\vec{P}\)</span> and bound current <span>\(\vec{J}_b = \nabla\times\vec{M}\)</span>. A changing polarization also carries a polarization current <span>\(\vec{J}_p = \partial\vec{P}/\partial t\)</span>, which keeps bound charge conserved. Separating free from bound parts and defining <span>\(\vec{D} = \epsilon_0\vec{E} + \vec{P}\)</span> and <span>\(\vec{H} = \vec{B}/\mu_0 - \vec{M}\)</span> gives</p>
+  <p>\[ \nabla\cdot\vec{D} = \rho_f, \quad \nabla\cdot\vec{B} = 0, \quad \nabla\times\vec{E} = -\frac{\partial\vec{B}}{\partial t}, \quad \nabla\times\vec{H} = \vec{J}_f + \frac{\partial\vec{D}}{\partial t} \]</p>
+  <p>These are convenient, but they are not more general than the form above. They need constitutive relations, such as <span>\(\vec{D} = \epsilon\vec{E}\)</span> and <span>\(\vec{H} = \vec{B}/\mu\)</span> for linear media.</p>
+</section>
+
+<section id="bc">
+  <h2>7.3.5 Boundary conditions</h2>
+  <p>The integral forms of Maxwell’s equations give the jump conditions at an interface. For a general boundary with free charge and free surface current:</p>
+  <p>\[ D_1^\perp - D_2^\perp = \sigma_f, \qquad B_1^\perp - B_2^\perp = 0, \qquad \vec{E}_1^\parallel - \vec{E}_2^\parallel = 0, \qquad \frac{1}{\mu_1}\vec{B}_1^\parallel - \frac{1}{\mu_2}\vec{B}_2^\parallel = \vec{K}_f\times\hat{n} \]</p>
+  <p>In the absence of free charge and free current, the normal D and B and the tangential E and H are continuous. These conditions are the starting point for the theory of reflection and refraction, which the waves-in-matter lesson (Griffiths §9.3) uses without deriving.</p>
+
+  <div class="panel">
+    <canvas id="shell" class="fig" style="height:230px" aria-label="Conduction and displacement current densities in a decaying charge distribution"></canvas>
+    <div class="legend"><span class="pos">conduction current J</span><span class="ink">displacement current J_d</span></div>
+    <div class="row"><label for="sg">conductivity σ</label><input type="range" id="sg" min="0.1" max="2" step="0.05" value="0.6"><output id="sgv" for="sg"></output></div>
+    <div class="row"><label for="sr">radius r</label><input type="range" id="sr" min="0.5" max="3" step="0.05" value="1.5"><output id="srv" for="sr"></output></div>
+    <div id="shellOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">Example 7.14: two concentric shells with an Ohmic medium between them. The charge decays as Q(t) = Q₀e^(−σt/ε), and the conduction and displacement currents at radius r are equal and opposite, so the total current density vanishes and B = 0.</p>
+</section>
+
+<section id="check">
+  <h2>Check yourself</h2>
+  <div class="quiz">
+    <div class="q" data-why="Taking the divergence of Ampère’s law gives μ₀∇·J, which vanishes only for steady currents. The displacement term restores consistency with charge conservation.">
+      <p class="stem">Why did Ampère’s law need the displacement current term?</p>
+      <button data-ok="0">Because magnetic fields are produced only by electric fields.</button>
+      <button data-ok="1">Because for non-steady currents ∇·J ≠ 0, and the added term makes the equation consistent with charge conservation.</button>
+      <button data-ok="0">Because the magnetic field has a divergence.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="The displacement current is ε₀ ∂E/∂t. It has nothing to do with moving charge, despite its name.">
+      <p class="stem">The displacement current density is</p>
+      <button data-ok="0">the motion of free charges, J_f.</button>
+      <button data-ok="1">J_d = ε₀ ∂E/∂t.</button>
+      <button data-ok="0">the magnetization current ∇×M.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="The four equations have sources only on the right; the absence of magnetic monopoles is the statement ∇·B = 0, and no magnetic monopole has been observed.">
+      <p class="stem">Which statement about magnetic charge is correct?</p>
+      <button data-ok="0">Magnetic monopoles are routinely produced in laboratories.</button>
+      <button data-ok="1">∇·B = 0 in the standard equations, and no magnetic monopole has ever been observed.</button>
+      <button data-ok="0">The magnetic field has a source term proportional to the electric charge.</button>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>Keep in mind</h2>
+  <ul class="takeaways">
+    <li>Ampère’s law is inconsistent for non-steady currents, because ∇·J = −∂ρ/∂t ≠ 0 in general.</li>
+    <li>Adding the displacement current μ₀ε₀ ∂E/∂t to Ampère’s law gives ∇×B = μ₀J + μ₀ε₀ ∂E/∂t, which is consistent with charge conservation.</li>
+    <li>Maxwell’s equations, with the Lorentz force law, contain all of classical electrodynamics. Charges and currents are the sources.</li>
+    <li>In matter, separating free from bound sources gives D and H, and the boundary conditions follow from the integral forms.</li>
+  </ul>
+</section>
+
+
+  <section id="practice" class="practice">
+    <h2>Exam practice</h2>
+    <p>Questions in the style of the end semester paper: 3 marks for short answers, 5 marks for short essays. Try each before opening the answer.</p>
+    <div class="q"><p class="mark">3 marks</p><p>Why is Ampère’s law \(\nabla\times\vec B=\mu_0\vec J\) inconsistent for changing fields?</p><details><summary>Show answer</summary><p>The divergence of a curl is zero, so \(\nabla\cdot\vec J\) would have to vanish. Charge conservation requires \(\nabla\cdot\vec J=-\partial\rho/\partial t\), which is not zero when charge accumulates, as on the plates of a charging capacitor. The law holds only for steady currents.</p></details></div><div class="q"><p class="mark">3 marks</p><p>State Maxwell’s equations in vacuum (with sources) and the Lorentz force law.</p><details><summary>Show answer</summary><p>\[\nabla\cdot\vec E=\frac{\rho}{\epsilon_0},\quad\nabla\cdot\vec B=0,\quad\nabla\times\vec E=-\frac{\partial\vec B}{\partial t},\quad\nabla\times\vec B=\mu_0\vec J+\mu_0\epsilon_0\frac{\partial\vec E}{\partial t}\] with \(\vec F=q(\vec E+\vec v\times\vec B)\).</p></details></div><div class="q"><p class="mark">5 marks</p><p>Explain how Maxwell modified Ampère’s law, and show that the displacement current in a charging capacitor equals the conduction current in the wire. Write Maxwell’s equations in matter.</p><details><summary>Show answer</summary><p>Using \(\rho=\epsilon_0\nabla\cdot\vec E\) in the continuity equation, \(\nabla\cdot\vec J=-\nabla\cdot(\epsilon_0\partial\vec E/\partial t)\), so \(\nabla\cdot(\vec J+\epsilon_0\partial\vec E/\partial t)=0\). Adding the displacement current \(\vec J_d=\epsilon_0\partial\vec E/\partial t\) gives \(\nabla\times\vec B=\mu_0\vec J+\mu_0\epsilon_0\partial\vec E/\partial t\), which is consistent and leaves the magnetostatic limit unchanged.</p><p>For plates of area \(A\) with charge \(Q=It\), \(E=It/\epsilon_0A\), so \(J_d=\epsilon_0\,\partial E/\partial t=I/A\). The current through the gap equals \(I\), so the circulation \(\oint\vec B\cdot d\vec l=\mu_0I\) is the same for a flat surface (conduction current \(I\)) and for a balloon surface through the gap (displacement current \(I\)).</p><p>In matter, with \(\vec D=\epsilon_0\vec E+\vec P\) and \(\vec H=\vec B/\mu_0-\vec M\): \(\nabla\cdot\vec D=\rho_f\), \(\nabla\cdot\vec B=0\), \(\nabla\times\vec E=-\partial\vec B/\partial t\), \(\nabla\times\vec H=\vec J_f+\partial\vec D/\partial t\).</p></details></div>
+  </section>
+  <footer class="source">Adapted from Griffiths, <em>Introduction to Electrodynamics</em> (4th ed.), §7.3, and the chapter notes at <a href="https://peppyhare.github.io/r/notes/griffiths/ch7-3/">peppyhare.github.io</a>.</footer>
+  <nav class="pager" aria-label="Lesson navigation"><a href="g-7-2.html">Previous: Electromagnetic Induction</a><a href="g-8-1.html">Next: Charge and Energy</a></nav>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+  function fit(c) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h, ctx };
+  }
+
+  [['cI', 'cIv'], ['cA', 'cAv'], ['ct', 'ctv'], ['sg', 'sgv'], ['sr', 'srv']].forEach(([id, out]) => {
+    const f = () => { $(out).textContent = $(id).value; };
+    $(id).addEventListener('input', f);
+    f();
+  });
+
+  function plot(cv, o) {
+    const { w, h, ctx } = fit(cv);
+    const pad = 22;
+    const X = (x) => pad + (x - o.xmin) / (o.xmax - o.xmin) * (w - 2 * pad);
+    const Y = (y) => h - pad - (y - o.ymin) / (o.ymax - o.ymin) * (h - 2 * pad);
+    const ink = css('--ink'), muted = css('--muted'), rule = css('--rule');
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = rule; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(X(o.xmin), Y(0)); ctx.lineTo(X(o.xmax), Y(0)); ctx.stroke();
+    (o.vlines || []).forEach((x) => {
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath(); ctx.moveTo(X(x), pad); ctx.lineTo(X(x), h - pad); ctx.stroke();
+      ctx.setLineDash([]);
+    });
+    const N = 400;
+    for (const c of o.curves) {
+      ctx.strokeStyle = c.color || ink; ctx.lineWidth = c.lw || 2.5;
+      ctx.setLineDash(c.dash || []);
+      ctx.beginPath(); let pen = false;
+      for (let i = 0; i <= N; i++) {
+        const x = o.xmin + (o.xmax - o.xmin) * i / N;
+        const y = c.f(x);
+        if (!isFinite(y)) { pen = false; continue; }
+        if (!pen) { ctx.moveTo(X(x), Y(y)); pen = true; } else ctx.lineTo(X(x), Y(y));
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    (o.markers || []).forEach((m) => {
+      ctx.beginPath(); ctx.arc(X(m.x), Y(m.y), 5, 0, Math.PI * 2);
+      ctx.fillStyle = m.color || ink; ctx.fill();
+    });
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'right'; ctx.fillText(o.xl || '', w - pad, h - 4);
+    ctx.textAlign = 'left'; ctx.fillText(o.yl || '', pad + 2, pad + 8);
+  }
+
+  // ---------- Charging capacitor: E grows linearly, displacement current density = I/A ----------
+  function drawCap() {
+    const I = +$('cI').value, A = +$('cA').value, t = +$('ct').value;
+    const E = (x) => I * x / A;                 // ε₀ = 1
+    const Jd = I / A;
+    const tmax = 6;
+    plot($('cap'), {
+      xmin: 0, xmax: tmax, ymin: 0, ymax: Math.max(1.2 * E(tmax), 1.5 * Jd),
+      curves: [{ f: E, color: css('--ink') }, { f: () => Jd, color: css('--pos'), dash: [5, 4], lw: 2 }],
+      markers: [{ x: t, y: E(t), color: css('--ink') }],
+      vlines: [t], xl: 't', yl: 'E, J_d'
+    });
+    // Circulation of B around a loop: flat surface sees conduction current, balloon sees displacement
+    const flatCond = I, flatDisp = 0;
+    const balCond = 0, balDisp = A * Jd;        // ∫ ∂E/∂t · da over the balloon, through the gap
+    $('capOut').innerHTML =
+      `E(t) = It/(ε₀A) = ${E(t).toFixed(4)}<br>` +
+      `displacement current density J_d = ε₀∂E/∂t = I/A = ${Jd.toFixed(4)}<br>` +
+      `flat surface: I_conduction = ${flatCond.toFixed(4)}, I_displacement = ${flatDisp.toFixed(4)}<br>` +
+      `balloon surface: I_conduction = ${balCond.toFixed(4)}, I_displacement = ${balDisp.toFixed(4)}<br>` +
+      `both give μ₀ × ${flatCond.toFixed(4)} for ∮B·dl`;
+  }
+
+  // ---------- Example 7.14: decaying charge between shells ----------
+  function drawShell() {
+    const sig = +$('sg').value, r = +$('sr').value;
+    const eps = 1;                              // ε₀ = 1 in these units
+    const Q0 = 1;
+    const Q = (t) => Q0 * Math.exp(-sig * t / eps);
+    const E = (t) => Q(t) / (4 * Math.PI * r * r);
+    const Jc = (t) => sig * E(t);               // J = σE
+    const Jd = (t) => eps * (-sig / eps) * E(t); // ∂E/∂t = −(σ/ε)E
+    const tmax = 4 / sig;
+    plot($('shell'), {
+      xmin: 0, xmax: tmax, ymin: -1.05 * sig * E(0), ymax: 1.05 * sig * E(0),
+      curves: [
+        { f: Jc, color: css('--pos') },
+        { f: Jd, color: css('--ink'), dash: [5, 4], lw: 2 }
+      ],
+      xl: 't', yl: 'J, J_d'
+    });
+    const t0 = 0;
+    const tot = Jc(t0) + Jd(t0);
+    $('shellOut').innerHTML =
+      `Q(t) = Q₀ e^(−σt/ε) = ${Q(t0).toFixed(4)} at t = 0<br>` +
+      `conduction J = σE = ${Jc(t0).toFixed(5)}, displacement J_d = ε₀∂E/∂t = ${Jd(t0).toFixed(5)}<br>` +
+      `total J + J_d = ${tot.toExponential(2)} (zero at every time and radius)<br>` +
+      `so ∇×B = 0 and B = 0, even though a current flows`;
+  }
+
+  function updateAll() { drawCap(); drawShell(); }
+  ['cI', 'cA', 'ct'].forEach((id) => $(id).addEventListener('input', drawCap));
+  ['sg', 'sr'].forEach((id) => $(id).addEventListener('input', drawShell));
+  window.addEventListener('resize', updateAll);
+
+  // Quiz
+  document.querySelectorAll('.quiz .q').forEach((q) => {
+    q.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const ok = b.dataset.ok === '1';
+        q.querySelectorAll('button').forEach((x) => {
+          x.disabled = true;
+          if (x.dataset.ok === '1') x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        q.querySelector('.fb').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.dataset.why;
+      });
+    });
+  });
+
+  updateAll();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">MG4DSCPHY201 · Electromagnetic Theory · 4 credits · 60 hours<br>This page is maintained by: <strong>Dr. Noble P. Abraham</strong>, Mar Thoma College, Tiruvalla</div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

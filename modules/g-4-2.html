@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Field of a Polarized Object · Electromagnetic Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/units.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Electromagnetic Theory</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">Syllabus</a><a href="../modules/module-1.html">Module 1</a><a href="../modules/module-2.html">Module 2</a><a href="../modules/module-3.html" aria-current="page">Module 3</a><a href="../modules/module-4.html">Module 4</a><a href="../resources.html">Resources</a></nav>
+  </div>
+</header>
+<main id="main"><noscript><p class="fig-note">The interactive explorers on this page need JavaScript. The text and figures are still available.</p></noscript>
+
+<div class="unit">
+  <p class="crumbs"><a href="module-3.html">Module 3 · Electric and Magnetic Fields in Matter</a> › The Field of a Polarized Object</p>
+  <h1>The Field of a Polarized Object</h1>
+  <p class="lede">A polarized object looks like a pile of dipoles, but its field can be found from just two bound-charge densities. Those charges are real, and the same bookkeeping explains the field inside the material.</p>
+  <div class="meta"><span>Unit 3.1.1</span><span>Griffiths §4.2</span><span><a href="../about.html#co5">CO 5</a></span></div>
+  
+  <div class="goals"><h2>Syllabus coverage</h2><p><strong>Unit 3.1.1 Dielectrics and polarization.</strong> Dielectrics, induced dipoles, alignment of polar molecules, Polarization, Field of a polarized object, bound charge.</p>
+    <h2>By the end of this lesson you should be able to</h2><ul><li>Write the bound charges \(\sigma_b\) and \(\rho_b\) and explain why they are real.</li><li>Find the field of a uniformly polarized sphere.</li><li>Explain what the macroscopic field in a dielectric means.</li></ul></div>
+  
+
+<section id="bound">
+  <h2>4.2.1 Bound charges</h2>
+  <p>Take a block of material in which the dipole moment per unit volume is <span>\(\vec{P}\)</span>. The field it produces is the sum of the fields of its tiny dipoles. For one dipole the potential is</p>
+  <p>\[ V(\vec{r}) = \frac{1}{4\pi\epsilon_0}\frac{\vec{p}\cdot\hat{\gamma}}{\gamma^2} \]</p>
+  <p>Summing over all the dipoles gives an integral over the volume. Rewriting the integrand with <span>\(\nabla'(1/\gamma) = \hat{\gamma}/\gamma^2\)</span> and integrating by parts moves the derivative off the dipole factor. The result is two terms, one a surface integral and one a volume integral. Each has the form of the potential of a charge distribution, with</p>
+  <p>\[ \sigma_b = \vec{P}\cdot\hat{n}, \qquad \rho_b = -\nabla\cdot\vec{P} \]</p>
+  <p>These are the <em>bound charges</em>. A polarized object produces exactly the same field as a volume charge <span>\(\rho_b\)</span> together with a surface charge <span>\(\sigma_b\)</span>. Nothing is left over from the dipoles, and you can find the field without summing them.</p>
+
+  <div class="example">
+    <p class="tag">Example 4.2</p>
+    <p class="question">Find the field of a uniformly polarized sphere of radius R.</p>
+    <p>Since <span>\(\vec{P}\)</span> is uniform, <span>\(\rho_b = 0\)</span>. The surface charge is <span>\(\sigma_b = P\cos\theta\)</span>, measured from the direction of polarization. The potential of that surface charge is known from the earlier work on spheres:</p>
+    <p>\[ V = \begin{cases} \dfrac{P}{3\epsilon_0}\,r\cos\theta, & r \le R \\[6pt] \dfrac{P}{3\epsilon_0}\,\dfrac{R^3}{r^2}\cos\theta, & r \ge R \end{cases} \]</p>
+    <p>Inside the sphere the field is uniform, <span>\(\vec{E} = -\vec{P}/3\epsilon_0\)</span>. Outside, the potential is that of a perfect dipole with moment <span>\(\vec{p} = \tfrac{4}{3}\pi R^3\vec{P}\)</span>. The explorer below plots the field, including the jump at the surface, which equals the surface bound charge divided by ε₀.</p>
+
+    <div class="panel">
+      <canvas id="sph" class="fig" style="height:auto;aspect-ratio:1" aria-label="Uniformly polarized sphere with surface bound charges and field arrows"></canvas>
+      <div class="legend"><span class="pos">+ bound charge</span><span class="neg">− bound charge</span><span class="ink">field E</span></div>
+      <div class="row"><label for="sP">polarization P (ε₀ = 1)</label><input type="range" id="sP" min="0.2" max="2" step="0.1" value="1"><output id="sPv" for="sP"></output></div>
+      <div id="sphOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+      <canvas id="axis" class="fig" style="margin-top:14px;height:200px" aria-label="Field along the polarization axis, inside and outside the sphere"></canvas>
+      <div class="legend"><span class="ink">E<sub>z</sub> on the axis</span></div>
+    </div>
+    <p class="hint">Set ε₀ = 1. The field inside is uniform and points opposite to P. Outside, it falls off as a dipole field. On the axis, the field jumps from −P/3 to +2P/3 at the surface, a change of P, which matches σ_b/ε₀ at the top of the sphere.</p>
+  </div>
+</section>
+
+<section id="physical">
+  <figure class="sfig"><svg viewBox="0 0 640 246" role="img" aria-label="Why a uniformly polarized slab has surface bound charge only: neighbouring dipoles cancel head to tail in the interior, leaving −σ_b and +σ_b on the faces."><defs><marker id="ai108" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa108" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><rect x="130" y="40" width="380" height="120" fill="none" style="stroke:currentColor" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="150" y1="65" x2="180" y2="65" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="150" y="59" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="180" y="59" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="188" y1="65" x2="218" y2="65" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="188" y="59" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="218" y="59" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="226" y1="65" x2="256" y2="65" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="226" y="59" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="256" y="59" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="264" y1="65" x2="294" y2="65" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="264" y="59" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="294" y="59" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="302" y1="65" x2="332" y2="65" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="302" y="59" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="332" y="59" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="340" y1="65" x2="370" y2="65" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="340" y="59" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="370" y="59" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="378" y1="65" x2="408" y2="65" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="378" y="59" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="408" y="59" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="416" y1="65" x2="446" y2="65" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="416" y="59" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="446" y="59" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="454" y1="65" x2="484" y2="65" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="454" y="59" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="484" y="59" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="150" y1="100" x2="180" y2="100" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="150" y="94" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="180" y="94" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="188" y1="100" x2="218" y2="100" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="188" y="94" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="218" y="94" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="226" y1="100" x2="256" y2="100" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="226" y="94" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="256" y="94" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="264" y1="100" x2="294" y2="100" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="264" y="94" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="294" y="94" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="302" y1="100" x2="332" y2="100" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="302" y="94" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="332" y="94" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="340" y1="100" x2="370" y2="100" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="340" y="94" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="370" y="94" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="378" y1="100" x2="408" y2="100" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="378" y="94" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="408" y="94" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="416" y1="100" x2="446" y2="100" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="416" y="94" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="446" y="94" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="454" y1="100" x2="484" y2="100" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="454" y="94" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="484" y="94" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="150" y1="135" x2="180" y2="135" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="150" y="129" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="180" y="129" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="188" y1="135" x2="218" y2="135" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="188" y="129" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="218" y="129" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="226" y1="135" x2="256" y2="135" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="226" y="129" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="256" y="129" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="264" y1="135" x2="294" y2="135" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="264" y="129" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="294" y="129" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="302" y1="135" x2="332" y2="135" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="302" y="129" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="332" y="129" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="340" y1="135" x2="370" y2="135" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="340" y="129" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="370" y="129" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="378" y1="135" x2="408" y2="135" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="378" y="129" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="408" y="129" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="416" y1="135" x2="446" y2="135" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="416" y="129" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="446" y="129" text-anchor="middle" font-size="11" fill="currentColor">+</text><line x1="454" y1="135" x2="484" y2="135" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa108)"/><text x="454" y="129" text-anchor="middle" font-size="11" fill="currentColor">−</text><text x="484" y="129" text-anchor="middle" font-size="11" fill="currentColor">+</text><text x="105" y="105" text-anchor="end" font-size="14" fill="currentColor">−σ<tspan baseline-shift="sub" font-size="10">b</tspan></text><text x="535" y="105" text-anchor="start" font-size="14" fill="currentColor">+σ<tspan baseline-shift="sub" font-size="10">b</tspan></text><line x1="250" y1="190" x2="390" y2="190" style="stroke:var(--accent)" stroke-width="2.4" marker-end="url(#aa108)"/><text x="320" y="212" text-anchor="middle" font-size="14" fill="currentColor">P</text><text x="320" y="232" text-anchor="middle" font-size="12" fill="currentColor">interior charges cancel in pairs; only the ends are left</text></svg><figcaption>Why a uniformly polarized slab has surface bound charge only: neighbouring dipoles cancel head to tail in the interior, leaving −σ_b and +σ_b on the faces.</figcaption></figure>
+<h2>4.2.2 Physical meaning of bound charges</h2>
+  <p>Bound charges are sometimes called fictitious, a bookkeeping device. They are not. Picture a string of dipoles lined up end to end. Inside the string the heads of one dipole cancel the tails of its neighbour, but at the ends one charge is left over. It is as if an electron had been carried from one end to the other, except that no single electron made the trip. Many small displacements add up to one large one. The leftover charge cannot be removed, because every electron is attached to its own atom, which is why we call it bound.</p>
+  <p>The same reasoning gives the surface charge. Consider a tube of dielectric parallel to <span>\(\vec{P}\)</span>, with cross-section <span>\(A\)</span>. Each dipole is <span>\(qd\)</span>, and the chunk carries dipole moment <span>\(P(Ad)\)</span>, so the charge piled up at the end is <span>\(q = PA\)</span>. If the cut is oblique, the end has area <span>\(A_{end} = A/\cos\theta\)</span> and the charge per unit area is <span>\(P\cos\theta = \vec{P}\cdot\hat{n}\)</span>.</p>
+  <p>When <span>\(\vec{P}\)</span> varies from place to place, charge also accumulates inside the material. A diverging polarization leaves a net negative charge, since whatever is pushed out through the surface must be replaced by a deficit inside. The explorer below shows this with a one-dimensional slab. Set the amplitude and wavelength of the polarization, and compare the bulk and surface charges.</p>
+
+  <div class="panel">
+    <canvas id="pP" class="fig" style="height:180px" aria-label="Polarization as a function of position in a slab"></canvas>
+    <div class="legend"><span class="ink">P(x) = P₀ cos kx</span></div>
+    <canvas id="pR" class="fig" style="margin-top:12px;height:180px" aria-label="Volume bound charge density in the slab"></canvas>
+    <div class="legend"><span class="ink">ρ_b(x) = −dP/dx</span></div>
+    <div class="row"><label for="sP0">amplitude P₀</label><input type="range" id="sP0" min="0.2" max="2" step="0.1" value="1"><output id="sP0v" for="sP0"></output></div>
+    <div class="row"><label for="sk">wavenumber k</label><input type="range" id="sk" min="0.5" max="4" step="0.1" value="2"><output id="skv" for="sk"></output></div>
+    <div id="slabOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">The slab runs from x = −1 to x = +1. The volume charge is ∫ρ_b dx over the slab, and the surface charges are P(+1) at the right face and −P(−1) at the left. The total is zero, as it must be for an electrically neutral polarized object.</p>
+
+  <p>For a uniformly polarized object, the surface is the only place the bound charge appears. The explorer below shows two overlapping spheres, one shifted up and one shifted down by a small amount. The leftover caps at the top and bottom carry the bound surface charge, and the overlap region is the uniform interior.</p>
+
+  <div class="panel">
+    <canvas id="caps" class="fig" style="height:auto;aspect-ratio:1;max-height:300px" aria-label="Two overlapping spheres of opposite charge displaced slightly"></canvas>
+    <div class="legend"><span class="pos">+ sphere</span><span class="neg">− sphere</span></div>
+    <div class="row"><label for="cd">displacement d</label><input type="range" id="cd" min="0" max="0.8" step="0.02" value="0.3"><output id="cdv" for="cd"></output></div>
+    <div id="capsOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">Charge q = 1 and radius R = 1, in units with ε₀ = 1. The overlap field is E = −p/(4πR³), which agrees with the uniform-sphere result −P/3 once you write p = (4/3)πR³P.</p>
+</section>
+
+<section id="inside">
+  <h2>4.2.3 The field inside a dielectric</h2>
+  <p>So far the dipoles were treated as perfect, and the material as a smooth distribution <span>\(\vec{P}\)</span>. Real dipoles are tiny but finite, and the microscopic field inside matter is wildly fluctuating. Near an electron it is enormous, and a short distance away it can point another way. That microscopic field is neither useful nor calculable, so physicists work with the macroscopic field, the average over a region containing thousands of atoms and yet small compared with the object.</p>
+  <p>To connect the macroscopic field to the bound-charge formula, split the field at a point into the contribution of dipoles outside a small averaging sphere and the contribution of dipoles inside it. The outside contribution is well approximated by the bound-charge potential, since those dipoles are far away. For the inside contribution, the average field over a sphere of dipoles depends only on the total dipole moment, and equals the field of a uniformly polarized sphere at its centre:</p>
+  <p>\[ \vec{E}_{in} = -\frac{1}{3\epsilon_0}\vec{P} \]</p>
+  <p>Put the two parts together and the macroscopic field is given by the same integral we used for perfect dipoles, <span>\(V(\vec{r}) = \frac{1}{4\pi\epsilon_0}\int \vec{P}\cdot\hat{\gamma}/\gamma^2\,d\tau'\)</span>, now read as the macroscopic field inside the dielectric. The averaging region can have any shape, and the answer does not change, which is why the formula is so robust.</p>
+
+  <details>
+    <summary>Why the average over a sphere is the uniform-sphere field</summary>
+    <p>The averaging sphere’s own contribution gives the average field of the charges inside it. The result depends only on the total dipole moment in the sphere, and not on how the charge is arranged inside, which is why the same answer holds for every microscopic arrangement with the same dipole moment. Griffiths calls this the central fact of the argument.</p>
+  </details>
+</section>
+
+<section id="check">
+  <h2>Check yourself</h2>
+  <div class="quiz">
+    <div class="q" data-why="A uniform polarization has ∇·P = 0, so there is no volume bound charge. The only bound charge is the surface charge σ_b = P·n̂.">
+      <p class="stem">A uniformly polarized object has</p>
+      <button data-ok="0">volume bound charge spread through it.</button>
+      <button data-ok="1">no volume bound charge, only surface bound charge σ_b = P·n̂.</button>
+      <button data-ok="0">no bound charge at all.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="Inside, the surface bound charge's potential is linear in r, which gives the uniform field −P/3ε₀. Outside, it is the dipole field with p = (4/3)πR³P.">
+      <p class="stem">The field inside a uniformly polarized sphere is</p>
+      <button data-ok="0">zero.</button>
+      <button data-ok="1">uniform, equal to −P/3ε₀.</button>
+      <button data-ok="0">proportional to r, growing outward from the centre.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="Outside the uniform sphere, the potential is that of a point dipole at the centre whose moment equals the total moment of the sphere.">
+      <p class="stem">Outside a uniformly polarized sphere, the field is that of</p>
+      <button data-ok="0">a uniform field the same as inside.</button>
+      <button data-ok="1">a perfect dipole at the centre with moment p = (4/3)πR³P.</button>
+      <button data-ok="0">a point charge equal to the bound charge on the surface.</button>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>Keep in mind</h2>
+  <ul class="takeaways">
+    <li>A polarized object produces the same field as the bound charges σ_b = P·n̂ and ρ_b = −∇·P.</li>
+    <li>Bound charges are real. A diverging polarization leaves a net charge inside, and a polarization component normal to a surface leaves charge on it.</li>
+    <li>A uniformly polarized sphere has a uniform field inside, −P/3ε₀, and a dipole field outside.</li>
+    <li>The macroscopic field inside matter is the average field, and the bound-charge formula gives it for any averaging region.</li>
+  </ul>
+</section>
+
+
+  <section id="practice" class="practice">
+    <h2>Exam practice</h2>
+    <p>Questions in the style of the end semester paper: 3 marks for short answers, 5 marks for short essays. Try each before opening the answer.</p>
+    <div class="q"><p class="mark">3 marks</p><p>Write the bound charge densities of a polarized object.</p><details><summary>Show answer</summary><p>\[\sigma_b=\vec P\cdot\hat n,\qquad\rho_b=-\nabla\cdot\vec P.\] The field of the polarized object equals the field of these charges.</p></details></div><div class="q"><p class="mark">3 marks</p><p>Find the bound charges and the field inside a uniformly polarized sphere of radius \(R\).</p><details><summary>Show answer</summary><p>For uniform \(\vec P\), \(\rho_b=-\nabla\cdot\vec P=0\). The surface charge is \(\sigma_b=P\cos\theta\). The field inside is uniform: \(\vec E=-\vec P/3\epsilon_0\). Outside, the field is that of a dipole with moment \(\tfrac43\pi R^3\vec P\).</p></details></div><div class="q"><p class="mark">5 marks</p><p>Starting from the potential of a polarized object, show that the field is that of bound charges \(\sigma_b=\vec P\cdot\hat n\) and \(\rho_b=-\nabla\cdot\vec P\).</p><details><summary>Show answer</summary><p>Summing the dipole potentials, \[V=\frac{1}{4\pi\epsilon_0}\int\frac{\vec P(\vec r\,')\cdot\hat\gamma}{\gamma^2}\,d\tau'.\] Use \(\hat\gamma/\gamma^2=\nabla'(1/\gamma)\) and the product rule \(\vec P\cdot\nabla'(1/\gamma)=\nabla'\cdot(\vec P/\gamma)-(1/\gamma)\nabla'\cdot\vec P\). The divergence theorem turns the first term into a surface integral: \[V=\frac{1}{4\pi\epsilon_0}\Big[\oint\frac{1}{\gamma}\vec P\cdot d\vec a'-\int\frac{1}{\gamma}(\nabla'\cdot\vec P)\,d\tau'\Big].\] The first term has the form of the potential of a surface charge \(\sigma_b=\vec P\cdot\hat n\), and the second that of a volume charge \(\rho_b=-\nabla\cdot\vec P\).</p></details></div>
+  </section>
+  <footer class="source">Adapted from Griffiths, <em>Introduction to Electrodynamics</em> (4th ed.), §4.2, and the chapter notes at <a href="https://peppyhare.github.io/r/notes/griffiths/ch4-2/">peppyhare.github.io</a>.</footer>
+  <nav class="pager" aria-label="Lesson navigation"><a href="g-4-1.html">Previous: Polarization</a><a href="g-4-3.html">Next: The Electric Displacement</a></nav>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+  function fit(c) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h, ctx };
+  }
+
+  function arrow(ctx, x1, y1, x2, y2, color, lw) {
+    ctx.save();
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    const hl = 6 + lw;
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(a - 0.4), y2 - hl * Math.sin(a - 0.4));
+    ctx.lineTo(x2 - hl * Math.cos(a + 0.4), y2 - hl * Math.sin(a + 0.4));
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  // Slider readouts
+  [['sP', 'sPv'], ['sP0', 'sP0v'], ['sk', 'skv'], ['cd', 'cdv']].forEach(([id, out]) => {
+    const f = () => { $(out).textContent = $(id).value; };
+    $(id).addEventListener('input', f);
+    f();
+  });
+
+  // ---------- Uniformly polarized sphere (ε₀ = 1, R = 1, P along z) ----------
+  const R = 1;
+  function Efield(x, z, P) {
+    const r2 = x * x + z * z, r = Math.sqrt(r2);
+    if (r < R) return [0, -P / 3];                       // uniform inside
+    const r5 = r2 * r2 * r, r3 = r2 * r;
+    const c = R * R * R * P / 3;                          // (R³P/3)
+    return [c * 3 * x * z / r5, c * (3 * z * z / r2 - 1) / r3];
+  }
+
+  function drawSphere() {
+    const P = +$('sP').value;
+    const { w, h, ctx } = fit($('sph'));
+    const L = 2.3, s = w / (2 * L);
+    const X = (x) => w / 2 + x * s, Y = (z) => h / 2 - z * s;
+    const ink = css('--ink'), muted = css('--muted'), pos = css('--pos'), neg = css('--neg'), card = css('--card');
+
+    ctx.clearRect(0, 0, w, h);
+    // field arrows
+    const n = 17, cell = w / n;
+    ctx.strokeStyle = muted; ctx.fillStyle = muted; ctx.lineWidth = 1.1;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const x = -L + (i + 0.5) * (2 * L) / n, z = -L + (j + 0.5) * (2 * L) / n;
+      if (x * x + z * z < 0.95 * 0.95) continue;
+      const [ex, ez] = Efield(x, z, P);
+      const m = Math.hypot(ex, ez); if (m < 1e-9) continue;
+      const len = cell * 0.8 * Math.tanh(m / P);
+      const ux = ex / m, uz = ez / m, px = X(x), py = Y(z);
+      arrow(ctx, px - ux * len / 2, py + uz * len / 2, px + ux * len / 2, py - uz * len / 2, muted, 1.1);
+    }
+    // sphere body
+    ctx.beginPath(); ctx.arc(X(0), Y(0), R * s, 0, Math.PI * 2);
+    ctx.fillStyle = card; ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke();
+    // polarization arrow inside
+    arrow(ctx, X(0), Y(-0.35), X(0), Y(0.35), ink, 2);
+    ctx.fillStyle = ink; ctx.font = '13px "IBM Plex Mono", monospace'; ctx.textAlign = 'left';
+    ctx.fillText('P', X(0) + 8, Y(0.3));
+    // surface bound charges σ = P cos θ
+    for (let k = 0; k < 90; k++) {
+      const a = k * 2 * Math.PI / 90;
+      const sig = P * Math.cos(a);
+      ctx.beginPath();
+      ctx.arc(X(Math.sin(a) * 1.07), Y(Math.cos(a) * 1.07), 1.5 + 3 * Math.min(1, Math.abs(sig) / P), 0, Math.PI * 2);
+      ctx.fillStyle = sig >= 0 ? pos : neg; ctx.fill();
+    }
+
+    const Eout = Efield(0, 2, P)[1], Ein = Efield(0, 0.5, P)[1];
+    const jump = Efield(0, 1.0001, P)[1] - Ein;   // evaluated just outside the surface, r = R
+    $('sphOut').innerHTML =
+      `dipole moment p = (4/3)πR³P = ${(4 / 3 * Math.PI * P).toFixed(4)}<br>` +
+      `surface charge at top σ_b = P cos 0 = ${P.toFixed(3)}<br>` +
+      `E inside = −P/3 = ${Ein.toFixed(4)} (uniform)<br>` +
+      `E outside on axis at r = 2R = ${Eout.toFixed(4)} (= 2P/3·R³/r³ with r = 2R, check)<br>` +
+      `jump in E_z across the top surface = ${jump.toFixed(4)} = σ_b/ε₀`;
+  }
+
+  function drawAxis() {
+    const P = +$('sP').value;
+    const cv = $('axis');
+    const { w, h, ctx } = fit(cv);
+    const pad = 18, zmin = 0.05, zmax = 3;
+    const ymax = 1.2 * P, ymin = -1.2 * P;
+    const X = (z) => pad + (z - zmin) / (zmax - zmin) * (w - 2 * pad);
+    const Y = (E) => h - pad - (E - ymin) / (ymax - ymin) * (h - 2 * pad);
+    const ink = css('--ink'), muted = css('--muted'), rule = css('--rule');
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = rule; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(X(zmin), Y(0)); ctx.lineTo(X(zmax), Y(0)); ctx.stroke();
+    ctx.setLineDash([3, 4]);
+    ctx.beginPath(); ctx.moveTo(X(R), pad); ctx.lineTo(X(R), h - pad); ctx.stroke();
+    ctx.setLineDash([]);
+    const N = 400;
+    const curve = (fn, dash) => {
+      ctx.strokeStyle = ink; ctx.lineWidth = 2.5; ctx.setLineDash(dash || []);
+      ctx.beginPath(); let pen = false;
+      for (let i = 0; i <= N; i++) {
+        const z = zmin + (zmax - zmin) * i / N;
+        const E = fn(z);
+        if (!isFinite(E)) { pen = false; continue; }
+        if (!pen) { ctx.moveTo(X(z), Y(E)); pen = true; } else ctx.lineTo(X(z), Y(E));
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    };
+    curve((z) => (z < R ? -P / 3 : (2 / 3) * P * Math.pow(R, 3) / Math.pow(z, 3)));
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'right'; ctx.fillText('z / R', w - pad, h - 4);
+    ctx.textAlign = 'left'; ctx.fillText('E_z (ε₀ = 1)', pad + 2, pad + 8);
+  }
+
+  // ---------- Slab: P(x) = P₀ cos kx on −1 ≤ x ≤ 1 ----------
+  function plot1D(cv, fn, xmin, xmax, ymin, ymax, markers, vlines) {
+    const { w, h, ctx } = fit(cv);
+    const pad = 18;
+    const X = (x) => pad + (x - xmin) / (xmax - xmin) * (w - 2 * pad);
+    const Y = (y) => h - pad - (y - ymin) / (ymax - ymin) * (h - 2 * pad);
+    const ink = css('--ink'), muted = css('--muted'), rule = css('--rule'), pos = css('--pos'), neg = css('--neg');
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = rule; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(X(xmin), Y(0)); ctx.lineTo(X(xmax), Y(0)); ctx.stroke();
+    (vlines || []).forEach((x) => {
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath(); ctx.moveTo(X(x), pad); ctx.lineTo(X(x), h - pad); ctx.stroke();
+      ctx.setLineDash([]);
+    });
+    const N = 400;
+    ctx.strokeStyle = ink; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const x = xmin + (xmax - xmin) * i / N;
+      const y = fn(x);
+      if (i === 0) ctx.moveTo(X(x), Y(y)); else ctx.lineTo(X(x), Y(y));
+    }
+    ctx.stroke();
+    (markers || []).forEach((m) => {
+      ctx.beginPath(); ctx.arc(X(m.x), Y(m.y), 5, 0, Math.PI * 2);
+      ctx.fillStyle = m.sign > 0 ? pos : neg; ctx.fill();
+    });
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'right'; ctx.fillText('x', w - pad, h - 4);
+  }
+
+  function drawSlab() {
+    const P0 = +$('sP0').value, k = +$('sk').value;
+    const P = (x) => P0 * Math.cos(k * x);
+    const rho = (x) => P0 * k * Math.sin(k * x);       // ρ_b = −dP/dx
+    const ymaxP = 1.2 * P0;
+    plot1D($('pP'), P, -1, 1, -ymaxP, ymaxP, [
+      { x: 1, y: P(1), sign: P(1) },
+      { x: -1, y: P(-1), sign: P(-1) }
+    ], [-1, 1]);
+    plot1D($('pR'), rho, -1, 1, -1.2 * P0 * k, 1.2 * P0 * k, [], [-1, 1]);
+
+    // numerical bulk charge and surface charges
+    const N = 4000, dx = 2 / N;
+    let bulk = 0;
+    for (let i = 0; i < N; i++) bulk += rho(-1 + (i + 0.5) * dx) * dx;
+    const sRight = P(1), sLeft = -P(-1);
+    const total = bulk + sRight + sLeft;
+    $('slabOut').innerHTML =
+      `volume bound charge ∫ρ_b dx = ${bulk.toFixed(4)}<br>` +
+      `surface charge at x = +1: σ_b = P(1) = ${sRight.toFixed(4)}<br>` +
+      `surface charge at x = −1: σ_b = −P(−1) = ${sLeft.toFixed(4)}<br>` +
+      `net bound charge = ${total.toExponential(2)} (zero, as it must be)`;
+  }
+
+  // ---------- Overlapping spheres: uniform polarization from a displacement ----------
+  function drawCaps() {
+    const d = +$('cd').value;
+    const { w, h, ctx } = fit($('caps'));
+    const L = 1.9, s = w / (2 * L);
+    const X = (x) => w / 2 + x * s, Y = (y) => h / 2 - y * s;
+    const pos = css('--pos'), neg = css('--neg'), ink = css('--ink'), paper = css('--paper');
+    ctx.clearRect(0, 0, w, h);
+    // negative sphere shifted down, positive sphere shifted up
+    ctx.beginPath(); ctx.arc(X(0), Y(-d / 2), s, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(45,95,139,0.25)'; ctx.fill(); ctx.strokeStyle = neg; ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(X(0), Y(d / 2), s, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(184,67,42,0.25)'; ctx.fill(); ctx.strokeStyle = pos; ctx.lineWidth = 2; ctx.stroke();
+
+    // mark the uncompensated caps
+    ctx.fillStyle = ink; ctx.font = '13px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+    if (d > 0.02) {
+      ctx.fillText('+ cap', X(0), Y(1.15 + d / 2));
+      ctx.fillText('− cap', X(0), Y(-1.15 - d / 2));
+    }
+    ctx.fillText('overlap: uniform P', X(0), Y(0) + 4);
+
+    const q = 1, R3 = 1;
+    const p = q * d;
+    const P = p / (4 / 3 * Math.PI * R3);
+    const Ein = -p / (4 * Math.PI * R3);
+    $('capsOut').innerHTML =
+      `p = qd = ${p.toFixed(4)}<br>` +
+      `P = p / ((4/3)πR³) = ${P.toFixed(4)}<br>` +
+      `E in overlap = −p/(4πR³) = ${Ein.toFixed(4)}<br>` +
+      `= −P/3 (ε₀ = 1): ${(-P / 3).toFixed(4)}`;
+  }
+
+  // ---------- Wiring ----------
+  function updateAll() {
+    drawSphere();
+    drawAxis();
+    drawSlab();
+    drawCaps();
+  }
+  ['sP'].forEach((id) => $(id).addEventListener('input', () => { drawSphere(); drawAxis(); }));
+  ['sP0', 'sk'].forEach((id) => $(id).addEventListener('input', drawSlab));
+  $('cd').addEventListener('input', drawCaps);
+  window.addEventListener('resize', updateAll);
+
+  // Quiz
+  document.querySelectorAll('.quiz .q').forEach((q) => {
+    q.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const ok = b.dataset.ok === '1';
+        q.querySelectorAll('button').forEach((x) => {
+          x.disabled = true;
+          if (x.dataset.ok === '1') x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        q.querySelector('.fb').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.dataset.why;
+      });
+    });
+  });
+
+  updateAll();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">MG4DSCPHY201 · Electromagnetic Theory · 4 credits · 60 hours<br>This page is maintained by: <strong>Dr. Noble P. Abraham</strong>, Mar Thoma College, Tiruvalla</div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electric Potential · Electromagnetic Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/units.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Electromagnetic Theory</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">Syllabus</a><a href="../modules/module-1.html" aria-current="page">Module 1</a><a href="../modules/module-2.html">Module 2</a><a href="../modules/module-3.html">Module 3</a><a href="../modules/module-4.html">Module 4</a><a href="../resources.html">Resources</a></nav>
+  </div>
+</header>
+<main id="main"><noscript><p class="fig-note">The interactive explorers on this page need JavaScript. The text and figures are still available.</p></noscript>
+
+<div class="unit">
+  <p class="crumbs"><a href="module-1.html">Module 1 · Electrostatics</a> › Electric Potential</p>
+  <h1>Electric Potential</h1>
+  <p class="lede">Because the curl of E is zero, every electrostatic field is the gradient of a single scalar. That turns a vector problem into a much simpler scalar one.</p>
+  <div class="meta"><span>Unit 1.3</span><span>Griffiths §2.3</span><span>3 hours</span><span><a href="../about.html#co1">CO 1</a>, <a href="../about.html#co2">CO 2</a></span></div>
+  
+  <div class="goals"><h2>Syllabus coverage</h2><p><strong>Unit 1.3 Electric potential.</strong> Electric potential, Poisson’s Equation and Laplace’s Equation, Potential of a localized charge distribution, Boundary Conditions.</p>
+    <h2>By the end of this lesson you should be able to</h2><ul><li>Define the electric potential and relate it to the field through \(\vec{E}=-\nabla V\).</li><li>Write Poisson’s and Laplace’s equations and say when each applies.</li><li>Find \(V\) for a localized charge distribution and state the boundary conditions at a surface charge.</li></ul></div>
+  
+
+<section id="intro">
+  <h2>2.3.1 Introduction to potential</h2>
+  <p>Not every vector field could be an electrostatic field. Take <span>\(\vec{E} = y\,\hat{x}\)</span>. Its curl is nonzero, so no set of charges could produce it. Electrostatic fields always have zero curl, and that single fact is what makes a scalar description possible.</p>
+  <p>Zero curl means the line integral of <span>\(\vec{E}\)</span> around any closed loop vanishes. A closed-loop result of zero is equivalent to saying that the integral from one point to another depends only on the endpoints, not on the route. That lets us define a scalar function of position, measured from some reference point <span>\(\mathscr{O}\)</span>:</p>
+  <p>\[ V(\vec{r}) \equiv -\int_{\mathscr{O}}^{\vec{r}} \vec{E}\cdot d\vec{l} \]</p>
+  <p>This is the electric potential. The potential difference between two points is</p>
+  <p>\[ V(\vec{b}) - V(\vec{a}) = -\int_{\vec{a}}^{\vec{b}} \vec{E}\cdot d\vec{l} \]</p>
+  <p>Going the other way, the field is the negative gradient of the potential:</p>
+  <p>\[ \vec{E} = -\nabla V \]</p>
+  <p>Three components of a vector are replaced by one scalar, and the components of E are not really independent. They are linked by the zero-curl condition, which is why one function can hold all the information. The explorer below shows this link directly. The arrows are computed as <span>\(-\nabla V\)</span> from the potential map.</p>
+
+  <div class="panel">
+    <canvas id="pot" class="fig crosshair" style="height:auto;aspect-ratio:3/2" aria-label="Heatmap of electric potential for two point charges with field arrows"></canvas>
+    <div class="legend">
+      <span class="pos">V &gt; 0 (hill)</span>
+      <span class="neg">V &lt; 0 (valley)</span>
+      <span class="ink">E = −∇V</span>
+    </div>
+    <div class="row"><label for="p1">charge q₁</label><input type="range" id="p1" min="-3" max="3" step="0.5" value="2"><output id="p1v" for="p1"></output></div>
+    <div class="row"><label for="p2">charge q₂</label><input type="range" id="p2" min="-3" max="3" step="0.5" value="-2"><output id="p2v" for="p2"></output></div>
+    <div class="row"><label for="pK">reference shift K</label><input type="range" id="pK" min="-2" max="2" step="0.1" value="0"><output id="pKv" for="pK"></output></div>
+    <div id="potOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">Tap the map to move the point P. The point B stays fixed at the lower right. Adjust K and watch the colours and the readings for V shift together, while the field arrows and the potential difference V(P) − V(B) stay put.</p>
+</section>
+
+<section id="comments">
+  <figure class="sfig"><svg viewBox="0 0 640 230" role="img" aria-label="Equipotentials (dashed) always cross field lines (solid) at right angles, because E = −∇V points straight down the steepest slope of V."><defs><marker id="ai103" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa103" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><polyline points="366.0,98.9 364.0,99.6 362.0,100.6 360.0,102.0 358.9,103.0 357.1,105.0 356.0,106.8 355.0,108.9 354.3,111.0 354.0,113.0 353.9,116.0 354.1,118.0 355.0,121.0 355.9,123.0 357.0,124.8 358.0,126.1 360.0,128.0 361.4,129.0 363.1,130.0 365.7,131.0 368.0,131.5 371.0,131.7 374.0,131.3 376.0,130.8 378.0,129.9 380.0,128.7 382.0,127.0 383.0,126.0 384.5,124.0 385.6,122.0 386.3,120.0 387.0,117.0 387.1,115.0 387.0,113.0 386.3,110.0 385.6,108.0 384.5,106.0 383.0,104.0 382.0,103.0 380.0,101.3 378.0,100.1 376.0,99.2 374.0,98.7 371.0,98.3 368.0,98.5" fill="none" style="stroke:currentColor" stroke-width="1.1" stroke-dasharray="4 3"/><polyline points="369.0,89.9 367.0,90.2 364.0,90.9 362.0,91.7 360.0,92.6 358.0,93.8 356.3,95.0 355.0,96.1 353.2,98.0 352.0,99.4 350.9,101.0 349.7,103.0 348.8,105.0 348.0,107.1 347.2,110.0 346.9,112.0 346.8,115.0 346.9,118.0 347.2,120.0 348.0,122.9 348.8,125.0 349.7,127.0 350.9,129.0 352.0,130.6 353.2,132.0 355.0,133.9 356.3,135.0 358.0,136.2 360.0,137.4 362.0,138.3 364.0,139.1 367.0,139.8 369.0,140.1 372.0,140.2 374.8,140.0 377.0,139.6 379.1,139.0 381.7,138.0 383.6,137.0 385.2,136.0 387.0,134.7 388.9,133.0 390.0,131.8 391.5,130.0 392.8,128.0 393.9,126.0 394.7,124.0 395.4,122.0 396.0,119.3 396.3,117.0 396.4,114.0 396.1,111.0 395.7,109.0 395.0,106.8 394.0,104.3 393.0,102.3 392.0,100.7 390.7,99.0 389.0,97.1 387.8,96.0 386.0,94.5 384.0,93.2 382.0,92.1 380.0,91.3 378.0,90.7 375.0,90.0 373.0,89.8 370.0,89.8" fill="none" style="stroke:currentColor" stroke-width="1.1" stroke-dasharray="4 3"/><polyline points="367.0,79.0 365.0,79.4 363.0,80.1 360.6,81.0 358.4,82.0 356.6,83.0 355.0,84.0 353.0,85.5 351.2,87.0 350.0,88.1 348.2,90.0 347.0,91.5 345.9,93.0 344.6,95.0 343.5,97.0 342.5,99.0 341.7,101.0 341.0,103.1 340.2,106.0 339.8,108.0 339.4,111.0 339.2,114.0 339.2,117.0 339.5,120.0 340.0,123.0 340.4,125.0 341.0,127.0 342.0,129.7 343.0,132.0 344.0,133.9 345.0,135.6 346.0,137.1 347.4,139.0 349.0,140.8 350.1,142.0 352.0,143.7 353.6,145.0 355.0,146.0 357.0,147.2 359.0,148.3 361.0,149.2 363.2,150.0 366.0,150.8 368.0,151.2 371.0,151.6 374.0,151.7 377.0,151.6 380.0,151.2 382.0,150.8 384.7,150.0 387.0,149.2 389.0,148.3 391.0,147.3 393.0,146.0 394.5,145.0 396.0,143.9 398.0,142.1 399.2,141.0 401.0,139.0 402.0,137.8 403.3,136.0 404.6,134.0 405.7,132.0 406.6,130.0 407.4,128.0 408.1,126.0 408.9,123.0 409.3,121.0 409.6,118.0 409.8,115.0 409.6,112.0 409.3,109.0 408.9,107.0 408.1,104.0 407.4,102.0 406.6,100.0 405.7,98.0 404.6,96.0 403.3,94.0 402.0,92.2 401.0,91.0 399.2,89.0 398.0,87.9 396.0,86.1 394.5,85.0 393.0,84.0 391.0,82.7 389.0,81.7 387.0,80.8 384.7,80.0 382.0,79.2 380.0,78.8 377.0,78.4 374.0,78.3 371.0,78.4 368.0,78.8" fill="none" style="stroke:currentColor" stroke-width="1.1" stroke-dasharray="4 3"/><polyline points="380.0,53.0 378.0,53.1 375.0,53.5 372.6,54.0 370.0,54.6 368.0,55.2 365.6,56.0 363.1,57.0 361.0,57.9 359.0,59.0 357.1,60.0 355.5,61.0 354.0,62.0 352.0,63.5 350.1,65.0 349.0,66.0 347.0,67.9 345.9,69.0 344.2,71.0 343.0,72.4 341.8,74.0 340.4,76.0 339.1,78.0 338.0,80.0 337.0,81.8 336.0,83.9 335.1,86.0 334.3,88.0 333.6,90.0 332.9,92.0 332.1,95.0 331.6,97.0 331.0,99.9 330.6,102.0 330.2,105.0 330.0,107.1 329.8,110.0 329.6,113.0 329.6,116.0 329.7,119.0 329.9,122.0 330.1,124.0 330.5,127.0 331.0,130.0 331.4,132.0 332.0,134.6 332.6,137.0 333.2,139.0 334.0,141.2 335.0,143.8 336.0,146.0 336.9,148.0 338.0,150.0 339.0,151.8 340.0,153.4 341.1,155.0 342.5,157.0 344.0,158.8 345.0,160.0 346.9,162.0 348.0,163.1 350.0,164.9 351.4,166.0 353.0,167.3 355.0,168.7 357.0,169.9 358.9,171.0 360.9,172.0 363.0,173.0 365.0,173.8 367.0,174.5 369.0,175.1 372.0,175.9 374.0,176.3 377.0,176.7 379.8,177.0 382.0,177.1 385.0,177.1 387.2,177.0 390.0,176.7 393.0,176.3 395.0,175.9 398.0,175.2 400.0,174.6 402.0,173.9 404.4,173.0 406.7,172.0 408.8,171.0 410.7,170.0 412.4,169.0 414.0,168.0 416.0,166.7 418.0,165.2 419.5,164.0 421.0,162.7 422.9,161.0 424.0,159.9 425.9,158.0 427.0,156.7 428.5,155.0 430.0,153.0 431.0,151.6 432.1,150.0 433.3,148.0 434.5,146.0 435.6,144.0 436.5,142.0 437.4,140.0 438.2,138.0 439.0,135.9 439.9,133.0 440.5,131.0 441.0,128.7 441.5,126.0 442.0,123.0 442.2,121.0 442.4,118.0 442.5,115.0 442.4,112.0 442.2,109.0 442.0,107.0 441.5,104.0 441.0,101.3 440.5,99.0 439.9,97.0 439.0,94.1 438.2,92.0 437.4,90.0 436.5,88.0 435.6,86.0 434.5,84.0 433.3,82.0 432.1,80.0 431.0,78.4 430.0,77.0 428.5,75.0 427.0,73.3 425.9,72.0 424.0,70.1 422.9,69.0 421.0,67.3 419.5,66.0 418.0,64.8 416.0,63.3 414.0,62.0 412.4,61.0 410.7,60.0 408.8,59.0 406.7,58.0 404.4,57.0 402.0,56.1 400.0,55.4 398.0,54.8 395.0,54.1 393.0,53.7 390.0,53.3 387.2,53.0 385.0,52.9 382.0,52.9" fill="none" style="stroke:currentColor" stroke-width="1.1" stroke-dasharray="4 3"/><polyline points="253.0,53.0 256.0,52.9 259.0,52.9 261.0,53.1 264.0,53.4 267.0,53.9 269.0,54.4 271.4,55.0 274.0,55.9 276.0,56.6 278.0,57.5 280.0,58.4 282.0,59.5 284.0,60.7 286.0,62.0 287.4,63.0 289.0,64.3 291.0,66.0 292.1,67.0 294.0,68.9 295.0,70.0 296.7,72.0 298.0,73.7 299.0,75.1 300.2,77.0 301.5,79.0 302.6,81.0 303.6,83.0 304.5,85.0 305.3,87.0 306.1,89.0 307.0,91.8 307.6,94.0 308.2,96.0 308.8,99.0 309.2,101.0 309.7,104.0 310.0,107.0 310.2,109.0 310.3,112.0 310.4,115.0 310.3,118.0 310.2,121.0 310.0,123.0 309.7,126.0 309.2,129.0 308.8,131.0 308.2,134.0 307.6,136.0 307.0,138.2 306.1,141.0 305.3,143.0 304.5,145.0 303.6,147.0 302.6,149.0 301.5,151.0 300.2,153.0 299.0,154.9 298.0,156.3 296.7,158.0 295.0,160.0 294.0,161.1 292.1,163.0 291.0,164.0 289.0,165.7 287.4,167.0 286.0,168.0 284.0,169.3 282.0,170.5 280.0,171.6 278.0,172.5 276.0,173.4 274.0,174.1 271.4,175.0 269.0,175.6 267.0,176.1 264.0,176.6 261.0,176.9 259.0,177.1 256.0,177.1 253.0,177.0 251.0,176.8 248.0,176.5 245.5,176.0 243.0,175.4 241.0,174.9 238.3,174.0 236.0,173.1 234.0,172.3 232.0,171.4 230.0,170.4 228.0,169.2 226.0,168.0 224.5,167.0 223.0,165.9 221.0,164.4 219.3,163.0 218.0,161.9 216.1,160.0 215.0,158.9 213.2,157.0 212.0,155.5 210.8,154.0 209.3,152.0 208.0,150.1 207.0,148.6 206.0,146.9 205.0,145.0 203.9,143.0 203.0,141.0 202.0,138.6 201.0,136.0 200.4,134.0 199.8,132.0 199.1,129.0 198.6,127.0 198.2,124.0 197.9,122.0 197.6,119.0 197.5,116.0 197.6,113.0 197.7,110.0 198.0,107.2 198.3,105.0 198.8,102.0 199.3,100.0 200.0,97.3 200.7,95.0 201.4,93.0 202.2,91.0 203.0,89.0 204.0,86.9 205.0,84.9 206.1,83.0 207.3,81.0 208.6,79.0 210.0,77.0 211.0,75.7 212.4,74.0 214.0,72.1 215.1,71.0 217.0,69.1 218.2,68.0 220.0,66.4 221.7,65.0 223.1,64.0 225.0,62.7 227.0,61.4 229.0,60.2 231.0,59.1 233.0,58.1 235.0,57.3 237.0,56.5 239.0,55.8 241.4,55.0 244.0,54.3 246.0,53.9 249.0,53.4 252.0,53.1" fill="none" style="stroke:currentColor" stroke-width="1.1" stroke-dasharray="4 3"/><polyline points="260.0,78.8 263.0,78.4 266.0,78.3 269.0,78.4 272.0,78.8 274.0,79.2 276.8,80.0 279.0,80.8 281.0,81.7 283.0,82.8 285.0,84.0 286.4,85.0 288.0,86.3 289.9,88.0 291.0,89.2 292.6,91.0 294.0,92.9 295.0,94.4 296.0,96.1 297.0,98.0 298.0,100.3 299.0,103.0 299.6,105.0 300.0,107.0 300.5,110.0 300.8,113.0 300.8,116.0 300.6,119.0 300.2,122.0 299.8,124.0 299.0,126.9 298.3,129.0 297.5,131.0 296.5,133.0 295.4,135.0 294.1,137.0 293.0,138.5 291.8,140.0 290.0,141.9 288.8,143.0 287.0,144.5 285.0,146.0 283.4,147.0 281.6,148.0 279.4,149.0 277.0,149.9 275.0,150.6 273.0,151.0 270.0,151.5 267.0,151.7 264.0,151.7 261.0,151.4 259.0,151.0 256.0,150.2 254.0,149.6 252.0,148.7 250.0,147.8 248.0,146.7 246.0,145.4 244.2,144.0 243.0,143.0 241.0,141.2 239.9,140.0 238.2,138.0 237.0,136.4 236.0,134.9 234.9,133.0 233.8,131.0 233.0,129.0 232.0,126.3 231.3,124.0 230.9,122.0 230.5,119.0 230.3,116.0 230.3,113.0 230.6,110.0 231.0,107.6 231.6,105.0 232.2,103.0 233.0,100.9 234.0,98.7 235.0,96.8 236.1,95.0 237.4,93.0 239.0,91.0 240.0,89.9 241.8,88.0 243.0,87.0 245.0,85.3 246.9,84.0 248.6,83.0 250.4,82.0 252.6,81.0 255.0,80.1 257.0,79.5 259.0,79.0" fill="none" style="stroke:currentColor" stroke-width="1.1" stroke-dasharray="4 3"/><polyline points="266.0,89.9 269.0,89.8 271.9,90.0 274.0,90.4 276.2,91.0 278.8,92.0 280.7,93.0 282.3,94.0 284.0,95.3 285.9,97.0 287.0,98.2 288.5,100.0 289.7,102.0 290.8,104.0 291.6,106.0 292.3,108.0 292.9,111.0 293.2,113.0 293.2,116.0 293.0,118.5 292.5,121.0 292.0,123.0 291.0,125.6 290.0,127.6 289.0,129.2 287.7,131.0 286.0,132.9 284.9,134.0 283.0,135.5 281.0,136.8 279.0,137.9 277.0,138.7 275.0,139.4 272.0,140.0 270.0,140.2 267.0,140.2 265.0,140.0 262.0,139.3 260.0,138.7 258.0,137.9 256.0,136.8 254.0,135.5 252.2,134.0 251.0,132.9 249.3,131.0 248.0,129.3 247.0,127.7 246.0,125.7 245.0,123.2 244.3,121.0 243.9,119.0 243.6,116.0 243.7,113.0 244.0,110.7 244.6,108.0 245.3,106.0 246.1,104.0 247.2,102.0 248.5,100.0 250.0,98.2 251.1,97.0 253.0,95.3 254.8,94.0 256.4,93.0 258.3,92.0 260.9,91.0 263.0,90.4 265.2,90.0" fill="none" style="stroke:currentColor" stroke-width="1.1" stroke-dasharray="4 3"/><polyline points="265.0,98.9 268.0,98.3 271.0,98.3 274.0,98.9 276.0,99.6 278.0,100.6 280.0,102.0 281.1,103.0 282.9,105.0 284.0,106.8 285.0,108.9 285.7,111.0 286.0,113.0 286.1,116.0 285.9,118.0 285.0,121.0 284.1,123.0 283.0,124.8 282.0,126.1 280.0,128.0 278.6,129.0 276.9,130.0 274.3,131.0 272.0,131.5 269.0,131.7 266.0,131.3 264.0,130.8 262.0,129.9 260.0,128.7 258.0,127.0 257.0,126.0 255.5,124.0 254.4,122.0 253.7,120.0 253.0,117.0 252.9,115.0 253.0,113.0 253.7,110.0 254.4,108.0 255.5,106.0 257.0,104.0 258.0,103.0 260.0,101.3 262.0,100.1 264.0,99.2" fill="none" style="stroke:currentColor" stroke-width="1.1" stroke-dasharray="4 3"/><polyline points="279.0,115.0 282.0,115.0 285.0,115.0 288.0,115.0 291.0,115.0 294.0,115.0 297.0,115.0 300.0,115.0 303.0,115.0 306.0,115.0 309.0,115.0 312.0,115.0 315.0,115.0 318.0,115.0 321.0,115.0 324.0,115.0 327.0,115.0 330.0,115.0 333.0,115.0 336.0,115.0 339.0,115.0 342.0,115.0 345.0,115.0 348.0,115.0 351.0,115.0 354.0,115.0 357.0,115.0 360.0,115.0 363.0,115.0 366.0,115.0" fill="none" style="stroke:var(--accent)" stroke-width="1.6"/><path d="M309.0,115.0 L302.0,118.2 L302.0,111.8z" style="fill:var(--accent)"/><polyline points="277.8,119.5 280.4,121.0 283.0,122.5 285.6,123.9 288.3,125.3 291.0,126.7 293.6,128.0 296.4,129.3 299.1,130.5 301.9,131.6 304.7,132.6 307.6,133.4 310.5,134.2 313.5,134.7 316.4,135.1 319.4,135.3 322.4,135.4 325.4,135.2 328.4,134.9 331.4,134.4 334.3,133.7 337.2,132.8 340.0,131.8 342.8,130.7 345.5,129.5 348.2,128.2 350.9,126.8 353.5,125.4 356.1,123.8 358.7,122.3 361.2,120.7 363.7,119.1 366.3,117.5" fill="none" style="stroke:var(--accent)" stroke-width="1.6"/><path d="M307.6,133.4 L300.0,134.5 L301.8,128.3z" style="fill:var(--accent)"/><polyline points="274.5,122.8 276.0,125.4 277.6,128.0 279.1,130.5 280.8,133.0 282.4,135.5 284.1,138.0 285.9,140.4 287.8,142.8 289.7,145.0 291.7,147.3 293.9,149.4 296.1,151.4 298.4,153.3 300.9,155.0 303.4,156.6 306.1,158.0 308.9,159.1 311.7,160.1 314.6,160.9 317.6,161.3 320.6,161.6 323.6,161.5 326.5,161.2 329.5,160.6 332.4,159.8 335.2,158.7 337.9,157.4 340.5,155.9 343.0,154.2 345.3,152.4 347.6,150.4 349.7,148.3 351.7,146.1 353.7,143.8 355.5,141.4 357.2,138.9 358.8,136.4 360.4,133.9 361.9,131.3 363.3,128.6 364.7,126.0 366.1,123.3 367.4,120.6 368.7,117.9" fill="none" style="stroke:var(--accent)" stroke-width="1.6"/><path d="M303.4,156.6 L295.8,155.6 L299.2,150.2z" style="fill:var(--accent)"/><polyline points="270.0,124.0 270.0,127.0 270.1,130.0 270.2,133.0 270.3,136.0 270.4,139.0 270.7,142.0 270.9,145.0 271.3,148.0 271.7,150.9 272.2,153.9 272.7,156.8 273.4,159.8 274.1,162.7 275.0,165.5 275.9,168.4 277.0,171.2 278.1,174.0 279.4,176.7 280.8,179.4 282.3,182.0 283.9,184.5 285.6,186.9 287.5,189.3 289.5,191.5 291.6,193.7 293.8,195.7 296.2,197.5 298.6,199.3 301.2,200.8 303.8,202.2 306.6,203.4 309.4,204.4 312.3,205.2 315.2,205.8 318.2,206.2 321.2,206.3 324.2,206.2 327.2,205.9 330.1,205.3 333.1,204.6 335.9,203.6 338.7,202.4 341.3,201.1 343.9,199.5 346.4,197.8 348.7,196.0 350.9,193.9 353.0,191.8 355.0,189.6 356.9,187.2 358.6,184.7 360.2,182.2 361.7,179.6 363.0,176.9 364.3,174.2 365.4,171.4 366.4,168.6 367.3,165.7 368.1,162.8 368.8,159.9 369.3,156.9 369.8,154.0 370.2,151.0 370.5,148.0 370.8,145.0 370.9,142.0 371.0,139.0 371.1,136.0 371.0,133.0 370.9,130.0 370.8,127.1 370.7,124.1 370.5,121.1 370.2,118.1" fill="none" style="stroke:var(--accent)" stroke-width="1.6"/><path d="M291.6,193.7 L284.4,190.9 L288.9,186.4z" style="fill:var(--accent)"/><polyline points="265.5,122.8 264.0,125.4 262.5,128.0 261.1,130.6 259.7,133.3 258.3,135.9 256.9,138.6 255.6,141.3 254.2,144.0 253.0,146.7 251.7,149.4 250.5,152.2 249.4,155.0 248.3,157.7 247.2,160.5 246.2,163.4 245.2,166.2 244.3,169.0 243.4,171.9 242.5,174.8 241.8,177.7 241.0,180.6 240.4,183.5 239.7,186.5 239.2,189.4 238.7,192.4 238.2,195.3 237.8,198.3 237.5,201.3 237.2,204.3 237.0,207.3 236.9,210.3 236.8,213.3 236.8,216.3" fill="none" style="stroke:var(--accent)" stroke-width="1.6"/><path d="M250.5,152.2 L250.4,144.5 L256.3,147.0z" style="fill:var(--accent)"/><polyline points="262.2,119.5 259.6,121.0 257.0,122.5 254.4,124.0 251.9,125.6 249.3,127.1 246.7,128.7 244.2,130.3 241.6,131.9 239.1,133.5 236.6,135.1 234.1,136.7 231.5,138.4 229.0,140.0 226.6,141.7 224.1,143.4 221.6,145.1 219.2,146.8 216.7,148.6 214.3,150.3 211.9,152.1 209.5,153.9 207.1,155.7 204.7,157.5 202.3,159.4 200.0,161.2 197.6,163.1 195.3,165.0 193.0,166.9 190.7,168.8 188.4,170.7 186.1,172.7 183.8,174.7 181.6,176.6 179.3,178.6 177.1,180.6 174.9,182.7 172.7,184.7 170.5,186.7 168.3,188.8 166.2,190.9 164.0,193.0 161.9,195.1 159.8,197.2 157.7,199.4 155.6,201.5 153.5,203.7 151.4,205.9 149.4,208.0 147.3,210.2 145.3,212.5 143.3,214.7 141.3,216.9" fill="none" style="stroke:var(--accent)" stroke-width="1.6"/><path d="M219.2,146.8 L223.1,140.2 L226.7,145.4z" style="fill:var(--accent)"/><polyline points="261.0,115.0 258.0,115.0 255.0,115.0 252.0,115.0 249.0,115.0 246.0,115.0 243.0,115.0 240.0,115.0 237.0,115.0 234.0,115.0 231.0,115.0 228.0,115.0 225.0,115.0 222.0,115.0 219.0,115.0 216.0,115.0 213.0,115.0 210.0,115.0 207.0,115.0 204.0,115.0 201.0,115.0 198.0,115.0 195.0,115.0 192.0,115.0 189.0,115.0 186.0,115.0 183.0,115.0 180.0,115.0 177.0,115.0 174.0,115.0 171.0,115.0 168.0,115.0 165.0,115.0 162.0,115.0 159.0,115.0 156.0,115.0 153.0,115.0 150.0,115.0 147.0,115.0 144.0,115.0 141.0,115.0 138.0,115.0 135.0,115.0 132.0,115.0 129.0,115.0 126.0,115.0 123.0,115.0 120.0,115.0 117.0,115.0 114.0,115.0 111.0,115.0 108.0,115.0 105.0,115.0 102.0,115.0 99.0,115.0" fill="none" style="stroke:var(--accent)" stroke-width="1.6"/><path d="M207.0,115.0 L214.0,111.8 L214.0,118.2z" style="fill:var(--accent)"/><polyline points="262.2,110.5 259.6,109.0 257.0,107.5 254.4,106.0 251.9,104.4 249.3,102.9 246.7,101.3 244.2,99.7 241.6,98.1 239.1,96.5 236.6,94.9 234.1,93.3 231.5,91.6 229.0,90.0 226.6,88.3 224.1,86.6 221.6,84.9 219.2,83.2 216.7,81.4 214.3,79.7 211.9,77.9 209.5,76.1 207.1,74.3 204.7,72.5 202.3,70.6 200.0,68.8 197.6,66.9 195.3,65.0 193.0,63.1 190.7,61.2 188.4,59.3 186.1,57.3 183.8,55.3 181.6,53.4 179.3,51.4 177.1,49.4 174.9,47.3 172.7,45.3 170.5,43.3 168.3,41.2 166.2,39.1 164.0,37.0 161.9,34.9 159.8,32.8 157.7,30.6 155.6,28.5 153.5,26.3 151.4,24.1 149.4,22.0 147.3,19.8 145.3,17.5 143.3,15.3 141.3,13.1" fill="none" style="stroke:var(--accent)" stroke-width="1.6"/><path d="M219.2,83.2 L226.7,84.6 L223.1,89.8z" style="fill:var(--accent)"/><polyline points="265.5,107.2 264.0,104.6 262.5,102.0 261.1,99.4 259.7,96.7 258.3,94.1 256.9,91.4 255.6,88.7 254.2,86.0 253.0,83.3 251.7,80.6 250.5,77.8 249.4,75.0 248.3,72.3 247.2,69.5 246.2,66.6 245.2,63.8 244.3,61.0 243.4,58.1 242.5,55.2 241.8,52.3 241.0,49.4 240.4,46.5 239.7,43.5 239.2,40.6 238.7,37.6 238.2,34.7 237.8,31.7 237.5,28.7 237.2,25.7 237.0,22.7 236.9,19.7 236.8,16.7 236.8,13.7" fill="none" style="stroke:var(--accent)" stroke-width="1.6"/><path d="M250.5,77.8 L256.3,83.0 L250.4,85.5z" style="fill:var(--accent)"/><polyline points="270.0,106.0 270.0,103.0 270.1,100.0 270.2,97.0 270.3,94.0 270.4,91.0 270.7,88.0 270.9,85.0 271.3,82.0 271.7,79.1 272.2,76.1 272.7,73.2 273.4,70.2 274.1,67.3 275.0,64.5 275.9,61.6 277.0,58.8 278.1,56.0 279.4,53.3 280.8,50.6 282.3,48.0 283.9,45.5 285.6,43.1 287.5,40.7 289.5,38.5 291.6,36.3 293.8,34.3 296.2,32.5 298.6,30.7 301.2,29.2 303.8,27.8 306.6,26.6 309.4,25.6 312.3,24.8 315.2,24.2 318.2,23.8 321.2,23.7 324.2,23.8 327.2,24.1 330.1,24.7 333.1,25.4 335.9,26.4 338.7,27.6 341.3,28.9 343.9,30.5 346.4,32.2 348.7,34.0 350.9,36.1 353.0,38.2 355.0,40.4 356.9,42.8 358.6,45.3 360.2,47.8 361.7,50.4 363.0,53.1 364.3,55.8 365.4,58.6 366.4,61.4 367.3,64.3 368.1,67.2 368.8,70.1 369.3,73.1 369.8,76.0 370.2,79.0 370.5,82.0 370.8,85.0 370.9,88.0 371.0,91.0 371.1,94.0 371.0,97.0 370.9,100.0 370.8,102.9 370.7,105.9 370.5,108.9 370.2,111.9" fill="none" style="stroke:var(--accent)" stroke-width="1.6"/><path d="M291.6,36.3 L288.9,43.6 L284.4,39.1z" style="fill:var(--accent)"/><polyline points="274.5,107.2 276.0,104.6 277.6,102.0 279.1,99.5 280.8,97.0 282.4,94.5 284.1,92.0 285.9,89.6 287.8,87.2 289.7,85.0 291.7,82.7 293.9,80.6 296.1,78.6 298.4,76.7 300.9,75.0 303.4,73.4 306.1,72.0 308.9,70.9 311.7,69.9 314.6,69.1 317.6,68.7 320.6,68.4 323.6,68.5 326.5,68.8 329.5,69.4 332.4,70.2 335.2,71.3 337.9,72.6 340.5,74.1 343.0,75.8 345.3,77.6 347.6,79.6 349.7,81.7 351.7,83.9 353.7,86.2 355.5,88.6 357.2,91.1 358.8,93.6 360.4,96.1 361.9,98.7 363.3,101.4 364.7,104.0 366.1,106.7 367.4,109.4 368.7,112.1" fill="none" style="stroke:var(--accent)" stroke-width="1.6"/><path d="M303.4,73.4 L299.2,79.8 L295.8,74.4z" style="fill:var(--accent)"/><polyline points="277.8,110.5 280.4,109.0 283.0,107.5 285.6,106.1 288.3,104.7 291.0,103.3 293.6,102.0 296.4,100.7 299.1,99.5 301.9,98.4 304.7,97.4 307.6,96.6 310.5,95.8 313.5,95.3 316.4,94.9 319.4,94.7 322.4,94.6 325.4,94.8 328.4,95.1 331.4,95.6 334.3,96.3 337.2,97.2 340.0,98.2 342.8,99.3 345.5,100.5 348.2,101.8 350.9,103.2 353.5,104.6 356.1,106.2 358.7,107.7 361.2,109.3 363.7,110.9 366.3,112.5" fill="none" style="stroke:var(--accent)" stroke-width="1.6"/><path d="M307.6,96.6 L301.8,101.7 L300.0,95.5z" style="fill:var(--accent)"/><circle cx="270" cy="115" r="7" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><text x="270" y="119" text-anchor="middle" font-size="11" style="fill:var(--paper)">+</text><circle cx="370" cy="115" r="7" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><text x="370" y="119" text-anchor="middle" font-size="11" style="fill:var(--paper)">−</text></svg><figcaption>Equipotentials (dashed) always cross field lines (solid) at right angles, because E = −∇V points straight down the steepest slope of V.</figcaption></figure>
+<h2>2.3.2 Comments on potential</h2>
+  <p>Potential is a sensible tool, but its name invites confusion. “Potential” sounds like potential energy, and the two are related, as the next section shows. Keep them separate in your head for now. A surface on which V is constant is called an equipotential. Field lines always cross equipotentials at right angles.</p>
+  <p>The reference point <span>\(\mathscr{O}\)</span> is arbitrary. Moving it adds a constant <span>\(K\)</span> to V everywhere, and that changes no physics. The differences between potentials are unchanged, and so is the gradient, because the derivative of a constant is zero. Potential is a bit like altitude. Heights above sea level and above Denver differ by a constant, but the difference between any two mountains is the same either way.</p>
+  <p>In electrostatics the natural choice is a reference point at infinity, where V is set to zero. That is the convention used for point charges below. Potentials add by ordinary superposition, which is much easier to work with than a vector sum. In SI units, potential is measured in joules per coulomb, which is a volt.</p>
+  <div class="key">
+    <p><strong>One exception to the infinity convention.</strong> If the charge distribution itself extends to infinity, as with an infinite plane, the potential at infinity diverges. In those textbook cases you pick a different reference point, such as a point on the plane.</p>
+  </div>
+</section>
+
+<section id="poisson">
+  <h2>2.3.3 Poisson’s and Laplace’s equations</h2>
+  <p>Substitute <span>\(\vec{E} = -\nabla V\)</span> into Gauss’s law, <span>\(\nabla\cdot\vec{E} = \rho/\epsilon_0\)</span>. Since the divergence of a gradient is the Laplacian, this gives</p>
+  <p>\[ \nabla^2 V = -\frac{\rho}{\epsilon_0} \]</p>
+  <p>This is Poisson’s equation. Wherever there is no charge, it reduces to Laplace’s equation:</p>
+  <p>\[ \nabla^2 V = 0 \]</p>
+  <p>The curl law is automatically satisfied, because the curl of any gradient is zero. Gauss’s law alone is enough to determine V. A scalar needs one differential equation, while a vector field needs two, a divergence and a curl. That is the payoff of working with potential. Chapter 3 is devoted to solving Laplace’s equation.</p>
+</section>
+
+<section id="localized">
+  <h2>2.3.4 Potential of a localized distribution</h2>
+  <p>Poisson’s equation runs the wrong way for practical use: it gives <span>\(\rho\)</span> when you know V, but you usually know <span>\(\rho\)</span> and want V. Inverting it leads to a general formula. For a point charge with the reference at infinity,</p>
+  <p>\[ V(\vec{r}) = \frac{1}{4\pi\epsilon_0}\,\frac{q}{\gamma} \]</p>
+  <p>and superposition gives, for any localized charge distribution,</p>
+  <p>\[ V(\vec{r}) = \frac{1}{4\pi\epsilon_0}\int \frac{\rho(\vec{r}\,')}{\gamma}\,d\tau' \]</p>
+  <p>The useful feature is that the unit vector in the field formula is gone. You do not have to track components, so potential is often much easier to compute than E. Once V is known, E comes from a gradient. Line and surface charges follow the same pattern, with <span>\(\lambda\,dl'\)</span> or <span>\(\sigma\,da'\)</span> in place of <span>\(\rho\,d\tau'\)</span>.</p>
+  <p>Those formulas assume the reference at infinity. If the charge extends infinitely far, the integral may diverge, and you have to go back and choose a reference point by hand.</p>
+
+  <div class="example">
+    <p class="tag">Worked check</p>
+    <p class="question">Find the potential of a uniformly charged solid sphere of radius R and total charge q, and confirm that its gradient reproduces the field.</p>
+    <p>Outside the sphere the potential is that of a point charge, <span>\(V = q/(4\pi\epsilon_0 r)\)</span>. Inside, the field is <span>\(E = qr/(4\pi\epsilon_0 R^3)\)</span>, and integrating from the surface gives</p>
+    <p>\[ V(r) = \frac{q}{4\pi\epsilon_0}\,\frac{3R^2 - r^2}{2R^3} \qquad (r < R) \]</p>
+    <p>Both forms agree at <span>\(r = R\)</span>. The explorer below plots V and checks that <span>\(-dV/dr\)</span> reproduces the field at any radius you pick.</p>
+
+    <div class="panel">
+      <canvas id="sph" class="fig" role="img" aria-label="Potential of a uniformly charged sphere versus radius"></canvas>
+      <div class="legend"><span class="ink">V(r), with ε₀ = 1</span></div>
+      <div class="row"><label for="sR">radius R</label><input type="range" id="sR" min="0.5" max="3" step="0.1" value="1.5"><output id="sRv" for="sR"></output></div>
+      <div class="row"><label for="sq">charge q</label><input type="range" id="sq" min="0.5" max="3" step="0.5" value="1"><output id="sqv" for="sq"></output></div>
+      <div class="row"><label for="vr">test radius r</label><input type="range" id="vr" min="0.1" max="4" step="0.1" value="0.6"><output id="vrv" for="vr"></output></div>
+      <div id="sphOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </div>
+</section>
+
+<section id="boundary">
+  <figure class="sfig"><svg viewBox="0 0 640 310" role="img" aria-label="The three quantities of electrostatics and the six formulas that connect them. Know any one and you can reach the other two."><defs><marker id="ai2" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa2" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><rect x="294" y="24" width="52" height="36" rx="7" fill="none" style="stroke:var(--accent)" stroke-width="2"/><text x="320" y="48" text-anchor="middle" font-size="18" fill="currentColor">ρ</text><rect x="79" y="244" width="52" height="36" rx="7" fill="none" style="stroke:var(--accent)" stroke-width="2"/><text x="105" y="268" text-anchor="middle" font-size="18" fill="currentColor">E</text><rect x="509" y="244" width="52" height="36" rx="7" fill="none" style="stroke:var(--accent)" stroke-width="2"/><text x="535" y="268" text-anchor="middle" font-size="18" fill="currentColor">V</text><line x1="305" y1="66" x2="128" y2="240" style="stroke:currentColor" stroke-width="1.6" marker-end="url(#ai2)" marker-start="url(#ai2)"/><line x1="335" y1="66" x2="512" y2="240" style="stroke:currentColor" stroke-width="1.6" marker-end="url(#ai2)" marker-start="url(#ai2)"/><line x1="134" y1="262" x2="506" y2="262" style="stroke:currentColor" stroke-width="1.6" marker-end="url(#ai2)" marker-start="url(#ai2)"/><text x="200" y="120" text-anchor="end" font-size="12" fill="currentColor">E = (1/4πε₀)∫ρ γ̂/γ² dτ′</text><text x="246" y="150" text-anchor="start" font-size="12" fill="currentColor">∇·E = ρ/ε₀</text><text x="440" y="120" text-anchor="start" font-size="12" fill="currentColor">V = (1/4πε₀)∫ρ/γ dτ′</text><text x="394" y="150" text-anchor="end" font-size="12" fill="currentColor">∇²V = −ρ/ε₀</text><text x="320" y="250" text-anchor="middle" font-size="12" fill="currentColor">E = −∇V</text><text x="320" y="285" text-anchor="middle" font-size="12" fill="currentColor">V = −∫E·dl</text></svg><figcaption>The three quantities of electrostatics and the six formulas that connect them. Know any one and you can reach the other two.</figcaption></figure>
+<h2>2.3.5 Boundary conditions</h2>
+  <p>In a typical problem you are given a charge distribution and want E. When symmetry does not permit Gauss’s law, it is often easier to find V first. The three fundamental quantities of electrostatics are <span>\(\rho\)</span>, <span>\(\vec{E}\)</span> and V, and the relations among them are summarised by the six formulas we have met so far.</p>
+  <p>The field jumps across a surface charge. A thin Gaussian pillbox gives the size of the jump in the normal component:</p>
+  <p>\[ E_{\text{above}}^{\perp} - E_{\text{below}}^{\perp} = \frac{\sigma}{\epsilon_0} \]</p>
+  <p>The tangential component is continuous, by applying the zero-curl condition to a thin rectangular loop:</p>
+  <p>\[ E_{\text{above}}^{\parallel} = E_{\text{below}}^{\parallel} \]</p>
+  <p>The potential itself is continuous across any boundary, since the path between the two sides shrinks to zero. Its gradient, however, inherits the jump in E, so its normal derivative jumps:</p>
+  <p>\[ V_{\text{above}} = V_{\text{below}}, \qquad \frac{\partial V_{\text{above}}}{\partial n} - \frac{\partial V_{\text{below}}}{\partial n} = -\frac{\sigma}{\epsilon_0} \]</p>
+  <p>The plots below use an infinite sheet of charge with ε₀ = 1. The field jumps by σ at the sheet, while V stays continuous and forms a kink.</p>
+
+  <div class="panel">
+    <canvas id="bE" class="fig" role="img" aria-label="Normal field across a surface charge"></canvas>
+    <div class="legend"><span class="ink">E<sub>x</sub>(x)</span></div>
+    <canvas id="bV" class="fig" style="margin-top:14px" role="img" aria-label="Potential across a surface charge"></canvas>
+    <div class="legend"><span class="ink">V(x)</span></div>
+    <div class="row"><label for="bs">surface σ</label><input type="range" id="bs" min="0.2" max="2" step="0.1" value="1"><output id="bsv" for="bs"></output></div>
+    <div id="bOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+</section>
+
+<section id="check">
+  <h2>Check yourself</h2>
+  <div class="quiz">
+    <div class="q" data-why="Zero curl is what makes the line integral path independent, and E = y x̂ has a nonzero curl.">
+      <p class="stem">Why can’t E = y x̂ be an electrostatic field?</p>
+      <button data-ok="0">Its magnitude grows too quickly with distance.</button>
+      <button data-ok="1">Its curl is not zero, so the line integral around a loop would not vanish.</button>
+      <button data-ok="0">It points in the wrong direction for a charge.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="Only differences in V are physical. Adding a constant shifts every value equally, and the gradient is unchanged.">
+      <p class="stem">Adding the same constant K to the potential everywhere</p>
+      <button data-ok="0">changes the force on a test charge.</button>
+      <button data-ok="0">changes the potential difference between two points.</button>
+      <button data-ok="1">leaves the electric field and all potential differences unchanged.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="The potential stays continuous across the sheet. Only the normal component of E, and hence the normal derivative of V, jumps.">
+      <p class="stem">Across a sheet of surface charge σ, which quantity is continuous?</p>
+      <button data-ok="0">The normal component of E.</button>
+      <button data-ok="1">The potential V.</button>
+      <button data-ok="0">The normal derivative of V.</button>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>Keep in mind</h2>
+  <ul class="takeaways">
+    <li>The zero curl of E makes the line integral path independent, so a scalar potential V exists and E = −∇V.</li>
+    <li>V is defined only up to a constant. Potential differences and E are the physical quantities.</li>
+    <li>Gauss’s law becomes Poisson’s equation, ∇²V = −ρ/ε₀, which reduces to Laplace’s equation where there is no charge.</li>
+    <li>For localized charges, V = (1/4πε₀)∫ρ/γ dτ′, with the reference point at infinity.</li>
+    <li>E jumps across a surface charge but V stays continuous, and its normal derivative jumps.</li>
+  </ul>
+</section>
+
+
+  <section id="practice" class="practice">
+    <h2>Exam practice</h2>
+    <p>Questions in the style of the end semester paper: 3 marks for short answers, 5 marks for short essays. Try each before opening the answer.</p>
+    <div class="q"><p class="mark">3 marks</p><p>Define the electric potential and write the relation between \(\vec E\) and \(V\).</p><details><summary>Show answer</summary><p>Because \(\nabla\times\vec E=0\), the line integral of \(\vec E\) between two points is path independent, so we can define \[V(\vec r)=-\int_{\mathscr O}^{\vec r}\vec E\cdot d\vec l\] from a reference point \(\mathscr O\). Equivalently \(\vec E=-\nabla V\). Changing the reference point adds a constant to \(V\) and changes neither \(\vec E\) nor potential differences.</p></details></div><div class="q"><p class="mark">3 marks</p><p>Write Poisson’s and Laplace’s equations. When does each apply?</p><details><summary>Show answer</summary><p>Poisson: \(\nabla^2V=-\rho/\epsilon_0\), obtained by putting \(\vec E=-\nabla V\) into \(\nabla\cdot\vec E=\rho/\epsilon_0\). Laplace: \(\nabla^2V=0\), which is Poisson’s equation in a region with no charge (\(\rho=0\)).</p></details></div><div class="q"><p class="mark">5 marks</p><p>Obtain the boundary conditions satisfied by \(\vec E\) and \(V\) at a surface carrying charge density \(\sigma\).</p><details><summary>Show answer</summary><p><strong>Normal component.</strong> Apply Gauss’s law to a thin pillbox straddling the surface. Only the two faces contribute, giving \(E^\perp_{\text{above}}-E^\perp_{\text{below}}=\sigma/\epsilon_0\).</p><p><strong>Tangential component.</strong> Apply \(\oint\vec E\cdot d\vec l=0\) to a thin rectangular loop across the surface. The ends shrink to zero, so \(E^\parallel_{\text{above}}=E^\parallel_{\text{below}}\).</p><p><strong>Potential.</strong> \(V_{\text{above}}=V_{\text{below}}\), since the path between the two sides shrinks to zero, while the normal derivative jumps: \(\partial V_{\text{above}}/\partial n-\partial V_{\text{below}}/\partial n=-\sigma/\epsilon_0\).</p></details></div>
+  </section>
+  <footer class="source">Adapted from Griffiths, <em>Introduction to Electrodynamics</em> (4th ed.), §2.3, and the chapter notes at <a href="https://peppyhare.github.io/r/notes/griffiths/ch2-3/">peppyhare.github.io</a>.</footer>
+  <nav class="pager" aria-label="Lesson navigation"><a href="unit-1-2.html">Previous: Divergence and Curl of E</a><a href="g-3-1.html">Next: Laplace’s Equation</a></nav>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const PI4 = 4 * Math.PI;
+
+  function fit(c) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h, ctx };
+  }
+
+  // Slider readouts
+  ['p1', 'p2', 'pK', 'sR', 'sq', 'vr', 'bs'].forEach((id) => {
+    const out = () => { $(id + 'v').textContent = $(id).value; };
+    $(id).addEventListener('input', out);
+    out();
+  });
+
+  // ---------- Potential map and field from −∇V ----------
+  const XMIN = -3, XMAX = 3, YMIN = -2, YMAX = 2;
+  const P = { x: -1.4, y: 1.1 };
+  const B = { x: 1.6, y: -1.1 };
+
+  function potRaw(x, y, charges) {
+    let v = 0;
+    for (const c of charges) {
+      const dx = x - c.x, dy = y - c.y;
+      v += c.q / (PI4 * Math.sqrt(dx * dx + dy * dy + 0.04));
+    }
+    return v;
+  }
+  function gradPot(x, y, charges, K) {
+    const h = 1e-3;
+    const vx = (potRaw(x + h, y, charges) - potRaw(x - h, y, charges)) / (2 * h);
+    const vy = (potRaw(x, y + h, charges) - potRaw(x, y - h, charges)) / (2 * h);
+    return [-vx, -vy];
+  }
+
+  // blend between paper and the two signed colours
+  const PAPER = [245, 241, 232], POSC = [184, 67, 42], NEGC = [45, 95, 139];
+  function colour(t) {
+    const base = t >= 0 ? POSC : NEGC;
+    const a = Math.min(1, Math.abs(t));
+    return [0, 1, 2].map((i) => Math.round(PAPER[i] + (base[i] - PAPER[i]) * a));
+  }
+
+  function drawPot() {
+    const q1 = +$('p1').value, q2 = +$('p2').value, K = +$('pK').value;
+    const charges = [{ x: -1, y: 0, q: q1 }, { x: 1, y: 0, q: q2 }];
+    const { w, h, ctx } = fit($('pot'));
+    const gw = Math.max(60, Math.floor(w / 3)), gh = Math.max(40, Math.round(gw * h / w));
+    const off = document.createElement('canvas');
+    off.width = gw; off.height = gh;
+    const octx = off.getContext('2d');
+    const img = octx.createImageData(gw, gh);
+    for (let j = 0; j < gh; j++) {
+      for (let i = 0; i < gw; i++) {
+        const x = XMIN + (i + 0.5) / gw * (XMAX - XMIN);
+        const y = YMAX - (j + 0.5) / gh * (YMAX - YMIN);
+        const v = potRaw(x, y, charges) + K;
+        const [r, g, b] = colour(Math.tanh(v * 10));
+        const idx = (j * gw + i) * 4;
+        img.data[idx] = r; img.data[idx + 1] = g; img.data[idx + 2] = b; img.data[idx + 3] = 255;
+      }
+    }
+    octx.putImageData(img, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(off, 0, 0, w, h);
+
+    const toPx = (x, y) => [(x - XMIN) / (XMAX - XMIN) * w, (YMAX - y) / (YMAX - YMIN) * h];
+    const ink = css('--ink'), paper = css('--paper'), muted = css('--muted');
+
+    // field arrows from −∇V
+    const nx = 17, ny = 11, cw = w / nx, ch = h / ny;
+    ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineWidth = 1.2;
+    for (let i = 0; i < nx; i++) {
+      for (let j = 0; j < ny; j++) {
+        const x = XMIN + (i + 0.5) * (XMAX - XMIN) / nx;
+        const y = YMAX - (j + 0.5) * (YMAX - YMIN) / ny;
+        const [ex, ey] = gradPot(x, y, charges, K);
+        const m = Math.hypot(ex, ey);
+        if (m < 1e-6) continue;
+        const L = Math.min(cw, ch) * 0.85 * Math.tanh(m / 1.2);
+        const [px, py] = toPx(x, y);
+        const ux = ex / m, uy = -ey / m;
+        const x1 = px - ux * L / 2, y1 = py - uy * L / 2;
+        const x2 = px + ux * L / 2, y2 = py + uy * L / 2;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        const a = Math.atan2(y2 - y1, x2 - x1);
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - 6 * Math.cos(a - 0.4), y2 - 6 * Math.sin(a - 0.4));
+        ctx.lineTo(x2 - 6 * Math.cos(a + 0.4), y2 - 6 * Math.sin(a + 0.4));
+        ctx.closePath(); ctx.fill();
+      }
+    }
+
+    // source charges
+    for (const c of charges) {
+      const [cx, cy] = toPx(c.x, c.y);
+      ctx.beginPath(); ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+      ctx.fillStyle = c.q > 0 ? css('--pos') : c.q < 0 ? css('--neg') : muted;
+      ctx.fill();
+      ctx.fillStyle = paper;
+      ctx.font = '600 16px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(c.q > 0 ? '+' : c.q < 0 ? '−' : '0', cx, cy);
+    }
+
+    // points P and B
+    const [pxP, pyP] = toPx(P.x, P.y), [pxB, pyB] = toPx(B.x, B.y);
+    ctx.beginPath(); ctx.arc(pxP, pyP, 6, 0, Math.PI * 2); ctx.fillStyle = ink; ctx.fill();
+    ctx.strokeStyle = paper; ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(pxB, pyB, 6, 0, Math.PI * 2); ctx.fillStyle = paper; ctx.fill();
+    ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = ink; ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText('P', pxP + 9, pyP - 6);
+    ctx.fillText('B', pxB + 9, pyB - 6);
+
+    const vP = potRaw(P.x, P.y, charges) + K;
+    const vB = potRaw(B.x, B.y, charges) + K;
+    const [ex, ey] = gradPot(P.x, P.y, charges, K);
+    const mag = Math.hypot(ex, ey);
+    $('potOut').innerHTML =
+      `V(P) = ${vP.toFixed(4)} &nbsp; V(B) = ${vB.toFixed(4)}<br>` +
+      `V(P) − V(B) = ${(vP - vB).toFixed(4)} &nbsp;(unchanged when K moves)<br>` +
+      `E at P = −∇V = (${ex.toFixed(3)}, ${ey.toFixed(3)}), |E| = ${mag.toFixed(3)}`;
+  }
+
+  let lastP = null;
+  $('pot').addEventListener('click', (e) => {
+    const r = $('pot').getBoundingClientRect();
+    P.x = XMIN + (e.clientX - r.left) / r.width * (XMAX - XMIN);
+    P.y = YMAX - (e.clientY - r.top) / r.height * (YMAX - YMIN);
+    drawPot();
+  });
+
+  // ---------- Uniform sphere potential ----------
+  function Vsph(r, R, q) {
+    return r < R ? q * (3 * R * R - r * r) / (8 * Math.PI * R * R * R) : q / (PI4 * r);
+  }
+  function Esph(r, R, q) {
+    return r < R ? q * r / (PI4 * R * R * R) : q / (PI4 * r * r);
+  }
+
+  function plot(cv, o) {
+    const { w, h, ctx } = fit(cv);
+    const pad = 18;
+    const X = (x) => pad + (x - o.xmin) / (o.xmax - o.xmin) * (w - 2 * pad);
+    const Y = (y) => h - pad - (y - o.ymin) / (o.ymax - o.ymin) * (h - 2 * pad);
+    const ink = css('--ink'), muted = css('--muted'), rule = css('--rule');
+
+    ctx.clearRect(0, 0, w, h);
+    if (o.ymin < 0 && o.ymax > 0) {
+      ctx.strokeStyle = rule; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(X(o.xmin), Y(0)); ctx.lineTo(X(o.xmax), Y(0)); ctx.stroke();
+    }
+    (o.vlines || []).forEach((x) => {
+      ctx.strokeStyle = rule; ctx.setLineDash([3, 4]); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(X(x), pad); ctx.lineTo(X(x), h - pad); ctx.stroke();
+      ctx.setLineDash([]);
+    });
+    const N = 500;
+    for (const c of o.curves) {
+      ctx.strokeStyle = c.color || ink;
+      ctx.lineWidth = c.lw || 2.5;
+      ctx.setLineDash(c.dash || []);
+      ctx.beginPath();
+      let pen = false;
+      for (let i = 0; i <= N; i++) {
+        const x = o.xmin + (o.xmax - o.xmin) * i / N;
+        const y = c.f(x);
+        if (!isFinite(y)) { pen = false; continue; }
+        if (!pen) { ctx.moveTo(X(x), Y(y)); pen = true; } else ctx.lineTo(X(x), Y(y));
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    (o.markers || []).forEach((m) => {
+      ctx.beginPath(); ctx.arc(X(m.x), Y(m.y), 5, 0, Math.PI * 2);
+      ctx.fillStyle = m.color || ink; ctx.fill();
+    });
+    ctx.fillStyle = muted;
+    ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(o.xl || '', w - pad, h - 4);
+    ctx.textAlign = 'left';
+    ctx.fillText(o.yl || '', pad + 2, pad + 8);
+  }
+
+  function drawSphere() {
+    const R = +$('sR').value, q = +$('sq').value, rt = +$('vr').value;
+    const ymax = Vsph(0, R, q) * 1.1;
+    plot($('sph'), {
+      xmin: 0, xmax: 4, ymin: 0, ymax,
+      curves: [{ f: (r) => Vsph(r, R, q), color: css('--ink') }],
+      vlines: [R],
+      markers: [{ x: R, y: Vsph(R, R, q), color: css('--pos') }],
+      xl: 'r', yl: 'V (ε₀ = 1)'
+    });
+    const h = 1e-4;
+    const dVdr = (Vsph(rt + h, R, q) - Vsph(rt - h, R, q)) / (2 * h);
+    const eNum = -dVdr;
+    const eFormula = Esph(rt, R, q);
+    const inside = rt < R;
+    $('sphOut').innerHTML =
+      `at r = ${rt.toFixed(2)} (${inside ? 'inside' : 'outside'}): V = ${Vsph(rt, R, q).toFixed(4)}<br>` +
+      `−dV/dr (numerical) = ${eNum.toFixed(4)}<br>` +
+      `E from Gauss’s law = ${eFormula.toFixed(4)}<br>` +
+      `V(0) = ${Vsph(0, R, q).toFixed(4)} &nbsp; (inside, the potential is highest at the centre)`;
+  }
+
+  // ---------- Boundary conditions: infinite sheet ----------
+  function drawBoundary() {
+    const s = +$('bs').value;
+    const E = (x) => (s / 2) * Math.sign(x);
+    const V = (x) => -(s / 2) * Math.abs(x);
+    plot($('bE'), {
+      xmin: -3, xmax: 3, ymin: -1.3 * s / 2, ymax: 1.3 * s / 2,
+      curves: [{ f: E, color: css('--ink') }],
+      vlines: [0], xl: 'x', yl: 'E_x'
+    });
+    plot($('bV'), {
+      xmin: -3, xmax: 3, ymin: -1.3 * s * 1.5, ymax: 0.2,
+      curves: [{ f: V, color: css('--ink') }],
+      vlines: [0], xl: 'x', yl: 'V'
+    });
+    $('bOut').innerHTML =
+      `E jumps from −${(s / 2).toFixed(2)} to +${(s / 2).toFixed(2)}: a total jump of σ/ε₀ = ${s.toFixed(2)}<br>` +
+      `V(0) = 0 on both sides, so V is continuous; its slope jumps from +${(s / 2).toFixed(2)} to −${(s / 2).toFixed(2)}`;
+  }
+
+  // ---------- Wiring ----------
+  function updateAll() {
+    drawPot();
+    drawSphere();
+    drawBoundary();
+  }
+  document.querySelectorAll('input[type="range"]').forEach((el) => el.addEventListener('input', updateAll));
+  window.addEventListener('resize', updateAll);
+
+  // Quiz
+  document.querySelectorAll('.quiz .q').forEach((q) => {
+    q.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const ok = b.dataset.ok === '1';
+        q.querySelectorAll('button').forEach((x) => {
+          x.disabled = true;
+          if (x.dataset.ok === '1') x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        q.querySelector('.fb').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.dataset.why;
+      });
+    });
+  });
+
+  updateAll();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">MG4DSCPHY201 · Electromagnetic Theory · 4 credits · 60 hours<br>This page is maintained by: <strong>Dr. Noble P. Abraham</strong>, Mar Thoma College, Tiruvalla</div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

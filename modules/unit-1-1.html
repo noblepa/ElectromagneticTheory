@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Electric Field · Electromagnetic Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/units.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Electromagnetic Theory</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">Syllabus</a><a href="../modules/module-1.html" aria-current="page">Module 1</a><a href="../modules/module-2.html">Module 2</a><a href="../modules/module-3.html">Module 3</a><a href="../modules/module-4.html">Module 4</a><a href="../resources.html">Resources</a></nav>
+  </div>
+</header>
+<main id="main"><noscript><p class="fig-note">The interactive explorers on this page need JavaScript. The text and figures are still available.</p></noscript>
+
+<div class="unit">
+  <p class="crumbs"><a href="module-1.html">Module 1 · Electrostatics</a> › The Electric Field</p>
+  <h1>The Electric Field</h1>
+  <p class="lede">Charges act on each other across empty space. This page shows how we turn that into a field you can calculate with, and lets you change the numbers yourself as you read.</p>
+  <div class="meta"><span>Unit 1.1</span><span>Griffiths §2.1</span><span>3 hours</span><span><a href="../about.html#co1">CO 1</a></span></div>
+  
+  <div class="goals"><h2>Syllabus coverage</h2><p><strong>Unit 1.1 Electrostatic field.</strong> Coulomb’s law, Electric field, Continuous charge distributions.</p>
+    <h2>By the end of this lesson you should be able to</h2><ul><li>Use Coulomb’s law and superposition to find the force on a charge due to several sources.</li><li>Explain why the field \(\vec{E}\) belongs to the sources and not to the test charge.</li><li>Set up the field integral for line, surface and volume charge, and evaluate it using symmetry.</li></ul></div>
+  <div class="key"><p><strong>Notation.</strong> Griffiths writes the vector from a source point to the field point with a script letter. In these notes it appears as \(\vec{\gamma}\), with magnitude \(\gamma\) and unit vector \(\hat{\gamma}\).</p></div>
+
+<section id="problem">
+  <h2>The basic problem</h2>
+  <p>Suppose you have source charges <span>\(q_1, q_2, q_3, \ldots\)</span> and you want the force they exert on a test charge <span>\(Q\)</span>. The source charges may be moving, and so may the test charge. The positions of the sources are given, and the job is to find where <span>\(Q\)</span> goes.</p>
+  <p>The principle of superposition makes this manageable. Each source acts as if the others were absent. You find the force from each one separately and then add them as vectors:</p>
+  <p>\[ \vec{F} = \vec{F}_1 + \vec{F}_2 + \vec{F}_3 + \cdots \]</p>
+  <p>So if you can handle one source charge, you can handle any number of them. Superposition is not something you can derive from pure logic. It is an experimental fact, and it could have failed. The explorer below lets you see it at work.</p>
+
+  <div class="panel">
+    <canvas id="field" class="fig" aria-label="Field explorer: two point charges and their field arrows"></canvas>
+    <div class="legend">
+      <span class="pos">source +</span>
+      <span class="neg">source −</span>
+      <span class="ink">total E at test point</span>
+      <span class="dash">each source’s share</span>
+    </div>
+    <div class="controls">
+      <div class="row"><label for="q1">source q₁</label><input type="range" id="q1" min="-3" max="3" step="0.5" value="2"><output id="q1v" for="q1"></output></div>
+      <div class="row"><label for="q2">source q₂</label><input type="range" id="q2" min="-3" max="3" step="0.5" value="-2"><output id="q2v" for="q2"></output></div>
+      <div class="row"><label for="Q">test Q</label><input type="range" id="Q" min="-2" max="2" step="0.5" value="1"><output id="Qv" for="Q"></output></div>
+    </div>
+    <p class="hint">Tap or click anywhere on the field to move the test charge. Units are scaled so that the constant in front of the field is 1.</p>
+    <div id="readout" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+</section>
+
+<section id="coulomb">
+  <figure class="sfig"><svg viewBox="0 0 640 240" role="img" aria-label="Left: the separation vector γ = r − r′ runs from the source q to the field point. Right: geometry for Example 2.2, a segment of length 2L with element dx′ and field point P at height z (cf. Griffiths Figs. 2.1, 2.3, 2.6)."><defs><marker id="ai1" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa1" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><line x1="40" y1="195" x2="108" y2="72" style="stroke:currentColor" stroke-width="1.6" marker-end="url(#ai1)"/><line x1="40" y1="195" x2="238" y2="122" style="stroke:currentColor" stroke-width="1.6" marker-end="url(#ai1)"/><line x1="112" y1="76" x2="236" y2="121" style="stroke:var(--accent)" stroke-width="2.2" marker-end="url(#aa1)"/><circle cx="110" cy="70" r="5" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="240" cy="123" r="5" fill="none" style="stroke:currentColor" stroke-width="1.6"/><text x="34" y="212" text-anchor="end" font-size="13" fill="currentColor">O</text><text x="76" y="125" text-anchor="end" font-size="13" fill="currentColor">r′</text><text x="150" y="170" text-anchor="middle" font-size="13" fill="currentColor">r</text><text x="160" y="88" text-anchor="start" font-size="13" fill="currentColor">γ = r − r′</text><text x="110" y="52" text-anchor="middle" font-size="13" fill="currentColor">q at r′</text><text x="250" y="148" text-anchor="start" font-size="13" fill="currentColor">Q at r</text><line x1="375" y1="175" x2="605" y2="175" style="stroke:currentColor" stroke-width="1.6"/><text x="375" y="195" text-anchor="middle" font-size="13" fill="currentColor">−L</text><text x="605" y="195" text-anchor="middle" font-size="13" fill="currentColor">L</text><text x="490" y="195" text-anchor="middle" font-size="13" fill="currentColor">0</text><line x1="490" y1="175" x2="490" y2="52" style="stroke:currentColor" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="490" cy="48" r="4" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><text x="504" y="46" text-anchor="start" font-size="13" fill="currentColor">P</text><line x1="565" y1="175" x2="490" y2="52" style="stroke:var(--accent)" stroke-width="1.6"/><line x1="558" y1="175" x2="572" y2="175" style="stroke:var(--accent)" stroke-width="6"/><text x="568" y="193" text-anchor="middle" font-size="13" fill="currentColor">dx′</text><line x1="490" y1="48" x2="468" y2="12" style="stroke:var(--accent)" stroke-width="2.2" marker-end="url(#aa1)"/><text x="458" y="16" text-anchor="end" font-size="13" fill="currentColor">dE</text><text x="480" y="120" text-anchor="end" font-size="13" fill="currentColor">z</text><text x="540" y="125" text-anchor="start" font-size="13" fill="currentColor">γ</text><text x="500" y="92" text-anchor="start" font-size="13" fill="currentColor">θ</text><text x="520" y="213" text-anchor="middle" font-size="13" fill="currentColor">x′</text><line x1="495" y1="175" x2="565" y2="175" style="stroke:currentColor" stroke-width="1.6"/><text x="150" y="230" text-anchor="middle" font-size="13" fill="currentColor">(a) separation vector</text><text x="490" y="230" text-anchor="middle" font-size="13" fill="currentColor">(b) segment of length 2L</text></svg><figcaption>Left: the separation vector γ = r − r′ runs from the source q to the field point. Right: geometry for Example 2.2, a segment of length 2L with element dx′ and field point P at height z (cf. Griffiths Figs. 2.1, 2.3, 2.6).</figcaption></figure>
+<h2>2.1.2 Coulomb’s law</h2>
+  <p>For a point charge <span>\(q\)</span> at rest, a distance <span>\(\gamma\)</span> from a test charge <span>\(Q\)</span>, experiments give the force:</p>
+  <p>\[ \vec{F} = \frac{1}{4\pi\epsilon_0}\,\frac{qQ}{\gamma^2}\,\hat{\gamma} \]</p>
+  <p>The force falls off as the inverse square of the distance. Its direction lies along the line joining the charges, and its sign follows a simple rule: like charges repel and unlike charges attract. The constant <span>\(\epsilon_0\)</span> is the permittivity of free space, <span>\(8.85\times10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)\)</span>, so <span>\(k = 1/4\pi\epsilon_0 \approx 8.99\times10^9\,\text{N}\cdot\text{m}^2/\text{C}^2\)</span>.</p>
+  <p>Coulomb’s law gives the force from one charge. The rest of electrostatics is built on it, together with superposition.</p>
+
+  <div class="panel">
+    <div class="row"><label for="ca">q (µC)</label><input type="range" id="ca" min="-5" max="5" step="0.5" value="2"><output id="cav" for="ca"></output></div>
+    <div class="row"><label for="cb">Q (µC)</label><input type="range" id="cb" min="-5" max="5" step="0.5" value="-3"><output id="cbv" for="cb"></output></div>
+    <div class="row"><label for="cr">γ (m)</label><input type="range" id="cr" min="0.2" max="5" step="0.1" value="1"><output id="crv" for="cr"></output></div>
+    <div id="cOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">Halve the distance and the force quadruples. Change the sign of one charge and the force flips direction.</p>
+</section>
+
+<section id="superposition">
+  <h3>Why superposition is not obvious</h3>
+  <p>Superposition could easily have been false. Suppose the force were proportional to the square of the total source charge. Then the two sources would interact in a way that cannot be split into pieces. Adjust the two charges below to see what goes wrong.</p>
+  <div class="panel">
+    <div class="row"><label for="s1">q₁</label><input type="range" id="s1" min="-3" max="3" step="0.5" value="2"><output id="s1v" for="s1"></output></div>
+    <div class="row"><label for="s2">q₂</label><input type="range" id="s2" min="-3" max="3" step="0.5" value="1"><output id="s2v" for="s2"></output></div>
+    <div id="sOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p>The gap between the two numbers is the “cross term” <span>\(2q_1q_2\)</span>. A real force would need that cross term to be accounted for, and it isn’t present when each source contributes separately. The experimental answer is that the forces simply add.</p>
+</section>
+
+<section id="field-concept">
+  <h2>2.1.3 The electric field</h2>
+  <p>Put the test charge aside for a moment. The field of a set of source charges is</p>
+  <p>\[ \vec{E}(\vec{r}) \equiv \frac{1}{4\pi\epsilon_0}\sum_{i=1}^{n}\frac{q_i}{\gamma_i^2}\,\hat{\gamma}_i \]</p>
+  <p>where <span>\(\vec{\gamma}_i\)</span> points from source <span>\(q_i\)</span> to the field point. Once you have <span>\(\vec{E}\)</span>, the force on any test charge is</p>
+  <p>\[ \vec{F} = Q\,\vec{E} \]</p>
+  <p>So <span>\(\vec{E}\)</span> is the force per unit charge that a test charge would feel if you placed one at that point. It depends only on the sources and on position. It makes no reference to whichever test charge you happen to use. Look back at the explorer: the solid arrow is <span>\(\vec{E}\)</span>, and the force readout is just <span>\(Q\)</span> times it.</p>
+
+  <div class="key">
+    <p><strong>What is a field, really?</strong> Maxwell pictured electric and magnetic fields as stresses in an invisible medium. Special relativity made that mechanical picture impossible to keep. Griffiths’ advice is to learn how to calculate with the field first and to worry about what it physically is later. You can do useful physics without a settled answer.</p>
+  </div>
+
+  <div class="example">
+    <p class="tag">Example 2.1</p>
+    <p class="question">Find the field a distance <span>\(z\)</span> above the midpoint between two equal charges <span>\(q\)</span>, separated by a distance <span>\(d\)</span>.</p>
+    <p>Each charge contributes a field whose magnitude depends on its distance <span>\(\gamma = \sqrt{z^2 + (d/2)^2}\)</span>. Sideways components cancel by symmetry, and the vertical components add. That gives</p>
+    <p>\[ E_z = \frac{1}{4\pi\epsilon_0}\,\frac{2qz}{\left[z^2 + (d/2)^2\right]^{3/2}} \]</p>
+    <p>Drag the sliders below. The dashed curve is the far-away approximation <span>\(2q/z^2\)</span>, which is what you get from a single charge of <span>\(2q\)</span>.</p>
+
+    <div class="panel">
+      <canvas id="ex21" class="fig" style="height:220px" aria-label="Graph of the field on the axis against height"></canvas>
+      <div class="legend"><span class="ink">exact \(E_z\)</span><span class="dash">far-field \(2q/z^2\)</span></div>
+      <div class="row"><label for="d">separation d</label><input type="range" id="d" min="0.5" max="4" step="0.1" value="2"><output id="dv" for="d"></output></div>
+      <div class="row"><label for="zz">height z</label><input type="range" id="zz" min="0.1" max="6" step="0.1" value="1.5"><output id="zzv" for="zz"></output></div>
+      <div id="ex21Out" class="readout" aria-live="polite" aria-atomic="true"></div>
+    </div>
+
+    <p>Check the limit. If <span>\(z \gg d\)</span>, the two charges look like one charge <span>\(2q\)</span>, so the field should be <span>\(2q/z^2\)</span>. Setting <span>\(d \to 0\)</span> in the formula gives exactly that. The graph shows the same thing: the curves merge once the height is well beyond the separation.</p>
+  </div>
+</section>
+
+<section id="continuous">
+  <h2>2.1.4 Continuous charge distributions</h2>
+  <p>The sum in the field formula assumes point charges. When charge is spread out, the sum becomes an integral. Choose the tab that matches the shape of the charge.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-t="line">Line</button>
+    <button role="tab" aria-selected="false" data-t="surface">Surface</button>
+    <button role="tab" aria-selected="false" data-t="volume">Volume</button>
+  </div>
+  <div class="tabpanel" id="line">
+    <p>For charge per unit length <span>\(\lambda\)</span>, each element has <span>\(dq = \lambda\, dl'\)</span>.</p>
+    <p>\[ \vec{E}(\vec{r}) = \frac{1}{4\pi\epsilon_0}\int \frac{\lambda(\vec{r}\,')}{\gamma^2}\,\hat{\gamma}\,dl' \]</p>
+  </div>
+  <div class="tabpanel" id="surface" hidden>
+    <p>For charge per unit area <span>\(\sigma\)</span>, each element has <span>\(dq = \sigma\, da'\)</span>.</p>
+    <p>\[ \vec{E}(\vec{r}) = \frac{1}{4\pi\epsilon_0}\int \frac{\sigma(\vec{r}\,')}{\gamma^2}\,\hat{\gamma}\,da' \]</p>
+  </div>
+  <div class="tabpanel" id="volume" hidden>
+    <p>For charge per unit volume <span>\(\rho\)</span>, each element has <span>\(dq = \rho\, d\tau'\)</span>. This is the most general case, and it is the form usually called Coulomb’s law.</p>
+    <p>\[ \vec{E}(\vec{r}) = \frac{1}{4\pi\epsilon_0}\int \frac{\rho(\vec{r}\,')}{\gamma^2}\,\hat{\gamma}\,d\tau' \]</p>
+  </div>
+
+  <div class="key">
+    <p><strong>Be careful with <span>\(\hat{\gamma}\)</span>.</strong> It depends on the source point, so it cannot be pulled outside the integral. In practice you write it in Cartesian components, where <span>\(\hat{x}, \hat{y}, \hat{z}\)</span> are constant and can come out of the integral, even if you later use curvilinear coordinates to do the integration.</p>
+  </div>
+
+  <div class="example">
+    <p class="tag">Example 2.2</p>
+    <p class="question">Find the field a distance <span>\(z\)</span> above the midpoint of a straight segment of length <span>\(2L\)</span> carrying uniform line charge <span>\(\lambda\)</span>.</p>
+    <p>Try this one yourself first. Then open the explorer to check your result numerically. Values are in units of <span>\(\lambda/4\pi\epsilon_0\)</span>.</p>
+
+    <div class="panel">
+      <div class="row"><label for="L">half-length L</label><input type="range" id="L" min="0.5" max="5" step="0.1" value="2"><output id="Lv" for="L"></output></div>
+      <div class="row"><label for="z2">height z</label><input type="range" id="z2" min="0.2" max="5" step="0.1" value="1"><output id="z2v" for="z2"></output></div>
+      <div id="ex22Out" class="readout" aria-live="polite" aria-atomic="true"></div>
+    </div>
+
+    <details>
+      <summary>Show the derivation</summary>
+      <p>Take an element <span>\(dx'\)</span> at position <span>\(x'\)</span> along the line. Its distance from the field point is <span>\(\sqrt{z^2+x'^2}\)</span>, and only the vertical component survives by symmetry. The contribution is</p>
+      <p>\[ dE_z = \frac{\lambda}{4\pi\epsilon_0}\,\frac{z\,dx'}{(z^2+x'^2)^{3/2}} \]</p>
+      <p>Integrate from <span>\(-L\)</span> to <span>\(L\)</span>. The antiderivative of <span>\(z/(z^2+x^2)^{3/2}\)</span> is <span>\(x/\big(z\sqrt{z^2+x^2}\big)\)</span>, which gives</p>
+      <p>\[ E_z = \frac{\lambda}{4\pi\epsilon_0}\,\frac{2L}{z\sqrt{z^2+L^2}} \]</p>
+      <p>Check the limit. For <span>\(L \gg z\)</span> the result becomes <span>\(\lambda/(2\pi\epsilon_0 z)\)</span>, the familiar field of an infinitely long line.</p>
+    </details>
+  </div>
+</section>
+
+<section id="check">
+  <h2>Check yourself</h2>
+  <div class="quiz">
+    <div class="q" data-why="The square of a sum has cross terms that the sum of squares lacks, so the two can never match.">
+      <p class="stem">If the force were proportional to the square of the total source charge, why would superposition fail?</p>
+      <button data-ok="0">Because the force would be zero for any two charges.</button>
+      <button data-ok="1">Because (q₁ + q₂)² contains a cross term 2q₁q₂ that q₁² + q₂² does not.</button>
+      <button data-ok="0">Because the field would point in the wrong direction.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="The two fields are equal in magnitude and opposite in direction, so they cancel exactly at the midpoint.">
+      <p class="stem">Two equal positive charges sit apart. What is the field at the exact midpoint?</p>
+      <button data-ok="0">Twice the field of one charge, pointing toward the nearer charge.</button>
+      <button data-ok="1">Zero.</button>
+      <button data-ok="0">Half the field of one charge, pointing sideways.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="Opposite signs attract, so the force on Q points back toward q.">
+      <p class="stem">A positive source q and a negative test charge Q. Which way is the force on Q?</p>
+      <button data-ok="0">Away from q, because Q is negative.</button>
+      <button data-ok="0">Sideways, perpendicular to the line joining them.</button>
+      <button data-ok="1">Toward q.</button>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>Keep in mind</h2>
+  <ul class="takeaways">
+    <li>Superposition is an experimental fact. Forces from separate sources add as vectors.</li>
+    <li>The field <span>\(\vec{E}\)</span> is a property of the sources and the point in space. It does not depend on the test charge.</li>
+    <li>The force on any charge is <span>\(\vec{F} = Q\vec{E}\)</span>.</li>
+    <li>For continuous charge, replace the sum with an integral over <span>\(dq\)</span>, and work in Cartesian components.</li>
+  </ul>
+</section>
+
+
+  <section id="practice" class="practice">
+    <h2>Exam practice</h2>
+    <p>Questions in the style of the end semester paper: 3 marks for short answers, 5 marks for short essays. Try each before opening the answer.</p>
+    <div class="q"><p class="mark">3 marks</p><p>State Coulomb’s law and the principle of superposition.</p><details><summary>Show answer</summary><p>The force on a test charge \(Q\) at rest due to a point charge \(q\) at rest, a distance \(\gamma\) away, is \[\vec F=\frac{1}{4\pi\epsilon_0}\frac{qQ}{\gamma^2}\hat\gamma.\] It is inverse-square, acts along the line joining the charges, is repulsive for like charges and attractive for unlike charges.</p><p>Superposition: with several sources, the force on \(Q\) is the vector sum of the forces each source would exert alone, \(\vec F=\vec F_1+\vec F_2+\cdots\).</p></details></div><div class="q"><p class="mark">3 marks</p><p>Define the electric field of a set of point charges and write the force on a charge placed in it.</p><details><summary>Show answer</summary><p>\[\vec E(\vec r)=\frac{1}{4\pi\epsilon_0}\sum_i\frac{q_i}{\gamma_i^2}\hat\gamma_i\] where \(\vec\gamma_i\) points from \(q_i\) to the field point. It is the force per unit charge and depends only on the sources and the position. A charge \(Q\) placed there feels \(\vec F=Q\vec E\).</p></details></div><div class="q"><p class="mark">5 marks</p><p>Find the electric field a distance \(z\) above the midpoint of a straight line of length \(2L\) carrying uniform charge per unit length \(\lambda\). Show what the result becomes for \(L\gg z\).</p><details><summary>Show answer</summary><p>Take an element \(dx'\) at \(x'\) along the line, at distance \(\sqrt{z^2+x'^2}\) from the field point. By symmetry the horizontal parts cancel, so only the vertical part survives: \[dE_z=\frac{\lambda}{4\pi\epsilon_0}\frac{z\,dx'}{(z^2+x'^2)^{3/2}}.\] Integrating from \(-L\) to \(L\) and using \(\int dx/(z^2+x^2)^{3/2}=x/\big(z^2\sqrt{z^2+x^2}\big)\): \[E_z=\frac{\lambda}{4\pi\epsilon_0}\frac{2L}{z\sqrt{z^2+L^2}}.\] For \(L\gg z\), \(\sqrt{z^2+L^2}\to L\), so \(E_z\to\lambda/(2\pi\epsilon_0 z)\), the field of an infinite line.</p></details></div>
+  </section>
+  <footer class="source">Adapted from Griffiths, <em>Introduction to Electrodynamics</em> (4th ed.), §2.1, and the chapter notes at <a href="https://peppyhare.github.io/r/notes/griffiths/ch2-1/">peppyhare.github.io</a>.</footer>
+  <nav class="pager" aria-label="Lesson navigation"><a href="module-1.html">Module 1 overview</a><a href="unit-1-2.html">Next: Divergence and Curl of E</a></nav>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+  // Keep every number-readout in sync with its slider
+  const bindOut = (id, outId, unit = '') => {
+    const f = () => { $(outId).textContent = $(id).value + unit; };
+    $(id).addEventListener('input', f);
+    f();
+  };
+  [['q1','q1v'],['q2','q2v'],['Q','Qv'],['ca','cav',' µC'],['cb','cbv',' µC'],['cr','crv',' m'],
+   ['s1','s1v'],['s2','s2v'],['d','dv'],['zz','zzv'],['L','Lv'],['z2','z2v']]
+    .forEach(([a,b,u]) => bindOut(a, b, u || ''));
+
+  // ---------- Field explorer ----------
+  const fc = $('field');
+  const fx = fc.getContext('2d');
+  const XMIN = -3, XMAX = 3, YMIN = -2, YMAX = 2;
+  const P = { x: 0.5, y: 1.0 };
+
+  function fitCanvas(c) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h, ctx };
+  }
+  const toPx = (x, y, w, h) => [
+    (x - XMIN) / (XMAX - XMIN) * w,
+    (YMAX - y) / (YMAX - YMIN) * h
+  ];
+  function fieldAt(x, y, charges) {
+    let ex = 0, ey = 0;
+    for (const c of charges) {
+      const dx = x - c.x, dy = y - c.y;
+      const r2 = dx * dx + dy * dy + 0.02; // small softening so it stays finite near a charge
+      const r3 = Math.pow(r2, 1.5);
+      ex += c.q * dx / r3;
+      ey += c.q * dy / r3;
+    }
+    return [ex, ey];
+  }
+  function arrow(ctx, x1, y1, x2, y2, color, lw, dash) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = lw;
+    ctx.setLineDash(dash || []);
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    const hl = 6 + lw;
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(a - 0.4), y2 - hl * Math.sin(a - 0.4));
+    ctx.lineTo(x2 - hl * Math.cos(a + 0.4), y2 - hl * Math.sin(a + 0.4));
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+  const fmt = (v) => (Math.abs(v) < 1e-9 ? '0' : v.toFixed(3));
+
+  function drawField() {
+    const q1 = +$('q1').value, q2 = +$('q2').value, Q = +$('Q').value;
+    const { w, h, ctx } = fitCanvas(fc);
+    const charges = [{ x: -1, y: 0, q: q1 }, { x: 1, y: 0, q: q2 }];
+    const ink = css('--ink'), muted = css('--muted'), pos = css('--pos'), neg = css('--neg'), paper = css('--paper');
+
+    ctx.clearRect(0, 0, w, h);
+
+    // background field arrows
+    const nx = 23, ny = 15, cw = w / nx, ch = h / ny;
+    for (let i = 0; i < nx; i++) {
+      for (let j = 0; j < ny; j++) {
+        const x = XMIN + (i + 0.5) * (XMAX - XMIN) / nx;
+        const y = YMAX - (j + 0.5) * (YMAX - YMIN) / ny;
+        const [ex, ey] = fieldAt(x, y, charges);
+        const m = Math.hypot(ex, ey);
+        if (m < 1e-9) continue;
+        const L = Math.min(cw, ch) * 0.9 * Math.tanh(m / 3);
+        const [px, py] = toPx(x, y, w, h);
+        const ux = ex / m, uy = ey / m;
+        arrow(ctx, px - ux * L / 2, py + uy * L / 2, px + ux * L / 2, py - uy * L / 2, muted, 1);
+      }
+    }
+
+    // source charges
+    for (const c of charges) {
+      const [cx, cy] = toPx(c.x, c.y, w, h);
+      ctx.beginPath();
+      ctx.arc(cx, cy, 15, 0, Math.PI * 2);
+      ctx.fillStyle = c.q > 0 ? pos : c.q < 0 ? neg : muted;
+      ctx.fill();
+      ctx.fillStyle = paper;
+      ctx.font = '600 18px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(c.q > 0 ? '+' : c.q < 0 ? '−' : '0', cx, cy);
+    }
+
+    // test point: individual contributions and total
+    const e1 = fieldAt(P.x, P.y, [charges[0]]);
+    const e2 = fieldAt(P.x, P.y, [charges[1]]);
+    const eT = fieldAt(P.x, P.y, charges);
+    const screenVec = (v, scale) => {
+      const m = Math.hypot(v[0], v[1]);
+      if (m < 1e-9) return [0, 0];
+      const L = Math.min(w, h) * scale * Math.tanh(m / 3);
+      return [v[0] / m * L, -v[1] / m * L];
+    };
+    const [px, py] = toPx(P.x, P.y, w, h);
+    const s1 = screenVec(e1, 0.34), s2 = screenVec(e2, 0.34), sT = screenVec(eT, 0.34);
+    arrow(ctx, px, py, px + s1[0], py + s1[1], q1 >= 0 ? pos : neg, 1.5, [5, 4]);
+    arrow(ctx, px, py, px + s2[0], py + s2[1], q2 >= 0 ? pos : neg, 1.5, [5, 4]);
+    arrow(ctx, px, py, px + sT[0], py + sT[1], ink, 3);
+    ctx.beginPath();
+    ctx.arc(px, py, 5, 0, Math.PI * 2);
+    ctx.fillStyle = ink;
+    ctx.fill();
+
+    const mag = Math.hypot(eT[0], eT[1]);
+    const F = [Q * eT[0], Q * eT[1]];
+    $('readout').innerHTML =
+      `E = (${fmt(eT[0])}, ${fmt(eT[1])}) &nbsp;|E| = ${mag.toFixed(3)}<br>` +
+      `F = Q·E = (${fmt(F[0])}, ${fmt(F[1])}) &nbsp;|F| = ${Math.hypot(F[0], F[1]).toFixed(3)}<br>` +
+      `Superposition check: E₁ + E₂ = (${fmt(e1[0] + e2[0])}, ${fmt(e1[1] + e2[1])})`;
+  }
+
+  fc.addEventListener('click', (e) => {
+    const r = fc.getBoundingClientRect();
+    P.x = XMIN + (e.clientX - r.left) / r.width * (XMAX - XMIN);
+    P.y = YMAX - (e.clientY - r.top) / r.height * (YMAX - YMIN);
+    drawField();
+  });
+
+  // ---------- Coulomb calculator ----------
+  const K = 8.99e9;
+  function updateCoulomb() {
+    const qa = +$('ca').value, qb = +$('cb').value, r = +$('cr').value;
+    const F = K * qa * qb * 1e-12 / (r * r);
+    const s = Math.sign(qa * qb);
+    const kind = s > 0 ? 'repulsive' : s < 0 ? 'attractive' : 'no interaction';
+    $('cOut').innerHTML =
+      `F = k·q·Q / γ² = ${F.toExponential(3)} N<br>` +
+      `The force is ${kind}.`;
+  }
+
+  // ---------- Superposition check ----------
+  function updateSuper() {
+    const a = +$('s1').value, b = +$('s2').value;
+    const whole = (a + b) * (a + b);
+    const parts = a * a + b * b;
+    $('sOut').innerHTML =
+      `(q₁ + q₂)² = ${whole}<br>` +
+      `q₁² + q₂² = ${parts}<br>` +
+      `difference = ${whole - parts} = 2q₁q₂`;
+  }
+
+  // ---------- Example 2.1 graph ----------
+  const ex21 = $('ex21');
+  function drawEx21() {
+    const d = +$('d').value, z0 = +$('zz').value;
+    const { w, h, ctx } = fitCanvas(ex21);
+    const a = d / 2;
+    const exact = (z) => 2 * z / Math.pow(z * z + a * a, 1.5);
+    const zmin = 0.05, zmax = 6, N = 300;
+    let ymax = 0;
+    for (let i = 0; i <= N; i++) {
+      const z = zmin + (zmax - zmin) * i / N;
+      ymax = Math.max(ymax, exact(z));
+    }
+    ymax *= 1.1;
+    const X = (z) => (z - zmin) / (zmax - zmin) * (w - 12) + 6;
+    const Y = (E) => h - 14 - (E / ymax) * (h - 28);
+
+    ctx.clearRect(0, 0, w, h);
+    const ink = css('--ink'), muted = css('--muted'), pos = css('--pos');
+
+    ctx.strokeStyle = css('--rule');
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(6, h - 14); ctx.lineTo(w - 6, h - 14);
+    ctx.stroke();
+
+    // far-field dashed curve
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = muted;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    let started = false;
+    for (let i = 0; i <= N; i++) {
+      const z = zmin + (zmax - zmin) * i / N;
+      const E = 2 / (z * z);
+      if (E > ymax) { started = false; continue; }
+      if (!started) { ctx.moveTo(X(z), Y(E)); started = true; } else ctx.lineTo(X(z), Y(E));
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // exact curve
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const z = zmin + (zmax - zmin) * i / N;
+      const E = exact(z);
+      if (i === 0) ctx.moveTo(X(z), Y(E)); else ctx.lineTo(X(z), Y(E));
+    }
+    ctx.stroke();
+
+    // current height marker
+    const Ez = exact(z0), Eapprox = 2 / (z0 * z0);
+    ctx.beginPath();
+    ctx.arc(X(z0), Y(Ez), 5, 0, Math.PI * 2);
+    ctx.fillStyle = pos;
+    ctx.fill();
+
+    const pct = Ez === 0 ? 0 : (Eapprox - Ez) / Ez * 100;
+    $('ex21Out').innerHTML =
+      `exact E_z = ${Ez.toFixed(4)} · (q/(4πε₀) units)<br>` +
+      `far-field 2/z² = ${Eapprox.toFixed(4)}<br>` +
+      `difference = ${pct.toFixed(1)}%  (z/d = ${(z0 / d).toFixed(2)})`;
+  }
+
+  // ---------- Example 2.2 ----------
+  function updateEx22() {
+    const L = +$('L').value, z = +$('z2').value;
+    const analytic = 2 * L / (z * Math.sqrt(z * z + L * L));
+    const N = 4000, dx = 2 * L / N;
+    let numeric = 0;
+    for (let i = 0; i < N; i++) {
+      const x = -L + (i + 0.5) * dx;
+      numeric += z / Math.pow(z * z + x * x, 1.5) * dx;
+    }
+    $('ex22Out').innerHTML =
+      `closed form: E_z = 2L / (z√(z²+L²)) = ${analytic.toFixed(5)}<br>` +
+      `numerical sum over the segment = ${numeric.toFixed(5)}<br>` +
+      `infinite-line limit 2/z = ${(2 / z).toFixed(5)} (good when L ≫ z)`;
+  }
+
+  // ---------- Wiring ----------
+  function updateAll() {
+    drawField();
+    updateCoulomb();
+    updateSuper();
+    drawEx21();
+    updateEx22();
+  }
+  document.querySelectorAll('input[type="range"]').forEach((el) => el.addEventListener('input', updateAll));
+  window.addEventListener('resize', updateAll);
+
+  // Quiz
+  document.querySelectorAll('.quiz .q').forEach((q) => {
+    q.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const ok = b.dataset.ok === '1';
+        q.querySelectorAll('button').forEach((x) => {
+          x.disabled = true;
+          if (x.dataset.ok === '1') x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        q.querySelector('.fb').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.dataset.why;
+      });
+    });
+  });
+
+  // Tabs
+  document.querySelectorAll('.tabs button').forEach((b) => {
+    b.addEventListener('click', () => {
+      b.parentElement.querySelectorAll('button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+      document.querySelectorAll('.tabpanel').forEach((p) => { p.hidden = p.id !== b.dataset.t; });
+    });
+  });
+
+  updateAll();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">MG4DSCPHY201 · Electromagnetic Theory · 4 credits · 60 hours<br>This page is maintained by: <strong>Dr. Noble P. Abraham</strong>, Mar Thoma College, Tiruvalla</div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

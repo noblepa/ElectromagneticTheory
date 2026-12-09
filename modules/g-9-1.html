@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electromagnetic Waves in One Dimension · Electromagnetic Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/units.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Electromagnetic Theory</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">Syllabus</a><a href="../modules/module-1.html">Module 1</a><a href="../modules/module-2.html">Module 2</a><a href="../modules/module-3.html">Module 3</a><a href="../modules/module-4.html" aria-current="page">Module 4</a><a href="../resources.html">Resources</a></nav>
+  </div>
+</header>
+<main id="main"><noscript><p class="fig-note">The interactive explorers on this page need JavaScript. The text and figures are still available.</p></noscript>
+
+<div class="unit">
+  <p class="crumbs"><a href="module-4.html">Module 4 · Maxwell’s Equations</a> › Electromagnetic Waves in One Dimension</p>
+  <h1>Electromagnetic Waves in One Dimension</h1>
+  <p class="lede">Light is an electromagnetic wave, and every such wave obeys the same simple equation. Before applying Maxwell’s equations to get the wave, this section sets up the mathematics of waves in one dimension.</p>
+  <div class="meta"><span>Unit 4.3</span><span>Griffiths §9.1</span><span><a href="../about.html#co7">CO 7</a></span></div>
+  
+  <div class="goals"><h2>Syllabus coverage</h2><p><strong>Unit 4.3 Continuity equation and wave equation.</strong> Continuity equation. Wave equation for E and B in vacuum.</p>
+    <h2>By the end of this lesson you should be able to</h2><ul><li>Write the one-dimensional wave equation and define \(k\), \(\omega\) and \(v\).</li><li>Derive the wave equations for \(\vec E\) and \(\vec B\) in vacuum from Maxwell’s equations.</li><li>State the properties of a plane electromagnetic wave.</li></ul></div>
+  
+
+<section id="wave">
+  <h2>9.1.1 The wave equation</h2>
+  <p>Fourier analysis tells us that sinusoidal functions form a complete basis for periodic disturbances, so it is enough to study sinusoidal waves. Suppose a quantity <span>\(f\)</span> propagates with speed <span>\(v\)</span> in the +z direction. At <span>\(t = 0\)</span> let it be</p>
+  <p>\[ f = f_m\cos kz, \qquad k = \frac{2\pi}{\lambda} \]</p>
+  <p>At a later time the whole pattern has moved to the right, so</p>
+  <p>\[ f = f_m\cos[k(z - vt)] = f_m\cos(kz - \omega t), \qquad \omega \equiv vk \]</p>
+  <p>Here <span>\(k\)</span> is the wavenumber, <span>\(\omega\)</span> the angular frequency, and <span>\(v = \omega/k\)</span> the speed at which a fixed phase moves, called the phase velocity. Watching a single point, say z = 0, the wave oscillates in time with period <span>\(2\pi/\omega\)</span>.</p>
+  <p>Differentiating the traveling form twice gives the one-dimensional wave equation:</p>
+  <p>\[ \frac{\partial^2 f}{\partial z^2} = \frac{1}{v^2}\frac{\partial^2 f}{\partial t^2} \]</p>
+  <p>Any function of the form <span>\(f(z - vt)\)</span> satisfies this equation, and so does any sum of such functions, which is why superposition works for waves.</p>
+
+  <div class="panel">
+    <canvas id="prof" class="fig" aria-label="Snapshot of the wave profile f(z) at a chosen time"></canvas>
+    <div class="legend"><span class="ink">f(z, t) at the chosen time</span></div>
+    <canvas id="hist" class="fig" style="margin-top:12px;height:160px" aria-label="Time history of f at a fixed position"></canvas>
+    <div class="legend"><span class="pos">f(z₀, t) for the chosen z₀</span></div>
+    <div class="row"><label for="wk">wavenumber k</label><input type="range" id="wk" min="0.5" max="4" step="0.1" value="2"><output id="wkv" for="wk"></output></div>
+    <div class="row"><label for="wv">phase speed v</label><input type="range" id="wv" min="0.5" max="2" step="0.05" value="1"><output id="wvv" for="wv"></output></div>
+    <div class="row"><label for="wt">time t</label><input type="range" id="wt" min="0" max="8" step="0.02" value="0"><output id="wtv" for="wt"></output></div>
+    <div class="row"><label for="wz">position z₀</label><input type="range" id="wz" min="0" max="6" step="0.05" value="1"><output id="wzv" for="wz"></output></div>
+    <div class="btns">
+      <button class="btn" id="wPlay">play</button>
+    </div>
+    <div id="waveOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">Amplitude f_m = 1. Changing k changes the wavelength, changing v changes the speed of the pattern, and ω = vk is the link between them. The readout checks the wave equation numerically at the point you chose.</p>
+</section>
+
+<section id="plane">
+  <figure class="sfig"><svg viewBox="0 0 640 250" role="img" aria-label="A plane electromagnetic wave in vacuum: E, B and the direction of travel are mutually perpendicular, E and B are in phase, and B₀ = E₀/c."><defs><marker id="ai4" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa4" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><line x1="40" y1="150" x2="615" y2="150" style="stroke:currentColor" stroke-width="1.6" marker-end="url(#ai4)"/><text x="615" y="205" text-anchor="end" font-size="13" fill="currentColor">z (direction of travel, k)</text><polyline points="60,150.0 65,140.0 70,130.3 75,120.9 80,112.2 85,104.2 90,97.1 95,91.1 100,86.3 105,82.8 110,80.7 115,80.0 120,80.7 125,82.8 130,86.3 135,91.1 140,97.1 145,104.2 150,112.2 155,120.9 160,130.3 165,140.0 170,150.0 175,160.0 180,169.7 185,179.1 190,187.8 195,195.8 200,202.9 205,208.9 210,213.7 215,217.2 220,219.3 225,220.0 230,219.3 235,217.2 240,213.7 245,208.9 250,202.9 255,195.8 260,187.8 265,179.1 270,169.7 275,160.0 280,150.0 285,140.0 290,130.3 295,120.9 300,112.2 305,104.2 310,97.1 315,91.1 320,86.3 325,82.8 330,80.7 335,80.0 340,80.7 345,82.8 350,86.3 355,91.1 360,97.1 365,104.2 370,112.2 375,120.9 380,130.3 385,140.0 390,150.0 395,160.0 400,169.7 405,179.1 410,187.8 415,195.8 420,202.9 425,208.9 430,213.7 435,217.2 440,219.3 445,220.0 450,219.3 455,217.2 460,213.7 465,208.9 470,202.9 475,195.8 480,187.8 485,179.1 490,169.7 495,160.0 500,150.0 505,140.0 510,130.3 515,120.9 520,112.2 525,104.2 530,97.1 535,91.1 540,86.3 545,82.8 550,80.7 555,80.0 560,80.7" fill="none" style="stroke:var(--accent)" stroke-width="2.4"/><polyline points="60.0,150.0 61.0,154.0 62.1,157.9 63.4,161.6 64.9,165.1 66.7,168.3 68.8,171.2 71.4,173.6 74.5,175.5 78.1,176.9 82.3,177.7 87.0,178.0 92.3,177.7 98.1,176.9 104.5,175.5 111.4,173.6 118.8,171.2 126.7,168.3 134.9,165.1 143.4,161.6 152.1,157.9 161.0,154.0 170.0,150.0 179.0,146.0 187.9,142.1 196.6,138.4 205.1,134.9 213.3,131.7 221.2,128.8 228.6,126.4 235.5,124.5 241.9,123.1 247.7,122.3 253.0,122.0 257.7,122.3 261.9,123.1 265.5,124.5 268.6,126.4 271.2,128.8 273.3,131.7 275.1,134.9 276.6,138.4 277.9,142.1 279.0,146.0 280.0,150.0 281.0,154.0 282.1,157.9 283.4,161.6 284.9,165.1 286.7,168.3 288.8,171.2 291.4,173.6 294.5,175.5 298.1,176.9 302.3,177.7 307.0,178.0 312.3,177.7 318.1,176.9 324.5,175.5 331.4,173.6 338.8,171.2 346.7,168.3 354.9,165.1 363.4,161.6 372.1,157.9 381.0,154.0 390.0,150.0 399.0,146.0 407.9,142.1 416.6,138.4 425.1,134.9 433.3,131.7 441.2,128.8 448.6,126.4 455.5,124.5 461.9,123.1 467.7,122.3 473.0,122.0 477.7,122.3 481.9,123.1 485.5,124.5 488.6,126.4 491.2,128.8 493.3,131.7 495.1,134.9 496.6,138.4 497.9,142.1 499.0,146.0 500.0,150.0 501.0,154.0 502.1,157.9 503.4,161.6 504.9,165.1 506.7,168.3 508.8,171.2 511.4,173.6 514.5,175.5 518.1,176.9 522.3,177.7 527.0,178.0 532.3,177.7" fill="none" stroke="#c2410c" stroke-width="2.4"/><line x1="115" y1="150" x2="115" y2="80.0" style="stroke:var(--accent)" stroke-width="1" stroke-dasharray="5 4"/><line x1="115" y1="150" x2="87.0" y2="178.0" style="stroke:#c2410c" stroke-width="1" stroke-dasharray="5 4"/><line x1="225" y1="150" x2="225" y2="220.0" style="stroke:var(--accent)" stroke-width="1" stroke-dasharray="5 4"/><line x1="225" y1="150" x2="253.0" y2="122.0" style="stroke:#c2410c" stroke-width="1" stroke-dasharray="5 4"/><line x1="335" y1="150" x2="335" y2="80.0" style="stroke:var(--accent)" stroke-width="1" stroke-dasharray="5 4"/><line x1="335" y1="150" x2="307.0" y2="178.0" style="stroke:#c2410c" stroke-width="1" stroke-dasharray="5 4"/><line x1="445" y1="150" x2="445" y2="220.0" style="stroke:var(--accent)" stroke-width="1" stroke-dasharray="5 4"/><line x1="445" y1="150" x2="473.0" y2="122.0" style="stroke:#c2410c" stroke-width="1" stroke-dasharray="5 4"/><text x="130" y="60" text-anchor="middle" font-size="13" fill="currentColor">E along x</text><text x="205" y="238" font-size="13" fill="#c2410c" text-anchor="middle">B along y (toward you for the crest shown)</text></svg><figcaption>A plane electromagnetic wave in vacuum: E, B and the direction of travel are mutually perpendicular, E and B are in phase, and B₀ = E₀/c.</figcaption></figure>
+<h2>Waves in three dimensions</h2>
+  <p>In three dimensions the wavenumber becomes a wave vector <span>\(\vec{k}\)</span>, and the disturbance is</p>
+  <p>\[ f = f_m\cos(\vec{k}\cdot\vec{r} - \omega t + \delta) \]</p>
+  <p>The surfaces of constant phase are planes perpendicular to <span>\(\vec{k}\)</span>, so this is a plane wave. The map below shows a plane wave travelling at angle θ to the x axis. The bright and dark stripes are the wavefronts, and they sweep across the plane as time advances.</p>
+
+  <div class="panel">
+    <canvas id="front" class="fig" style="height:auto;aspect-ratio:1;max-height:300px" aria-label="Plane wave travelling at an angle, shown as stripes"></canvas>
+    <div class="row"><label for="fth">direction θ</label><input type="range" id="fth" min="0" max="180" step="1" value="30"><output id="fthv" for="fth"></output></div>
+    <div class="row"><label for="fkm">|k|</label><input type="range" id="fkm" min="0.5" max="4" step="0.1" value="2"><output id="fkmv" for="fkm"></output></div>
+    <div class="row"><label for="ft2">time t</label><input type="range" id="ft2" min="0" max="8" step="0.02" value="0"><output id="ft2v" for="ft2"></output></div>
+    <div id="frontOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+</section>
+
+
+<section id="em-vacuum">
+  <h2>The wave equation for E and B in vacuum</h2>
+  <p>This section derives the wave equation for \(\vec E\) and \(\vec B\) in vacuum from Maxwell’s equations. In empty space, with \(\rho=0\) and \(\vec J=0\), Maxwell’s equations are</p>
+  <p>\[ \nabla\cdot\vec E=0,\qquad \nabla\cdot\vec B=0,\qquad \nabla\times\vec E=-\frac{\partial\vec B}{\partial t},\qquad \nabla\times\vec B=\mu_0\epsilon_0\frac{\partial\vec E}{\partial t}. \]</p>
+  <p>Take the curl of Faraday’s law and use the other curl equation to replace \(\nabla\times\vec B\):</p>
+  <p>\[ \nabla\times(\nabla\times\vec E)=-\frac{\partial}{\partial t}(\nabla\times\vec B)=-\mu_0\epsilon_0\frac{\partial^2\vec E}{\partial t^2}. \]</p>
+  <p>The vector identity \(\nabla\times(\nabla\times\vec E)=\nabla(\nabla\cdot\vec E)-\nabla^2\vec E\) and \(\nabla\cdot\vec E=0\) turn the left side into \(-\nabla^2\vec E\). Repeating the steps starting from the curl of Ampère’s law (with Maxwell’s correction) gives the same equation for \(\vec B\):</p>
+  <p>\[ \nabla^2\vec E=\mu_0\epsilon_0\frac{\partial^2\vec E}{\partial t^2},\qquad \nabla^2\vec B=\mu_0\epsilon_0\frac{\partial^2\vec B}{\partial t^2}. \]</p>
+  <p>Each Cartesian component obeys the wave equation above with</p>
+  <p>\[ v=\frac{1}{\sqrt{\mu_0\epsilon_0}}=c\approx3.00\times10^{8}\ \text{m/s}. \]</p>
+  <div class="key"><p><strong>A plane wave.</strong> Take \(\vec E=E_0\cos(kz-\omega t)\,\hat x\) with \(\omega=ck\). Faraday’s law then forces \(\vec B=(E_0/c)\cos(kz-\omega t)\,\hat y\). The wave is transverse, \(\vec E\), \(\vec B\) and the direction of travel \(\hat z\) are mutually perpendicular, \(\vec E\) and \(\vec B\) are in phase, and \(|\vec B|=|\vec E|/c\).</p></div>
+  <p>Maxwell’s equations themselves, including the displacement-current term used here, belong to unit 4.2.</p>
+</section>
+
+<section id="check">
+  <h2>Check yourself</h2>
+  <div class="quiz">
+    <div class="q" data-why="The wave equation is ∂²f/∂z² = (1/v²)∂²f/∂t², and a function of z − vt satisfies it.">
+      <p class="stem">Which function is a solution of the one-dimensional wave equation with speed v?</p>
+      <button data-ok="0">f = e^(z²) alone, with no time dependence.</button>
+      <button data-ok="1">f = cos[k(z − vt)], for any k.</button>
+      <button data-ok="0">f = z·t, which grows linearly.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="The phase velocity is v = ω/k, while the wavelength is λ = 2π/k and the period is 2π/ω.">
+      <p class="stem">For a wave cos(kz − ωt), the phase velocity is</p>
+      <button data-ok="0">k/ω.</button>
+      <button data-ok="1">ω/k.</button>
+      <button data-ok="0">2π/k.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="The wave equation is linear, so any sum of solutions is again a solution. That is the reason waves superpose.">
+      <p class="stem">Why do sums of solutions of the wave equation remain solutions?</p>
+      <button data-ok="0">Because the equation is nonlinear in f.</button>
+      <button data-ok="1">Because the wave equation is linear in f, so sums of solutions are solutions.</button>
+      <button data-ok="0">Because all waves have the same speed.</button>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>Keep in mind</h2>
+  <ul class="takeaways">
+    <li>A sinusoidal wave cos(kz − ωt) has wavelength λ = 2π/k and phase speed v = ω/k.</li>
+    <li>Any function of z − vt solves the one-dimensional wave equation ∂²f/∂z² = (1/v²)∂²f/∂t².</li>
+    <li>In three dimensions a plane wave cos(k·r − ωt) has wavefronts perpendicular to the wave vector k.</li>
+    <li>Because the equation is linear, solutions superpose, which is the basis for building general waves from sinusoids.</li>
+  </ul>
+</section>
+
+
+  <section id="practice" class="practice">
+    <h2>Exam practice</h2>
+    <p>Questions in the style of the end semester paper: 3 marks for short answers, 5 marks for short essays. Try each before opening the answer.</p>
+    <div class="q"><p class="mark">3 marks</p><p>Write the one-dimensional wave equation and define the wavenumber, angular frequency and phase velocity.</p><details><summary>Show answer</summary><p>\(\dfrac{\partial^2f}{\partial z^2}=\dfrac{1}{v^2}\dfrac{\partial^2f}{\partial t^2}\). A travelling sinusoidal wave is \(f=f_m\cos(kz-\omega t)\), with wavenumber \(k=2\pi/\lambda\), angular frequency \(\omega\), and phase velocity \(v=\omega/k\).</p></details></div><div class="q"><p class="mark">3 marks</p><p>State the wave equations for \(\vec E\) and \(\vec B\) in vacuum and the speed of the waves.</p><details><summary>Show answer</summary><p>\(\nabla^2\vec E=\mu_0\epsilon_0\dfrac{\partial^2\vec E}{\partial t^2}\) and \(\nabla^2\vec B=\mu_0\epsilon_0\dfrac{\partial^2\vec B}{\partial t^2}\). The speed is \(c=1/\sqrt{\mu_0\epsilon_0}\approx3\times10^8\) m/s.</p></details></div><div class="q"><p class="mark">5 marks</p><p>Derive the wave equation for \(\vec E\) in vacuum from Maxwell’s equations and describe a plane electromagnetic wave.</p><details><summary>Show answer</summary><p>In vacuum, \(\nabla\cdot\vec E=0\), \(\nabla\times\vec E=-\partial\vec B/\partial t\), \(\nabla\times\vec B=\mu_0\epsilon_0\,\partial\vec E/\partial t\). Take the curl of Faraday’s law: \[\nabla\times(\nabla\times\vec E)=-\frac{\partial}{\partial t}(\nabla\times\vec B)=-\mu_0\epsilon_0\frac{\partial^2\vec E}{\partial t^2}.\] Since \(\nabla\times(\nabla\times\vec E)=\nabla(\nabla\cdot\vec E)-\nabla^2\vec E=-\nabla^2\vec E\), we get \(\nabla^2\vec E=\mu_0\epsilon_0\,\partial^2\vec E/\partial t^2\), a wave equation with \(v=c=1/\sqrt{\mu_0\epsilon_0}\).</p><p>A plane wave \(\vec E=E_0\cos(kz-\omega t)\,\hat x\) has \(\omega=ck\) and \(\vec B=(E_0/c)\cos(kz-\omega t)\,\hat y\). It is transverse: \(\vec E\), \(\vec B\) and the direction of travel are mutually perpendicular, \(\vec E\) and \(\vec B\) are in phase, and \(B=E/c\).</p></details></div>
+  </section>
+  <footer class="source">Adapted from Griffiths, <em>Introduction to Electrodynamics</em> (4th ed.), §9.1, and the chapter notes at <a href="https://peppyhare.github.io/r/notes/griffiths/ch9-1/">peppyhare.github.io</a>.</footer>
+  <nav class="pager" aria-label="Lesson navigation"><a href="g-8-1.html">Previous: Charge and Energy</a><a href="g-9-3.html">Next: Electromagnetic Waves in Matter</a></nav>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+  function fit(c) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h, ctx };
+  }
+
+  [['wk', 'wkv'], ['wv', 'wvv'], ['wt', 'wtv'], ['wz', 'wzv'], ['fth', 'fthv'], ['fkm', 'fkmv'], ['ft2', 'ft2v']]
+    .forEach(([id, out]) => {
+      const f = () => { $(out).textContent = $(id).value + (id === 'fth' ? '°' : ''); };
+      $(id).addEventListener('input', f);
+      f();
+    });
+
+  // generic plot
+  function plot(cv, o) {
+    const { w, h, ctx } = fit(cv);
+    const pad = 20;
+    const X = (x) => pad + (x - o.xmin) / (o.xmax - o.xmin) * (w - 2 * pad);
+    const Y = (y) => h - pad - (y - o.ymin) / (o.ymax - o.ymin) * (h - 2 * pad);
+    const ink = css('--ink'), muted = css('--muted'), rule = css('--rule');
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = rule; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(X(o.xmin), Y(0)); ctx.lineTo(X(o.xmax), Y(0)); ctx.stroke();
+    const N = 500;
+    for (const c of o.curves) {
+      ctx.strokeStyle = c.color || ink; ctx.lineWidth = c.lw || 2.5;
+      ctx.beginPath();
+      for (let i = 0; i <= N; i++) {
+        const x = o.xmin + (o.xmax - o.xmin) * i / N;
+        const y = c.f(x);
+        if (i === 0) ctx.moveTo(X(x), Y(y)); else ctx.lineTo(X(x), Y(y));
+      }
+      ctx.stroke();
+    }
+    if (o.marker) {
+      ctx.beginPath(); ctx.arc(X(o.marker.x), Y(o.marker.y), 5, 0, Math.PI * 2);
+      ctx.fillStyle = css('--pos'); ctx.fill();
+    }
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'right'; ctx.fillText(o.xl || '', w - pad, h - 4);
+    ctx.textAlign = 'left'; ctx.fillText(o.yl || '', pad + 2, pad + 8);
+  }
+
+  // ---------- 1-D wave f = cos[k(z − vt)], amplitude 1 ----------
+  const ZMAX = 6;
+  function drawWave() {
+    const k = +$('wk').value, v = +$('wv').value, t = +$('wt').value, z0 = +$('wz').value;
+    const om = v * k;
+    const f = (z, tt) => Math.cos(k * (z - v * tt));
+    plot($('prof'), {
+      xmin: 0, xmax: ZMAX, ymin: -1.2, ymax: 1.2,
+      curves: [{ f: (z) => f(z, t) }],
+      marker: { x: z0, y: f(z0, t) },
+      xl: 'z', yl: 'f'
+    });
+    plot($('hist'), {
+      xmin: 0, xmax: 8, ymin: -1.2, ymax: 1.2,
+      curves: [{ f: (tt) => f(z0, tt), color: css('--pos') }],
+      marker: { x: t, y: f(z0, t) },
+      xl: 't', yl: 'f(z₀,t)'
+    });
+
+    // readout: wave equation residual f_zz − f_tt / v² by finite differences
+    const h = 1e-3;
+    const fzz = (f(z0 + h, t) - 2 * f(z0, t) + f(z0 - h, t)) / (h * h);
+    const ftt = (f(z0, t + h) - 2 * f(z0, t) + f(z0, t - h)) / (h * h);
+    const resid = fzz - ftt / (v * v);
+    const lambda = 2 * Math.PI / k, T = 2 * Math.PI / om;
+    $('waveOut').innerHTML =
+      `ω = vk = ${om.toFixed(3)} &nbsp; λ = 2π/k = ${lambda.toFixed(3)} &nbsp; period T = 2π/ω = ${T.toFixed(3)}<br>` +
+      `phase velocity v = ω/k = ${(om / k).toFixed(3)}<br>` +
+      `wave equation residual at (z₀, t): f_zz − f_tt/v² = ${resid.toExponential(2)} (≈ 0)`;
+  }
+
+  // ---------- 3-D plane wave map ----------
+  function drawFront() {
+    const th = (+$('fth').value) * Math.PI / 180, km = +$('fkm').value, t = +$('ft2').value;
+    const { w, h, ctx } = fit($('front'));
+    const cv = $('front');
+    const PW = cv.width, PH = cv.height;              // device-pixel size
+    const L = 5;                                      // domain [−L, L]²
+    const img = ctx.createImageData(PW, PH);
+    const kx = km * Math.cos(th), ky = km * Math.sin(th);
+    const om = km;                                    // v = 1 for this map
+    const PAPER = [245, 241, 232], POSC = [184, 67, 42], NEGC = [45, 95, 139];
+    const sx = 2 * L / PW, sy = 2 * L / PH;
+    for (let j = 0; j < PH; j++) {
+      for (let i = 0; i < PW; i++) {
+        const x = -L + (i + 0.5) * sx, y = L - (j + 0.5) * sy;
+        const val = Math.cos(kx * x + ky * y - om * t);
+        const base = val >= 0 ? POSC : NEGC;
+        const a = Math.abs(val);
+        const p = (j * PW + i) * 4;
+        for (let c = 0; c < 3; c++) img.data[p + c] = Math.round(PAPER[c] + (base[c] - PAPER[c]) * a);
+        img.data[p + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    // direction arrow for k (drawn in CSS-pixel coordinates after the transform is reset)
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const dpr = window.devicePixelRatio || 1;
+    const cx = PW / 2, cy = PH / 2, len = 0.35 * Math.min(PW, PH);
+    ctx.strokeStyle = css('--ink'); ctx.fillStyle = css('--ink'); ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + len * Math.cos(th), cy - len * Math.sin(th)); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx + len * Math.cos(th), cy - len * Math.sin(th), 4, 0, Math.PI * 2); ctx.fill();
+    const wavelength = 2 * Math.PI / km;
+    $('frontOut').innerHTML =
+      `k = (${kx.toFixed(3)}, ${ky.toFixed(3)}), |k| = ${km.toFixed(3)}<br>` +
+      `wavefronts are perpendicular to k; wavelength λ = 2π/|k| = ${wavelength.toFixed(3)}<br>` +
+      `wave is cos(k·r − ωt) with ω = |k| (speed 1 in these units)`;
+  }
+
+  // ---------- Animation ----------
+  let playing = false, animId = null, startT = 0;
+  function tick(now) {
+    if (!playing) return;
+    const tt = ((now - startT) / 1000 * 1.0) % 8;
+    $('wt').value = tt.toFixed(2);
+    $('ft2').value = tt.toFixed(2);
+    $('wtv').textContent = tt.toFixed(2);
+    $('ft2v').textContent = tt.toFixed(2);
+    drawWave(); drawFront();
+    animId = requestAnimationFrame(tick);
+  }
+  $('wPlay').addEventListener('click', () => {
+    playing = !playing;
+    $('wPlay').textContent = playing ? 'pause' : 'play';
+    if (playing) {
+      startT = performance.now() - (+$('wt').value) * 1000;
+      animId = requestAnimationFrame(tick);
+    } else if (animId) cancelAnimationFrame(animId);
+  });
+
+  // ---------- Wiring ----------
+  function updateAll() { drawWave(); drawFront(); }
+  ['wk', 'wv', 'wt', 'wz'].forEach((id) => $(id).addEventListener('input', drawWave));
+  ['fth', 'fkm', 'ft2'].forEach((id) => $(id).addEventListener('input', drawFront));
+  window.addEventListener('resize', updateAll);
+
+  // Quiz
+  document.querySelectorAll('.quiz .q').forEach((q) => {
+    q.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const ok = b.dataset.ok === '1';
+        q.querySelectorAll('button').forEach((x) => {
+          x.disabled = true;
+          if (x.dataset.ok === '1') x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        q.querySelector('.fb').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.dataset.why;
+      });
+    });
+  });
+
+  updateAll();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">MG4DSCPHY201 · Electromagnetic Theory · 4 credits · 60 hours<br>This page is maintained by: <strong>Dr. Noble P. Abraham</strong>, Mar Thoma College, Tiruvalla</div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

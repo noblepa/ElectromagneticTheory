@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Field of a Magnetized Object · Electromagnetic Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/units.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Electromagnetic Theory</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">Syllabus</a><a href="../modules/module-1.html">Module 1</a><a href="../modules/module-2.html">Module 2</a><a href="../modules/module-3.html" aria-current="page">Module 3</a><a href="../modules/module-4.html">Module 4</a><a href="../resources.html">Resources</a></nav>
+  </div>
+</header>
+<main id="main"><noscript><p class="fig-note">The interactive explorers on this page need JavaScript. The text and figures are still available.</p></noscript>
+
+<div class="unit">
+  <p class="crumbs"><a href="module-3.html">Module 3 · Electric and Magnetic Fields in Matter</a> › The Field of a Magnetized Object</p>
+  <h1>The Field of a Magnetized Object</h1>
+  <p class="lede">A magnetized object looks like a crowd of tiny current loops. Their internal currents cancel, and what survives is a bound current on the surface and inside wherever M varies. Once you have those bound currents, the field follows from ordinary magnetostatics.</p>
+  <div class="meta"><span>Unit 3.2.1</span><span>Griffiths §6.2</span><span><a href="../about.html#co5">CO 5</a></span></div>
+  
+  <div class="goals"><h2>Syllabus coverage</h2><p><strong>Unit 3.2.1 Diamagnets, paramagnets and ferromagnets.</strong> Diamagnets, Paramagnets and Ferromagnets. Magnetization, Field of a magnetized object, Relation between M, B and H.</p>
+    <h2>By the end of this lesson you should be able to</h2><ul><li>Write the bound currents \(\vec J_b\) and \(\vec K_b\).</li><li>Find the field of a uniformly magnetized sphere.</li><li>Explain the physical origin of bound currents.</li></ul></div>
+  
+
+<section id="bound">
+  <h2>6.2.1 Bound currents</h2>
+  <p>Each volume element <span>\(d\tau'\)</span> of a magnetized material carries a dipole moment <span>\(\vec{M}\,d\tau'\)</span>. Summing the dipole potentials gives</p>
+  <p>\[ \vec{A}(\vec{r}) = \frac{\mu_0}{4\pi}\int\frac{\vec{M}(\vec{r}\,')\times\hat{\gamma}}{\gamma^2}\,d\tau' \]</p>
+  <p>As in the electrical case, the integral can be recast. Using <span>\(\nabla'(1/\gamma) = \hat{\gamma}/\gamma^2\)</span> and integrating by parts gives a volume integral and a surface integral, each in the form of the potential of a current:</p>
+  <p>\[ \vec{J}_b = \nabla\times\vec{M}, \qquad \vec{K}_b = \vec{M}\times\hat{n} \]</p>
+  <p>These are the bound currents. The field of a magnetized object is the same as the field of a volume current <span>\(\vec{J}_b\)</span> inside the material together with a surface current <span>\(\vec{K}_b\)</span> on its boundary. Just as in electrostatics, where polarization produced bound charges, magnetization produces bound currents, and the bound currents are then used in the usual way.</p>
+
+  <div class="example">
+    <p class="tag">Example 6.1</p>
+    <p class="question">Find the magnetic field of a uniformly magnetized sphere.</p>
+    <p>Take M along z. Then <span>\(\vec{J}_b = \nabla\times\vec{M} = 0\)</span>, while the surface current is <span>\(\vec{K}_b = \vec{M}\times\hat{n} = M\sin\theta\,\hat{\phi}\)</span>. That is exactly the surface current of a uniformly charged shell spinning with angular velocity ω, with <span>\(\sigma R\vec{\omega}\)</span> replaced by <span>\(\vec{M}\)</span>. From the spinning-shell result,</p>
+    <p>\[ \vec{B}_{\text{in}} = \frac{2}{3}\mu_0\vec{M}, \qquad \vec{B}_{\text{out}} = \text{the field of a dipole } \vec{m} = \frac{4}{3}\pi R^3\vec{M} \]</p>
+    <p>The interior field is uniform, like the interior electric field of a uniformly polarized sphere, although the coefficient is 2/3 rather than −1/3. The plot below shows the field along the axis, with μ₀ = 1.</p>
+
+    <div class="panel">
+      <canvas id="sph" class="fig" style="height:auto;aspect-ratio:1;max-height:280px" aria-label="Uniformly magnetized sphere with its bound surface current"></canvas>
+      <div class="legend"><span class="pos">M (up)</span><span class="ink">bound surface current K_b</span></div>
+      <div class="row"><label for="sM">magnetization M</label><input type="range" id="sM" min="0.2" max="2" step="0.05" value="1"><output id="sMv" for="sM"></output></div>
+      <div class="row"><label for="sR">sphere radius R</label><input type="range" id="sR" min="0.4" max="2" step="0.05" value="1"><output id="sRv" for="sR"></output></div>
+      <canvas id="axisB" class="fig" style="margin-top:14px;height:200px" aria-label="Axial magnetic field of a uniformly magnetized sphere"></canvas>
+      <div class="legend"><span class="ink">B_z on the axis (μ₀ = 1)</span></div>
+      <div id="sphOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </div>
+</section>
+
+<section id="physical">
+  <h2>6.2.2 Physical interpretation of bound currents</h2>
+  <p>A thin slab of uniformly magnetized material can be drawn as a row of tiny current loops, each with moment <span>\(m = Mat\)</span>, where a is the loop area and t the thickness. Adjacent loops carry opposite currents along their shared edges, so the interior currents cancel. At the edge, no neighbour cancels the current, and the net effect is a single ribbon of current around the boundary. Its strength is <span>\(I = Mt\)</span>, so the surface current density is <span>\(K_b = M\)</span> in the direction given by <span>\(\vec{M}\times\hat{n}\)</span>. No single charge travels the whole way round: each one stays in its own atom, but the sum is a genuine macroscopic current.</p>
+  <p>When M varies from place to place, the internal currents no longer cancel. Taking a y-dependent <span>\(M_z\)</span>, the net current in the x direction from a strip of thickness dy is <span>\(\partial M_z/\partial y\)</span>, so <span>\((J_b)_x = \partial M_z/\partial y - \partial M_y/\partial z\)</span>, which is the x-component of <span>\(\nabla\times\vec{M}\)</span>. Bound currents obey <span>\(\nabla\cdot\vec{J}_b = 0\)</span> automatically, because the divergence of a curl vanishes. The explorer below shows the internal current for a sinusoidal M(y).</p>
+
+  <div class="panel">
+    <canvas id="prof" class="fig" style="height:200px" aria-label="Magnetization M_z(y) and the resulting bound current density"></canvas>
+    <div class="legend"><span class="pos">M_z(y)</span><span class="neg dash">(J_b)_x = ∂M_z/∂y</span></div>
+    <div class="row"><label for="pM0">amplitude M₀</label><input type="range" id="pM0" min="0.2" max="2" step="0.05" value="1"><output id="pM0v" for="pM0"></output></div>
+    <div class="row"><label for="pk">wavenumber k</label><input type="range" id="pk" min="0.5" max="4" step="0.1" value="2"><output id="pkv" for="pk"></output></div>
+    <div id="profOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">The slab runs from y = −1 to y = +1. The total internal current across the slab, ∫(J_b)_x dy, equals M_z(+1) − M_z(−1). That difference is what survives at the two edges as bound surface current, which is the same bookkeeping as the bound charge in Chapter 4.</p>
+</section>
+
+<section id="interior">
+  <figure class="sfig"><svg viewBox="0 0 640 220" role="img" aria-label="A uniformly magnetized slab seen end-on: it behaves like a single current sheet K_b on its edge, because the tiny atomic loops cancel in the interior."><defs><marker id="ai110" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa110" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><rect x="150" y="30" width="340" height="124" fill="none" style="stroke:var(--accent)" stroke-width="3.2"/><circle cx="174" cy="58" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M180,43 l-9,-4 v8z" style="fill:currentColor"/><circle cx="214" cy="58" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M220,43 l-9,-4 v8z" style="fill:currentColor"/><circle cx="254" cy="58" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M260,43 l-9,-4 v8z" style="fill:currentColor"/><circle cx="294" cy="58" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M300,43 l-9,-4 v8z" style="fill:currentColor"/><circle cx="334" cy="58" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M340,43 l-9,-4 v8z" style="fill:currentColor"/><circle cx="374" cy="58" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M380,43 l-9,-4 v8z" style="fill:currentColor"/><circle cx="414" cy="58" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M420,43 l-9,-4 v8z" style="fill:currentColor"/><circle cx="454" cy="58" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M460,43 l-9,-4 v8z" style="fill:currentColor"/><circle cx="174" cy="96" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M180,81 l-9,-4 v8z" style="fill:currentColor"/><circle cx="214" cy="96" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M220,81 l-9,-4 v8z" style="fill:currentColor"/><circle cx="254" cy="96" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M260,81 l-9,-4 v8z" style="fill:currentColor"/><circle cx="294" cy="96" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M300,81 l-9,-4 v8z" style="fill:currentColor"/><circle cx="334" cy="96" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M340,81 l-9,-4 v8z" style="fill:currentColor"/><circle cx="374" cy="96" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M380,81 l-9,-4 v8z" style="fill:currentColor"/><circle cx="414" cy="96" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M420,81 l-9,-4 v8z" style="fill:currentColor"/><circle cx="454" cy="96" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M460,81 l-9,-4 v8z" style="fill:currentColor"/><circle cx="174" cy="134" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M180,119 l-9,-4 v8z" style="fill:currentColor"/><circle cx="214" cy="134" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M220,119 l-9,-4 v8z" style="fill:currentColor"/><circle cx="254" cy="134" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M260,119 l-9,-4 v8z" style="fill:currentColor"/><circle cx="294" cy="134" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M300,119 l-9,-4 v8z" style="fill:currentColor"/><circle cx="334" cy="134" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M340,119 l-9,-4 v8z" style="fill:currentColor"/><circle cx="374" cy="134" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M380,119 l-9,-4 v8z" style="fill:currentColor"/><circle cx="414" cy="134" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M420,119 l-9,-4 v8z" style="fill:currentColor"/><circle cx="454" cy="134" r="15" fill="none" style="stroke:currentColor" stroke-width="1.6"/><path d="M460,119 l-9,-4 v8z" style="fill:currentColor"/><path d="M320.0,30.0 L309.0,33.2 L309.0,26.8z" style="fill:var(--accent)"/><path d="M490.0,92.0 L486.8,81.0 L493.2,81.0z" style="fill:var(--accent)"/><path d="M320.0,154.0 L331.0,150.8 L331.0,157.2z" style="fill:var(--accent)"/><path d="M150.0,92.0 L153.2,103.0 L146.8,103.0z" style="fill:var(--accent)"/><text x="320" y="185" text-anchor="middle" font-size="12" fill="currentColor">neighbouring loops cancel inside; the edge current is left over</text><text x="320" y="205" text-anchor="middle" font-size="12" fill="currentColor">M into the page, so K = M × n̂ circulates clockwise</text></svg><figcaption>A uniformly magnetized slab seen end-on: it behaves like a single current sheet K_b on its edge, because the tiny atomic loops cancel in the interior.</figcaption></figure>
+<h2>6.2.3 The magnetic field inside matter</h2>
+  <p>Like the electric field, the microscopic magnetic field inside matter fluctuates wildly. "The" field in matter is the macroscopic average over regions containing many atoms, and M is smoothed in the same sense. The average field inside a sphere of material splits into a part from outside and a part from inside. The outside part is given by the dipole formula, and the inside part is <span>\(2\mu_0\vec{M}/3\)</span>, which is exactly the field of a uniformly magnetized sphere at its centre. The two combine to the field the dipole formula would give at a point inside, so the methods of Section 6.2.1 give the correct macroscopic field inside the material as well.</p>
+  <p>The check is the same as in Section 4.2.3, with the dipole formula in place of the electric one. Using the dipole potential is therefore legitimate even for points within the magnetized material.</p>
+</section>
+
+<section id="check">
+  <h2>Check yourself</h2>
+  <div class="quiz">
+    <div class="q" data-why="For a uniform M, the curl vanishes in the interior, so there is no volume bound current. The only bound current is the surface K_b = M×n̂.">
+      <p class="stem">A uniformly magnetized object has</p>
+      <button data-ok="0">volume bound current J_b = M throughout.</button>
+      <button data-ok="1">no volume bound current, and surface bound current K_b = M×n̂.</button>
+      <button data-ok="0">no bound current at all.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="The spinning-shell analogy gives a uniform interior field (2/3)μ₀M, while the exterior field is a pure dipole with m = (4/3)πR³M.">
+      <p class="stem">The field inside a uniformly magnetized sphere is</p>
+      <button data-ok="0">zero.</button>
+      <button data-ok="1">uniform, equal to (2/3)μ₀M.</button>
+      <button data-ok="0">proportional to r, growing outward.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="The divergence of a curl is always zero, so bound currents automatically satisfy ∇·J_b = 0, as steady currents must.">
+      <p class="stem">The bound current density J_b = ∇×M satisfies which condition?</p>
+      <button data-ok="0">∇·J_b = ρ_b/ε₀.</button>
+      <button data-ok="1">∇·J_b = 0.</button>
+      <button data-ok="0">∇×J_b = μ₀J_b.</button>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>Keep in mind</h2>
+  <ul class="takeaways">
+    <li>A magnetized object produces the same field as the bound currents J_b = ∇×M in its volume and K_b = M×n̂ on its surface.</li>
+    <li>Internal bound currents cancel where M is uniform. They survive only at surfaces and where M varies.</li>
+    <li>A uniformly magnetized sphere has uniform interior field (2/3)μ₀M and a dipole field outside, with m = (4/3)πR³M.</li>
+    <li>The macroscopic field inside matter is given correctly by the dipole-based formula, which is the magnetic analogue of the result in Section 4.2.3.</li>
+  </ul>
+</section>
+
+
+  <section id="practice" class="practice">
+    <h2>Exam practice</h2>
+    <p>Questions in the style of the end semester paper: 3 marks for short answers, 5 marks for short essays. Try each before opening the answer.</p>
+    <div class="q"><p class="mark">3 marks</p><p>Write the bound current densities of a magnetized object.</p><details><summary>Show answer</summary><p>\[\vec J_b=\nabla\times\vec M,\qquad\vec K_b=\vec M\times\hat n.\] The field of the magnetized object equals the field of these currents. Note \(\nabla\cdot\vec J_b=0\).</p></details></div><div class="q"><p class="mark">3 marks</p><p>Find the bound currents and the field inside a uniformly magnetized sphere of radius \(R\).</p><details><summary>Show answer</summary><p>For uniform \(\vec M=M\hat z\), \(\vec J_b=\nabla\times\vec M=0\) and \(\vec K_b=\vec M\times\hat n=M\sin\theta\,\hat\phi\). This is the surface current of a spinning charged shell, so the field inside is uniform: \(\vec B=\tfrac23\mu_0\vec M\). Outside it is a dipole field with moment \(\tfrac43\pi R^3\vec M\).</p></details></div><div class="q"><p class="mark">5 marks</p><p>Explain physically why a uniformly magnetized object has a surface bound current, and how a nonuniform magnetization produces a volume bound current.</p><details><summary>Show answer</summary><p>Picture the material as a sheet of tiny current loops of moment \(m=Mat\) each (area \(a\), thickness \(t\)). Neighbouring loops carry opposite currents along their shared edges, so the interior currents cancel. At the boundary nothing cancels the outer edge, which leaves a ribbon of current \(I=Mt\) around it, a surface current \(K_b=M\) directed along \(\vec M\times\hat n\).</p><p>If \(M_z\) varies with \(y\), the loops no longer cancel exactly. A strip of thickness \(dy\) has net current \(\partial M_z/\partial y\) in the \(x\) direction. In general \(\vec J_b=\nabla\times\vec M\), whose \(x\) component is \(\partial M_z/\partial y-\partial M_y/\partial z\). No single charge travels around the loop, but the sum is a real macroscopic current.</p></details></div>
+  </section>
+  <footer class="source">Adapted from Griffiths, <em>Introduction to Electrodynamics</em> (4th ed.), §6.2, and the chapter notes at <a href="https://peppyhare.github.io/r/notes/griffiths/ch6-2/">peppyhare.github.io</a>.</footer>
+  <nav class="pager" aria-label="Lesson navigation"><a href="g-6-1.html">Previous: Magnetization</a><a href="g-6-3.html">Next: The Auxiliary Field H</a></nav>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+  function fit(c) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h, ctx };
+  }
+
+  function arrow(ctx, x1, y1, x2, y2, color, lw) {
+    ctx.save();
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    const hl = 6 + lw;
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(a - 0.4), y2 - hl * Math.sin(a - 0.4));
+    ctx.lineTo(x2 - hl * Math.cos(a + 0.4), y2 - hl * Math.sin(a + 0.4));
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  // Slider readouts
+  [['sM', 'sMv'], ['sR', 'sRv'], ['pM0', 'pM0v'], ['pk', 'pkv']].forEach(([id, out]) => {
+    const f = () => { $(out).textContent = $(id).value; };
+    $(id).addEventListener('input', f);
+    f();
+  });
+
+  // generic plot
+  function plot(cv, o) {
+    const { w, h, ctx } = fit(cv);
+    const pad = 18;
+    const X = (x) => pad + (x - o.xmin) / (o.xmax - o.xmin) * (w - 2 * pad);
+    const Y = (y) => h - pad - (y - o.ymin) / (o.ymax - o.ymin) * (h - 2 * pad);
+    const ink = css('--ink'), muted = css('--muted'), rule = css('--rule');
+    ctx.clearRect(0, 0, w, h);
+    if (o.ymin < 0 && o.ymax > 0) {
+      ctx.strokeStyle = rule; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(X(o.xmin), Y(0)); ctx.lineTo(X(o.xmax), Y(0)); ctx.stroke();
+    }
+    (o.vlines || []).forEach((x) => {
+      ctx.strokeStyle = rule; ctx.setLineDash([3, 4]); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(X(x), pad); ctx.lineTo(X(x), h - pad); ctx.stroke();
+      ctx.setLineDash([]);
+    });
+    const N = 500;
+    for (const c of o.curves) {
+      ctx.strokeStyle = c.color || ink; ctx.lineWidth = c.lw || 2.5;
+      ctx.setLineDash(c.dash || []);
+      ctx.beginPath(); let pen = false;
+      for (let i = 0; i <= N; i++) {
+        const x = o.xmin + (o.xmax - o.xmin) * i / N;
+        const y = c.f(x);
+        if (!isFinite(y)) { pen = false; continue; }
+        if (!pen) { ctx.moveTo(X(x), Y(y)); pen = true; } else ctx.lineTo(X(x), Y(y));
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    (o.markers || []).forEach((m) => {
+      ctx.beginPath(); ctx.arc(X(m.x), Y(m.y), 5, 0, Math.PI * 2);
+      ctx.fillStyle = m.color || ink; ctx.fill();
+    });
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'right'; ctx.fillText(o.xl || '', w - pad, h - 4);
+    ctx.textAlign = 'left'; ctx.fillText(o.yl || '', pad + 2, pad + 8);
+  }
+
+  // ---------- Uniformly magnetized sphere ----------
+  function drawSphere() {
+    const M = +$('sM').value, R = +$('sR').value;
+    const { w, h, ctx } = fit($('sph'));
+    const L = 2.2, sc = w / (2 * L);
+    const X = (x) => w / 2 + x * sc, Y = (z) => h / 2 - z * sc;
+    const ink = css('--ink'), pos = css('--pos'), neg = css('--neg'), card = css('--card'), muted = css('--muted');
+    ctx.clearRect(0, 0, w, h);
+
+    // sphere (side view)
+    ctx.beginPath(); ctx.arc(X(0), Y(0), R * sc, 0, Math.PI * 2);
+    ctx.fillStyle = card; ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke();
+
+    // M arrow inside (upwards)
+    arrow(ctx, X(0), Y(-0.35 * R), X(0), Y(0.45 * R), pos, 2.5);
+    ctx.fillStyle = pos; ctx.font = '13px "IBM Plex Mono", monospace'; ctx.textAlign = 'left';
+    ctx.fillText('M', X(0) + 8, Y(0.4 * R));
+
+    // bound surface current K_b = M sinθ φ̂ drawn on the equator as a ring of arrows
+    // φ̂ is counterclockwise seen from above; in this side view we show the front half as dots/crosses
+    // equator: the bound surface current K_b = M sinθ φ̂ circulates around the sphere
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = muted; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.ellipse(X(0), Y(0), R * sc * 1.12, R * sc * 0.25 * 1.12, 0, 0, Math.PI * 2);
+    ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = muted; ctx.textAlign = 'center';
+    ctx.fillText('K_b circulates around the equator (strength ∝ sin θ)', w / 2, h - 8);
+
+    // axial field B_z(z) (μ₀ = 1): 2M/3 inside, (2/3) M R³/z³ outside on axis
+    const Bin = (2 / 3) * M;
+    const cv = $('axisB');
+    const zmax = 3 * R;
+    plot(cv, {
+      xmin: 0, xmax: zmax, ymin: 0, ymax: 1.2 * Bin,
+      curves: [{ f: (z) => (z < R ? Bin : (2 / 3) * M * Math.pow(R, 3) / Math.pow(z, 3)), color: ink }],
+      vlines: [R], markers: [{ x: R, y: Bin, color: pos }],
+      xl: 'z', yl: 'B_z'
+    });
+
+    const dip = (4 / 3) * Math.PI * R * R * R * M;
+    $('sphOut').innerHTML =
+      `interior field B = (2/3)μ₀M = ${Bin.toFixed(4)} (uniform, μ₀ = 1)<br>` +
+      `dipole moment m = (4/3)πR³M = ${dip.toFixed(4)}<br>` +
+      `on the axis outside: B_z = 2m/(4πz³) = (2/3)MR³/z³ (continuous with the interior at z = R)`;
+  }
+
+  // ---------- Sinusoidal magnetization profile ----------
+  function drawProf() {
+    const M0 = +$('pM0').value, k = +$('pk').value;
+    const Mz = (y) => M0 * Math.cos(k * y);
+    const Jx = (y) => -M0 * k * Math.sin(k * y);       // ∂M_z/∂y
+    const ymax = Math.max(1.15 * M0, 1.15 * M0 * k);
+    plot($('prof'), {
+      xmin: -1, xmax: 1, ymin: -ymax, ymax,
+      curves: [
+        { f: Mz, color: css('--pos') },
+        { f: Jx, color: css('--neg'), dash: [5, 4], lw: 2 }
+      ],
+      vlines: [-1, 1], xl: 'y', yl: 'M_z, (J_b)_x'
+    });
+    // integral of (J_b)_x over the slab = M_z(+1) − M_z(−1)
+    const N = 4000, dy = 2 / N;
+    let I = 0;
+    for (let i = 0; i < N; i++) I += Jx(-1 + (i + 0.5) * dy) * dy;
+    const diff = Mz(1) - Mz(-1);
+    $('profOut').innerHTML =
+      `∫(J_b)_x dy across the slab = ${I.toFixed(5)}<br>` +
+      `M_z(+1) − M_z(−1) = ${diff.toFixed(5)}<br>` +
+      `these agree: the net internal current is carried by the two edges, as surface bound current`;
+  }
+
+  // ---------- Wiring ----------
+  function updateAll() { drawSphere(); drawProf(); }
+  ['sM', 'sR'].forEach((id) => $(id).addEventListener('input', drawSphere));
+  ['pM0', 'pk'].forEach((id) => $(id).addEventListener('input', drawProf));
+  window.addEventListener('resize', updateAll);
+
+  // Quiz
+  document.querySelectorAll('.quiz .q').forEach((q) => {
+    q.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const ok = b.dataset.ok === '1';
+        q.querySelectorAll('button').forEach((x) => {
+          x.disabled = true;
+          if (x.dataset.ok === '1') x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        q.querySelector('.fb').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.dataset.why;
+      });
+    });
+  });
+
+  updateAll();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">MG4DSCPHY201 · Electromagnetic Theory · 4 credits · 60 hours<br>This page is maintained by: <strong>Dr. Noble P. Abraham</strong>, Mar Thoma College, Tiruvalla</div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

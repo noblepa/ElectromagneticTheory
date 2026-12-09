@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polarization · Electromagnetic Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/units.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Electromagnetic Theory</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">Syllabus</a><a href="../modules/module-1.html">Module 1</a><a href="../modules/module-2.html">Module 2</a><a href="../modules/module-3.html" aria-current="page">Module 3</a><a href="../modules/module-4.html">Module 4</a><a href="../resources.html">Resources</a></nav>
+  </div>
+</header>
+<main id="main"><noscript><p class="fig-note">The interactive explorers on this page need JavaScript. The text and figures are still available.</p></noscript>
+
+<div class="unit">
+  <p class="crumbs"><a href="module-3.html">Module 3 · Electric and Magnetic Fields in Matter</a> › Polarization</p>
+  <h1>Polarization</h1>
+  <p class="lede">Insulators have no free charges, yet they still respond to a field. Every atom and molecule shifts or aligns slightly, and the sum of those tiny dipoles is what this chapter is about.</p>
+  <div class="meta"><span>Unit 3.1.1</span><span>Griffiths §4.1</span><span><a href="../about.html#co5">CO 5</a></span></div>
+  
+  <div class="goals"><h2>Syllabus coverage</h2><p><strong>Unit 3.1.1 Dielectrics and polarization.</strong> Dielectrics, induced dipoles, alignment of polar molecules, Polarization, Field of a polarized object, bound charge.</p>
+    <h2>By the end of this lesson you should be able to</h2><ul><li>Distinguish induced from permanent dipoles and define the polarizability.</li><li>Find the torque on a dipole in a uniform field.</li><li>Define the polarization \(\vec P\) and describe how temperature affects it.</li></ul></div>
+  
+
+<section id="dielectrics">
+  <h2>4.1.1 Dielectrics</h2>
+  <p>Matter falls broadly into two classes. In a conductor, many electrons are free to roam, and the charge rearranges until the field inside vanishes. In a dielectric, every charge is bound to an atom or molecule. Those charges cannot escape, but they can move a little within their atom or molecule.</p>
+  <p>Two microscopic mechanisms do this. In one, the field stretches an atom or molecule so that its charge centres separate. In the other, the field rotates molecules that already have a permanent dipole. Either way, the outcome is the same: many little dipoles pointing roughly along the field, and the material becomes polarized.</p>
+</section>
+
+<section id="induced">
+  <figure class="sfig"><svg viewBox="0 0 640 185" role="img" aria-label="Left and centre: an electric field stretches a neutral atom, creating an induced dipole p = αE. Right: a polar molecule already carries a permanent dipole moment."><defs><marker id="ai107" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa107" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><circle cx="110" cy="95" r="40" fill="var(--accent-soft)" style="stroke:currentColor" stroke-width="1.6"/><circle cx="110" cy="95" r="4" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><text x="110" y="165" text-anchor="middle" font-size="12" fill="currentColor">no field: centred</text><line x1="260" y1="30" x2="380" y2="30" style="stroke:var(--accent)" stroke-width="2" marker-end="url(#aa107)"/><text x="320" y="22" text-anchor="middle" font-size="14" fill="currentColor">E</text><circle cx="305" cy="95" r="40" fill="var(--accent-soft)" style="stroke:currentColor" stroke-width="1.6"/><circle cx="330" cy="95" r="4" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><line x1="305" y1="95" x2="326" y2="95" style="stroke:#c2410c" stroke-width="2" marker-end="url(#aa107)"/><text x="318" y="84" text-anchor="middle" font-size="13" fill="currentColor">p</text><text x="318" y="165" text-anchor="middle" font-size="12" fill="currentColor">stretched: p = αE</text><line x1="430" y1="150" x2="430" y2="150" style="stroke:currentColor" stroke-width="1.6"/><circle cx="530" cy="105" r="11" fill="var(--accent-soft)" style="stroke:currentColor" stroke-width="1.6"/><circle cx="500" cy="78" r="7" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="560" cy="78" r="7" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><line x1="520" y1="98" x2="505" y2="84" style="stroke:currentColor" stroke-width="1.6"/><line x1="540" y1="98" x2="555" y2="84" style="stroke:currentColor" stroke-width="1.6"/><line x1="530" y1="120" x2="530" y2="52" style="stroke:var(--accent)" stroke-width="2.4" marker-end="url(#aa107)"/><text x="542" y="58" text-anchor="start" font-size="14" fill="currentColor">p</text><text x="530" y="165" text-anchor="middle" font-size="12" fill="currentColor">polar molecule: built-in p</text></svg><figcaption>Left and centre: an electric field stretches a neutral atom, creating an induced dipole p = αE. Right: a polar molecule already carries a permanent dipole moment.</figcaption></figure>
+<h2>4.1.2 Induced dipoles</h2>
+  <p>A neutral atom is not unaffected by a field. The field pushes the nucleus one way and the electron cloud the other. The displaced charges attract each other, and the two forces balance at a small separation. The atom now has a dipole moment <span>\(\vec{p}\)</span>, pointing along the field. For fields that are not too strong, the dipole is proportional to the field:</p>
+  <p>\[ \vec{p} = \alpha\vec{E} \]</p>
+  <p>The constant <span>\(\alpha\)</span> is the atomic polarizability, which depends on the detailed structure of the atom. A very strong field can pull the atom apart, but for ordinary fields the linear relation holds.</p>
+
+  <div class="example">
+    <p class="tag">Example 4.1</p>
+    <p class="question">Model an atom as a point nucleus of charge +q surrounded by a uniformly charged sphere of radius a and charge −q. Find its polarizability.</p>
+    <p>In equilibrium the nucleus has moved a distance <span>\(d\)</span> from the centre of the cloud. At that point the external field balances the field of the cloud at the nucleus. The field of a uniform sphere at distance <span>\(d\)</span> from its centre is <span>\(qd/(4\pi\epsilon_0 a^3)\)</span>, so</p>
+    <p>\[ E = \frac{1}{4\pi\epsilon_0}\frac{qd}{a^3}, \qquad p = qd = (4\pi\epsilon_0 a^3)E \]</p>
+    <p>which gives</p>
+    <p>\[ \alpha = 4\pi\epsilon_0 a^3 = 3\epsilon_0 v \]</p>
+    <p>where <span>\(v\)</span> is the atomic volume. The model is crude, but the result is within a factor of about four for many simple atoms. The explorer below lets you see the displacement and check the polarizability.</p>
+
+    <div class="panel">
+      <canvas id="atom" class="fig" style="height:240px" aria-label="Model atom with the nucleus displaced inside a uniform electron cloud"></canvas>
+      <div class="legend"><span class="pos">nucleus +q</span><span class="neg">cloud −q</span></div>
+      <div class="row"><label for="Ea">field E (ε₀ = 1)</label><input type="range" id="Ea" min="0" max="0.05" step="0.001" value="0.02"><output id="Eav" for="Ea"></output></div>
+      <div class="row"><label for="aa">radius a</label><input type="range" id="aa" min="0.3" max="1" step="0.05" value="0.8"><output id="aav" for="aa"></output></div>
+      <div id="atomOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <p class="hint">Units: q = 1 and ε₀ = 1. The displacement is drawn to scale, so a large field pushes the nucleus visibly toward the edge of the cloud.</p>
+  </div>
+
+  <h3>Molecules with direction-dependent response</h3>
+  <p>For a molecule the relation is not so simple, because it may polarize more easily along one axis than another. Carbon dioxide is a good example. Its polarizability along the molecular axis is about twice its value perpendicular to that axis. For a field at an angle to the axis, resolve the field into parallel and perpendicular parts and treat each separately. The induced dipole may then point in a different direction from the field. The general case needs a full polarizability tensor with nine components. Choosing principal axes removes the off-diagonal terms.</p>
+
+  <div class="panel">
+    <canvas id="co2" class="fig" style="height:240px" aria-label="Linear molecule with field at an angle and the induced dipole"></canvas>
+    <div class="legend"><span class="ink">field E</span><span class="pos">induced p</span></div>
+    <div class="row"><label for="th2">angle to axis</label><input type="range" id="th2" min="0" max="180" step="1" value="35"><output id="th2v" for="th2"></output></div>
+    <div id="co2Out" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">Values are for CO₂: α∥ = 4.5 × 10⁻⁴⁰ and α⊥ = 2 × 10⁻⁴⁰ (in SI units). The dipole vector is p = α∥E cos θ along the axis plus α⊥E sin θ perpendicular to it.</p>
+</section>
+
+<section id="polar">
+  <h2>4.1.3 Alignment of polar molecules</h2>
+  <p>Some molecules have a permanent dipole. Water is the familiar example. Its bent geometry leaves a negative charge at the oxygen vertex and a positive charge on the opposite side. In a uniform field the forces on the two ends cancel, so there is no net force, but there is a torque:</p>
+  <p>\[ \vec{N} = \vec{p}\times\vec{E} \]</p>
+  <p>The torque turns the dipole until it lines up with the field. A freely rotating polar molecule swings around and comes to rest pointing along <span>\(\vec{E}\)</span>. The explorer below shows this. Set the starting angle and let the molecule relax toward alignment.</p>
+
+  <div class="panel">
+    <canvas id="tq" class="fig" style="height:240px" aria-label="Permanent dipole rotating toward alignment with the field"></canvas>
+    <div class="legend"><span class="ink">field E</span><span class="pos">dipole p (+ end)</span></div>
+    <div class="row"><label for="phi0">start angle φ₀</label><input type="range" id="phi0" min="0" max="180" step="1" value="120"><output id="phi0v" for="phi0"></output></div>
+    <div class="btns">
+      <button class="btn" id="relax">relax</button>
+      <button class="btn" id="resetT">reset</button>
+    </div>
+    <div id="tqOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">Here p = E = 1. The torque is pE sin φ, which pushes φ back toward zero. The motion shown is overdamped, so the dipole settles without oscillating.</p>
+
+  <p>If the field is nonuniform, the forces on the two ends no longer cancel, and the dipole also feels a net force. For a point dipole that force is</p>
+  <p>\[ \vec{F} = (\vec{p}\cdot\nabla)\vec{E} \]</p>
+  <p>In most dielectrics the field changes over distances far larger than a molecule, so this force is usually negligible. The torque is the main effect.</p>
+</section>
+
+<section id="polarization">
+  <h2>4.1.4 Polarization</h2>
+  <p>Both mechanisms give the same result: many little dipoles pointing along the field. Induced dipoles point along the field by construction. Polar molecules are pushed into alignment by the torque, but random thermal motion opposes this, so alignment is never complete, and it disappears almost at once when the field is removed.</p>
+  <p>The useful measure is the dipole moment per unit volume, called the polarization:</p>
+  <p>\[ \vec{P} = \text{dipole moment per unit volume} \]</p>
+  <p>For induced dipoles, <span>\(\vec{P} = N\alpha\vec{E}\)</span>, where <span>\(N\)</span> is the number of molecules per unit volume. For polar molecules the answer depends on temperature. Statistical mechanics gives the average alignment as the Langevin function of the ratio <span>\(x = pE/k_BT\)</span>, which is the quantity the explorer below uses.</p>
+
+  <div class="panel">
+    <canvas id="lang" class="fig" style="height:260px" aria-label="Randomly oriented dipoles partly aligned by a field"></canvas>
+    <div class="legend"><span class="ink">field E points right</span><span class="pos">dipoles</span></div>
+    <div class="row"><label for="xl">pE / k_BT</label><input type="range" id="xl" min="0" max="6" step="0.1" value="2"><output id="xlv" for="xl"></output></div>
+    <div id="langOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">Each arrow is a dipole whose orientation is drawn from the Boltzmann distribution. Increase the field strength or lower the temperature and the arrows swing toward the field.</p>
+
+  <details>
+    <summary>Where the Langevin function comes from</summary>
+    <p>The average of cos θ over orientations weighted by the Boltzmann factor <span>\(e^{x\cos\theta}\)</span> is</p>
+    <p>\[ \langle\cos\theta\rangle = \coth x - \frac{1}{x} \equiv L(x) \]</p>
+    <p>For small <span>\(x\)</span>, <span>\(L(x) \approx x/3\)</span>, which gives <span>\(P \approx Np^2E/3k_BT\)</span>, linear in the field and inversely proportional to temperature. For large <span>\(x\)</span>, <span>\(L\)</span> approaches 1 and the dipoles are almost fully aligned. The explorer’s readout compares the sampled average with this formula.</p>
+  </details>
+</section>
+
+<section id="check">
+  <h2>Check yourself</h2>
+  <div class="quiz">
+    <div class="q" data-why="A uniform field exerts equal and opposite forces on the two ends of a dipole, so the net force is zero. Only the torque remains.">
+      <p class="stem">A permanent dipole sits in a uniform electric field. What does it experience?</p>
+      <button data-ok="0">A net force and no torque.</button>
+      <button data-ok="1">A torque but no net force.</button>
+      <button data-ok="0">Both a net force and a torque.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="The induced dipole is p = αE, so it has the same direction as the field for an isotropic atom. For an anisotropic molecule it can point elsewhere.">
+      <p class="stem">For a spherically symmetric atom in a weak field, the induced dipole</p>
+      <button data-ok="0">is perpendicular to the field.</button>
+      <button data-ok="1">points along the field.</button>
+      <button data-ok="0">points opposite to the field.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="Thermal motion randomises the orientations, so the polarization grows with field and falls with temperature, through the ratio pE/kT.">
+      <p class="stem">Raising the temperature of a gas of polar molecules in a fixed field</p>
+      <button data-ok="0">increases the polarization.</button>
+      <button data-ok="1">decreases the polarization.</button>
+      <button data-ok="0">leaves the polarization unchanged.</button>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>Keep in mind</h2>
+  <ul class="takeaways">
+    <li>Dielectric charges are bound. The response comes from displacement of charge within atoms and molecules, and from rotation of permanent dipoles.</li>
+    <li>Induced dipoles obey p = αE for weak fields. For anisotropic molecules, α is a tensor, so p need not be parallel to E.</li>
+    <li>A dipole in a uniform field feels a torque p × E, but no net force.</li>
+    <li>Polarization P is the dipole moment per unit volume. Thermal motion limits alignment, so for polar molecules P depends on pE/k_BT.</li>
+  </ul>
+</section>
+
+
+  <section id="practice" class="practice">
+    <h2>Exam practice</h2>
+    <p>Questions in the style of the end semester paper: 3 marks for short answers, 5 marks for short essays. Try each before opening the answer.</p>
+    <div class="q"><p class="mark">3 marks</p><p>Distinguish induced dipoles from permanent dipoles in a dielectric, and define the atomic polarizability.</p><details><summary>Show answer</summary><p>In an atom with no permanent moment, the field displaces the nucleus and the electron cloud in opposite directions and induces a dipole \(\vec p=\alpha\vec E\), where \(\alpha\) is the atomic polarizability. A polar molecule has a permanent dipole, and the field exerts a torque that tends to align it. Thermal motion opposes the alignment.</p></details></div><div class="q"><p class="mark">3 marks</p><p>Write the torque and the force on an electric dipole in an electric field.</p><details><summary>Show answer</summary><p>Torque \(\vec N=\vec p\times\vec E\), which turns \(\vec p\) toward \(\vec E\). In a uniform field the net force is zero. In a nonuniform field the net force is \(\vec F=(\vec p\cdot\nabla)\vec E\).</p></details></div><div class="q"><p class="mark">5 marks</p><p>Model an atom as a point nucleus \(+q\) surrounded by a uniformly charged sphere of radius \(a\) and total charge \(-q\). Find its polarizability.</p><details><summary>Show answer</summary><p>In equilibrium the nucleus is displaced by \(d\) from the centre of the cloud. The field of the uniform cloud at distance \(d\) from its centre is \(\dfrac{1}{4\pi\epsilon_0}\dfrac{qd}{a^3}\), and this balances the applied field: \[E=\frac{1}{4\pi\epsilon_0}\frac{qd}{a^3}.\] The dipole moment is \(p=qd=(4\pi\epsilon_0a^3)E\), so \(\alpha=4\pi\epsilon_0a^3=3\epsilon_0v\), where \(v\) is the atomic volume.</p></details></div>
+  </section>
+  <footer class="source">Adapted from Griffiths, <em>Introduction to Electrodynamics</em> (4th ed.), §4.1, and the chapter notes at <a href="https://peppyhare.github.io/r/notes/griffiths/ch4-1/">peppyhare.github.io</a>.</footer>
+  <nav class="pager" aria-label="Lesson navigation"><a href="module-3.html">Module 3 overview</a><a href="g-4-2.html">Next: The Field of a Polarized Object</a></nav>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+  function fit(c) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h, ctx };
+  }
+
+  function arrow(ctx, x1, y1, x2, y2, color, lw) {
+    ctx.save();
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    const hl = 7 + lw;
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(a - 0.4), y2 - hl * Math.sin(a - 0.4));
+    ctx.lineTo(x2 - hl * Math.cos(a + 0.4), y2 - hl * Math.sin(a + 0.4));
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  // Slider readouts
+  const outs = { Ea: 'Eav', aa: 'aav', th2: 'th2v', phi0: 'phi0v', xl: 'xlv' };
+  Object.keys(outs).forEach((id) => {
+    const out = () => { $(outs[id]).textContent = $(id).value; };
+    $(id).addEventListener('input', out);
+    out();
+  });
+
+  // ---------- 4.1.2: model atom ----------
+  function drawAtom() {
+    const E = +$('Ea').value, a = +$('aa').value;
+    const { w, h, ctx } = fit($('atom'));
+    const cx = w / 2, cy = h / 2;
+    const Rpx = 0.42 * Math.min(w, h) * a;               // display radius of the cloud
+    const ink = css('--ink'), pos = css('--pos'), neg = css('--neg'), paper = css('--paper');
+
+    ctx.clearRect(0, 0, w, h);
+    // electron cloud (uniform, −q)
+    ctx.beginPath(); ctx.arc(cx, cy, Rpx, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(45,95,139,0.18)'; ctx.fill();
+    ctx.strokeStyle = neg; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = neg; ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'center'; ctx.fillText('cloud −q', cx, cy + Rpx + 16);
+
+    // displacement d = 4π a³ E / q, so d/a = 4π a² E
+    const ratio = 4 * Math.PI * a * a * E;              // d / a
+    const dpx = Math.min(ratio, 1.0) * Rpx;             // clamp for drawing
+    const nx = cx + dpx;
+
+    // applied field arrow from the left
+    arrow(ctx, cx - Rpx - 60, cy, cx - Rpx - 12, cy, ink, 2);
+    ctx.fillStyle = ink; ctx.fillText('E', cx - Rpx - 36, cy - 10);
+
+    // dipole p from cloud centre to nucleus
+    if (dpx > 2) arrow(ctx, cx, cy, nx, cy, pos, 2);
+    // nucleus
+    ctx.beginPath(); ctx.arc(nx, cy, 7, 0, Math.PI * 2);
+    ctx.fillStyle = pos; ctx.fill();
+    ctx.fillStyle = paper; ctx.font = '600 11px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('+', nx, cy);
+    ctx.textBaseline = 'alphabetic';
+
+    const d = ratio * a;
+    const p = d;                                         // q = 1
+    const alpha = E > 0 ? p / E : 4 * Math.PI * a * a * a;
+    const v = (4 / 3) * Math.PI * a * a * a;
+    let note = '';
+    if (ratio > 1) note = '<br><span style="color:var(--pos)">d &gt; a: the nucleus would leave the cloud, so the linear model fails.</span>';
+    $('atomOut').innerHTML =
+      `d = 4πa³E / q = ${d.toFixed(4)}  (d/a = ${ratio.toFixed(3)})<br>` +
+      `p = qd = ${p.toExponential(3)}<br>` +
+      `α = p/E = ${alpha.toFixed(4)} &nbsp; vs 4πa³ = ${(4 * Math.PI * a * a * a).toFixed(4)}<br>` +
+      `check 3ε₀v = ${(3 * v).toFixed(4)}` + note;
+  }
+
+  // ---------- 4.1.2: CO2 molecule ----------
+  function drawCO2() {
+    const th = (+$('th2').value) * Math.PI / 180;
+    const aPar = 4.5, aPerp = 2.0;                       // units of 10⁻⁴⁰
+    const { w, h, ctx } = fit($('co2'));
+    const cx = w / 2, cy = h / 2;
+    const ink = css('--ink'), pos = css('--pos'), muted = css('--muted'), paper = css('--paper');
+
+    ctx.clearRect(0, 0, w, h);
+    // molecular axis (horizontal)
+    ctx.strokeStyle = muted; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(cx - 110, cy); ctx.lineTo(cx + 110, cy); ctx.stroke();
+    ctx.setLineDash([]);
+    // O–C–O
+    for (const [x, r, fill] of [[-42, 9, ink], [0, 7, muted], [42, 9, ink]]) {
+      ctx.beginPath(); ctx.arc(cx + x, cy, r, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill();
+    }
+
+    // field E (unit length) at angle θ from the axis
+    const Ex = Math.cos(th), Ey = Math.sin(th);
+    const L = 90;
+    arrow(ctx, cx, cy, cx + L * Ex, cy - L * Ey, ink, 2);
+
+    // induced p = (α∥ cos θ, α⊥ sin θ) in molecule frame
+    const px = aPar * Ex, py = aPerp * Ey;
+    const pmag = Math.hypot(px, py);
+    const scale = L / aPar;
+    arrow(ctx, cx, cy, cx + px * scale, cy - py * scale, pos, 3);
+
+    const dot = Ex * px + Ey * py;
+    const angP = Math.acos(Math.max(-1, Math.min(1, dot / (pmag * 1)))) * 180 / Math.PI;
+    $('co2Out').innerHTML =
+      `E at θ = ${(th * 180 / Math.PI).toFixed(0)}° from the axis<br>` +
+      `p = (${px.toFixed(2)}, ${py.toFixed(2)}) × 10⁻⁴⁰ (axis, perpendicular)<br>` +
+      `|p| = ${pmag.toFixed(3)} × 10⁻⁴⁰<br>` +
+      `angle between p and E = ${angP.toFixed(1)}°` +
+      (Math.abs(angP) > 0.5 ? ' &nbsp;(not parallel: the response is anisotropic)' : ' &nbsp;(parallel)');
+  }
+
+  // ---------- 4.1.3: relaxation of a dipole ----------
+  let phi = null, animId = null;
+  function drawTorque() {
+    if (phi === null) phi = (+$('phi0').value) * Math.PI / 180;
+    const { w, h, ctx } = fit($('tq'));
+    const cx = w * 0.5, cy = h * 0.55;
+    const ink = css('--ink'), pos = css('--pos'), neg = css('--neg'), paper = css('--paper');
+
+    ctx.clearRect(0, 0, w, h);
+    const L = Math.min(w, h) * 0.36;
+    arrow(ctx, cx - L, cy, cx + L, cy, ink, 2);                // field along +x
+    ctx.fillStyle = ink; ctx.font = '13px "IBM Plex Mono", monospace'; ctx.textAlign = 'left';
+    ctx.fillText('E', cx + L + 6, cy + 4);
+
+    // dipole: negative end at centre, positive end at tip (angle φ from E)
+    const tx = cx + L * 0.55 * Math.cos(phi), ty = cy - L * 0.55 * Math.sin(phi);
+    const bx = cx - L * 0.55 * Math.cos(phi), by = cy + L * 0.55 * Math.sin(phi);
+    ctx.strokeStyle = ink; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(tx, ty); ctx.stroke();
+    ctx.beginPath(); ctx.arc(tx, ty, 9, 0, Math.PI * 2); ctx.fillStyle = pos; ctx.fill();
+    ctx.beginPath(); ctx.arc(bx, by, 9, 0, Math.PI * 2); ctx.fillStyle = neg; ctx.fill();
+    ctx.fillStyle = paper; ctx.font = '600 13px "IBM Plex Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('+', tx, ty); ctx.fillText('−', bx, by); ctx.textBaseline = 'alphabetic';
+
+    const tau = Math.sin(phi);                             // N = pE sin φ with p = E = 1
+    $('tqOut').innerHTML =
+      `φ = ${(phi * 180 / Math.PI).toFixed(1)}° &nbsp; torque N = pE sin φ = ${tau.toFixed(3)}<br>` +
+      (Math.abs(phi) < 0.01 || Math.abs(phi - Math.PI) < 0.01 ? 'aligned' : 'the torque is turning the dipole toward alignment');
+  }
+
+  function stepRelax() {
+    // overdamped motion: dφ/dt = −k sin φ, integrated with a fixed time step
+    const k = 4, dt = 1 / 60;
+    phi += -k * Math.sin(phi) * dt;
+    drawTorque();
+    if (Math.abs(Math.sin(phi)) > 1e-4 && Math.abs(phi) > 1e-3 && Math.abs(phi - Math.PI) > 1e-3) {
+      animId = requestAnimationFrame(stepRelax);
+    } else {
+      animId = null;
+    }
+  }
+
+  $('relax').addEventListener('click', () => {
+    if (animId) cancelAnimationFrame(animId);
+    if (phi === null) phi = (+$('phi0').value) * Math.PI / 180;
+    // step off an unstable equilibrium at φ = π so the relaxation has a direction
+    if (Math.abs(phi - Math.PI) < 1e-3) phi = Math.PI - 0.01;
+    animId = requestAnimationFrame(stepRelax);
+  });
+  $('resetT').addEventListener('click', () => {
+    if (animId) cancelAnimationFrame(animId);
+    animId = null;
+    phi = (+$('phi0').value) * Math.PI / 180;
+    drawTorque();
+  });
+  $('phi0').addEventListener('input', () => {
+    if (animId) cancelAnimationFrame(animId);
+    animId = null;
+    phi = (+$('phi0').value) * Math.PI / 180;
+    drawTorque();
+  });
+
+  // ---------- 4.1.4: Langevin sample ----------
+  function langevin(x) {
+    if (Math.abs(x) < 1e-6) return 0;
+    return 1 / Math.tanh(x) - 1 / x;
+  }
+
+  function drawLangevin() {
+    const x = +$('xl').value;
+    const { w, h, ctx } = fit($('lang'));
+    const ink = css('--ink'), pos = css('--pos');
+    ctx.clearRect(0, 0, w, h);
+
+    // deterministic pseudo-random numbers so the picture is stable
+    let seed = 12345;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+
+    const cols = 14, rows = 9;
+    const cw = w / cols, ch = h / rows;
+    const len = Math.min(cw, ch) * 0.42;
+    let sumCos = 0;
+    const M = cols * rows;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        // sample u = cos θ with density ∝ exp(x u) on [−1, 1] by rejection
+        let u, accept;
+        do {
+          u = 2 * rnd() - 1;
+          accept = rnd() < Math.exp(x * (u - 1));
+        } while (!accept);
+        sumCos += u;
+        const theta = Math.acos(u);
+        const sign = rnd() < 0.5 ? 1 : -1;
+        const ang = sign * theta;
+        const px = c * cw + cw / 2, py = r * ch + ch / 2;
+        arrow(ctx, px - Math.cos(ang) * len / 2, py + Math.sin(ang) * len / 2,
+              px + Math.cos(ang) * len / 2, py - Math.sin(ang) * len / 2, pos, 1.6);
+      }
+    }
+    const sampled = sumCos / M;
+    const exact = langevin(x);
+    // field direction arrow
+    arrow(ctx, 8, h - 8, 48, h - 8, ink, 2);
+    ctx.fillStyle = ink; ctx.font = '12px "IBM Plex Mono", monospace'; ctx.textAlign = 'left';
+    ctx.fillText('E', 54, h - 4);
+
+    $('langOut').innerHTML =
+      `x = pE/k_BT = ${x.toFixed(2)}<br>` +
+      `sampled ⟨cos θ⟩ = ${sampled.toFixed(3)} &nbsp; (${M} dipoles)<br>` +
+      `Langevin L(x) = coth x − 1/x = ${exact.toFixed(3)}<br>` +
+      `polarization P = N p L(x) grows with the field and falls with temperature`;
+  }
+
+  $('xl').addEventListener('input', drawLangevin);
+
+  // ---------- Wiring ----------
+  function updateAll() {
+    drawAtom();
+    drawCO2();
+    drawTorque();
+    drawLangevin();
+  }
+  ['Ea', 'aa', 'th2'].forEach((id) => $(id).addEventListener('input', () => { drawAtom(); drawCO2(); }));
+  window.addEventListener('resize', updateAll);
+
+  // Quiz
+  document.querySelectorAll('.quiz .q').forEach((q) => {
+    q.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const ok = b.dataset.ok === '1';
+        q.querySelectorAll('button').forEach((x) => {
+          x.disabled = true;
+          if (x.dataset.ok === '1') x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        q.querySelector('.fb').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.dataset.why;
+      });
+    });
+  });
+
+  updateAll();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">MG4DSCPHY201 · Electromagnetic Theory · 4 credits · 60 hours<br>This page is maintained by: <strong>Dr. Noble P. Abraham</strong>, Mar Thoma College, Tiruvalla</div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

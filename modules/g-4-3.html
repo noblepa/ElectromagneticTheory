@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Electric Displacement · Electromagnetic Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/units.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Electromagnetic Theory</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">Syllabus</a><a href="../modules/module-1.html">Module 1</a><a href="../modules/module-2.html">Module 2</a><a href="../modules/module-3.html" aria-current="page">Module 3</a><a href="../modules/module-4.html">Module 4</a><a href="../resources.html">Resources</a></nav>
+  </div>
+</header>
+<main id="main"><noscript><p class="fig-note">The interactive explorers on this page need JavaScript. The text and figures are still available.</p></noscript>
+
+<div class="unit">
+  <p class="crumbs"><a href="module-3.html">Module 3 · Electric and Magnetic Fields in Matter</a> › The Electric Displacement</p>
+  <h1>The Electric Displacement</h1>
+  <p class="lede">Bound charge follows the polarization, and that makes the total charge awkward to work with. The electric displacement D separates the two, so that Gauss’s law can be applied using only the charges we control.</p>
+  <div class="meta"><span>Unit 3.1.2</span><span>Griffiths §4.3</span><span><a href="../about.html#co5">CO 5</a></span></div>
+  
+  <div class="goals"><h2>Syllabus coverage</h2><p><strong>Unit 3.1.2 Electric displacement and linear dielectrics.</strong> Electric displacement, Gauss’s law in the presence of dielectrics, Linear dielectrics, Susceptibility, Permittivity, Dielectric constant.</p>
+    <h2>By the end of this lesson you should be able to</h2><ul><li>Define \(\vec D\) and state Gauss’s law for free charge.</li><li>Find \(\vec D\) in symmetric problems.</li><li>Explain why \(\vec D\) is not fixed by the free charge alone and state its boundary conditions.</li></ul></div>
+  
+
+<section id="gauss">
+  <h2>4.3.1 Gauss’s law in the presence of dielectrics</h2>
+  <p>Polarization produces bound charge, <span>\(\rho_b = -\nabla\cdot\vec{P}\)</span> inside the material and <span>\(\sigma_b = \vec{P}\cdot\hat{n}\)</span> on its surface. Everything else is free charge <span>\(\rho_f\)</span>: electrons on a conductor, ions in the material, and so on. The total charge density is</p>
+  <p>\[ \rho = \rho_b + \rho_f \]</p>
+  <p>so Gauss’s law reads <span>\(\epsilon_0\nabla\cdot\vec{E} = -\nabla\cdot\vec{P} + \rho_f\)</span>, with <span>\(\vec{E}\)</span> now the total field. Combining the two divergence terms gives a new vector field:</p>
+  <p>\[ \vec{D} \equiv \epsilon_0\vec{E} + \vec{P}, \qquad \nabla\cdot\vec{D} = \rho_f \]</p>
+  <p>In integral form, <span>\(\oint \vec{D}\cdot d\vec{a} = Q_{f,\text{enc}}\)</span>. This is the useful version. It refers only to free charge, which is what we control. Bound charge comes along automatically, because placing free charge induces a polarization, which in turn produces bound charge. In a typical problem we know <span>\(\rho_f\)</span> but not <span>\(\rho_b\)</span> at the outset, and the integral form lets us begin with what we know. Whenever the symmetry is right, <span>\(\vec{D}\)</span> follows from Gauss’s law directly.</p>
+
+  <div class="example">
+    <p class="tag">Example 4.4</p>
+    <p class="question">A long straight wire with uniform line charge λ is surrounded by rubber insulation out to radius a. Find the electric displacement.</p>
+    <p>A cylindrical Gaussian surface of radius s and length L encloses free charge λL. Applying the integral form gives <span>\(D\cdot 2\pi sL = \lambda L\)</span>, so</p>
+    <p>\[ \vec{D} = \frac{\lambda}{2\pi s}\,\hat{s} \]</p>
+    <p>This holds both inside and outside the insulation. Outside it, <span>\(\vec{P} = 0\)</span>, so <span>\(\vec{E} = \vec{D}/\epsilon_0 = \lambda/(2\pi\epsilon_0 s)\,\hat{s}\)</span>. Inside the rubber the field cannot be determined from D alone, because we do not yet know <span>\(\vec{P}\)</span>. The explorer below plots D everywhere and E wherever it is known.</p>
+
+    <div class="panel">
+      <canvas id="wire" class="fig" style="height:auto;aspect-ratio:1;max-height:260px" aria-label="Cross-section of a wire with insulation"></canvas>
+      <div class="legend"><span class="pos">wire (free charge λ)</span><span class="ink">insulation out to a</span></div>
+      <div class="row"><label for="wl">line charge λ</label><input type="range" id="wl" min="0.5" max="3" step="0.1" value="1"><output id="wlv" for="wl"></output></div>
+      <div class="row"><label for="wa">insulation radius a</label><input type="range" id="wa" min="0.3" max="1.5" step="0.05" value="0.8"><output id="wav" for="wa"></output></div>
+      <canvas id="Dplot" class="fig" style="margin-top:12px;height:170px" aria-label="Electric displacement against radius"></canvas>
+      <div class="legend"><span class="ink">D(s) = λ/2πs (everywhere)</span></div>
+      <canvas id="Eplot" class="fig" style="margin-top:12px;height:170px" aria-label="Electric field against radius, known only outside the insulation"></canvas>
+      <div class="legend"><span class="ink">E(s) = λ/2πε₀s (only for s &gt; a)</span></div>
+      <div id="wireOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <p class="hint">Units: ε₀ = 1. Inside the insulation the E-plot is left blank, because the polarization there is unknown.</p>
+  </div>
+</section>
+
+<section id="parallel">
+  <figure class="sfig"><svg viewBox="0 0 640 275" role="img" aria-label="A dielectric slab (εr = 2) in a capacitor. D is set by the free charge and passes through unchanged; E is reduced inside the slab because bound charge ends half of its lines."><defs><marker id="ai7" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa7" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><rect x="60" y="105" width="200" height="60" style="fill:var(--accent-soft)" stroke="none"/><line x1="50" y1="40" x2="270" y2="40" style="stroke:currentColor" stroke-width="3.5"/><line x1="50" y1="240" x2="270" y2="240" style="stroke:currentColor" stroke-width="3.5"/><text x="42" y="45" text-anchor="end" font-size="16" fill="currentColor">+</text><text x="42" y="245" text-anchor="end" font-size="16" fill="currentColor">−</text><text x="160" y="22" text-anchor="middle" font-size="15" fill="currentColor">D lines</text><text x="264" y="140" text-anchor="start" font-size="12" fill="currentColor">ε<tspan baseline-shift="sub" font-size="9">r</tspan> = 2</text><line x1="100" y1="40" x2="100" y2="236" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa7)"/><line x1="124" y1="40" x2="124" y2="236" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa7)"/><line x1="148" y1="40" x2="148" y2="236" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa7)"/><line x1="172" y1="40" x2="172" y2="236" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa7)"/><line x1="196" y1="40" x2="196" y2="236" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa7)"/><line x1="220" y1="40" x2="220" y2="236" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa7)"/><rect x="380" y="105" width="200" height="60" style="fill:var(--accent-soft)" stroke="none"/><line x1="370" y1="40" x2="590" y2="40" style="stroke:currentColor" stroke-width="3.5"/><line x1="370" y1="240" x2="590" y2="240" style="stroke:currentColor" stroke-width="3.5"/><text x="362" y="45" text-anchor="end" font-size="16" fill="currentColor">+</text><text x="362" y="245" text-anchor="end" font-size="16" fill="currentColor">−</text><text x="480" y="22" text-anchor="middle" font-size="15" fill="currentColor">E lines</text><text x="584" y="140" text-anchor="start" font-size="12" fill="currentColor">ε<tspan baseline-shift="sub" font-size="9">r</tspan> = 2</text><line x1="420" y1="40" x2="420" y2="236" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa7)"/><line x1="444" y1="40" x2="444" y2="105" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa7)"/><line x1="444" y1="165" x2="444" y2="236" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa7)"/><line x1="468" y1="40" x2="468" y2="236" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa7)"/><line x1="492" y1="40" x2="492" y2="105" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa7)"/><line x1="492" y1="165" x2="492" y2="236" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa7)"/><line x1="516" y1="40" x2="516" y2="236" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa7)"/><line x1="540" y1="40" x2="540" y2="105" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa7)"/><line x1="540" y1="165" x2="540" y2="236" style="stroke:var(--accent)" stroke-width="1.6" marker-end="url(#aa7)"/><text x="444" y="118" text-anchor="middle" font-size="13" fill="currentColor">−</text><text x="444" y="160" text-anchor="middle" font-size="13" fill="currentColor">+</text><text x="492" y="118" text-anchor="middle" font-size="13" fill="currentColor">−</text><text x="492" y="160" text-anchor="middle" font-size="13" fill="currentColor">+</text><text x="540" y="118" text-anchor="middle" font-size="13" fill="currentColor">−</text><text x="540" y="160" text-anchor="middle" font-size="13" fill="currentColor">+</text><text x="160" y="262" text-anchor="middle" font-size="12" fill="currentColor">start and end on free charge only</text><text x="480" y="262" text-anchor="middle" font-size="12" fill="currentColor">also end on bound charge in the slab</text></svg><figcaption>A dielectric slab (εr = 2) in a capacitor. D is set by the free charge and passes through unchanged; E is reduced inside the slab because bound charge ends half of its lines.</figcaption></figure>
+<h2>4.3.2 A deceptive parallel</h2>
+  <p>The divergence of D looks exactly like Gauss’s law for E, with the free charge replacing the total charge. That invites a shortcut: forget the bound charge, compute the field of the free charge as usual, and call the result D. The shortcut is wrong. There is no Coulomb’s law for D, because a divergence alone does not determine a vector field. The curl of D also matters, and in general it is not zero:</p>
+  <p>\[ \nabla\times\vec{D} = \nabla\times\vec{P} \]</p>
+  <p>The clearest example is a uniformly polarized sphere. It has no free charge at all, so the shortcut says <span>\(\vec{D} = 0\)</span> everywhere. Then <span>\(\vec{E} = -\vec{P}/\epsilon_0\)</span> inside and zero outside. That is wrong. From Section 4.2 we know the true field is <span>\(-\vec{P}/3\epsilon_0\)</span> inside, with a dipole field outside. The plot below compares the two along the axis.</p>
+
+  <div class="panel">
+    <canvas id="naive" class="fig" style="height:220px" aria-label="Naive and true field of a polarized sphere along its axis"></canvas>
+    <div class="legend"><span class="ink">true E_z (from §4.2)</span><span class="neg">naive: E from D = 0</span></div>
+    <div class="row"><label for="nP">polarization P</label><input type="range" id="nP" min="0.2" max="2" step="0.1" value="1"><output id="nPv" for="nP"></output></div>
+    <div id="naiveOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">Radius R = 1 and ε₀ = 1. The naive field is the same inside and outside the sphere’s surface region. It cannot match the true field, because it ignores the curl of P.</p>
+
+  <p>The lesson is practical. Whenever the symmetry is spherical, cylindrical or planar, Gauss’s law gives D directly, and the curl problem never arises. In any other geometry, D is not determined by the free charge alone, and you must find some other route.</p>
+</section>
+
+<section id="bc">
+  <h2>4.3.3 Boundary conditions</h2>
+  <p>The boundary conditions from Section 2.3 can be rewritten in terms of D. Gauss’s law gives the jump in the normal component of D across an interface in terms of the free surface charge:</p>
+  <p>\[ D^{\perp}_{\text{above}} - D^{\perp}_{\text{below}} = \sigma_f \]</p>
+  <p>The curl relation gives the jump in the parallel component, which is set by the polarization:</p>
+  <p>\[ \vec{D}^{\parallel}_{\text{above}} - \vec{D}^{\parallel}_{\text{below}} = \vec{P}^{\parallel}_{\text{above}} - \vec{P}^{\parallel}_{\text{below}} \]</p>
+  <p>In terms of E, the normal jump includes the bound surface charge, and the tangential component is still continuous:</p>
+  <p>\[ E^{\perp}_{\text{above}} - E^{\perp}_{\text{below}} = \frac{\sigma_f + \sigma_b}{\epsilon_0}, \qquad \vec{E}^{\parallel}_{\text{above}} = \vec{E}^{\parallel}_{\text{below}} \]</p>
+  <p>Working with D is often simpler, because only the free charge enters its normal jump. The explorer below sets up a flat interface with a free surface charge and polarization on the lower side, and shows that the two routes to the jump in E agree.</p>
+
+  <div class="panel">
+    <canvas id="iface" class="fig" style="height:240px" aria-label="Interface between two media with polarization and displacement arrows"></canvas>
+    <div class="legend"><span class="pos">P (normal part)</span><span class="ink">D (normal part)</span></div>
+    <div class="row"><label for="bf">free charge σ_f</label><input type="range" id="bf" min="-1" max="1" step="0.1" value="0.5"><output id="bfv" for="bf"></output></div>
+    <div class="row"><label for="bDl">D below (normal)</label><input type="range" id="bDl" min="-1" max="2" step="0.1" value="0.8"><output id="bDlv" for="bDl"></output></div>
+    <div class="row"><label for="bPl">P below (normal)</label><input type="range" id="bPl" min="0" max="1.5" step="0.1" value="0.6"><output id="bPlv" for="bPl"></output></div>
+    <div class="row"><label for="bPa">P above (normal)</label><input type="range" id="bPa" min="0" max="1" step="0.1" value="0"><output id="bPav" for="bPa"></output></div>
+    <div id="ifaceOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">Here “below” and “above” are the two sides of the interface, the normal pointing upward. The bound surface charge is σ_b = P_below − P_above on the normal component. Units: ε₀ = 1.</p>
+</section>
+
+<section id="check">
+  <h2>Check yourself</h2>
+  <div class="quiz">
+    <div class="q" data-why="D is defined so that its divergence depends only on free charge, ∇·D = ρ_f. Bound charge is absorbed into the polarization term.">
+      <p class="stem">The divergence of the electric displacement depends on</p>
+      <button data-ok="0">the total charge, free plus bound.</button>
+      <button data-ok="1">only the free charge density ρ_f.</button>
+      <button data-ok="0">only the bound charge density ρ_b.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="The divergence of D fixes only its normal jump. Its curl is ∇×P, which is generally not zero, so D has no Coulomb-style integral in terms of ρ_f.">
+      <p class="stem">Why is there no Coulomb’s law for D in terms of the free charge alone?</p>
+      <button data-ok="0">Because D is always zero in a dielectric.</button>
+      <button data-ok="1">Because a divergence does not fix a vector field, and ∇×D = ∇×P need not vanish.</button>
+      <button data-ok="0">Because free charge produces no field inside matter.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="Gauss’s law applied to a thin pillbox gives the jump in the normal D, which depends only on free surface charge.">
+      <p class="stem">Across an interface with free surface charge σ_f, the jump in the normal component of D is</p>
+      <button data-ok="0">equal to σ_b.</button>
+      <button data-ok="1">equal to σ_f.</button>
+      <button data-ok="0">zero, because D is always continuous.</button>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>Keep in mind</h2>
+  <ul class="takeaways">
+    <li>D = ε₀E + P satisfies ∇·D = ρ_f and ∮D·da = Q_f,enc. It depends only on free charge.</li>
+    <li>With enough symmetry, D follows directly from Gauss’s law, as in the wire example, where D = λ/2πs.</li>
+    <li>D is not determined by free charge alone in general. Its curl equals ∇×P, so the shortcut of computing a free-charge field and calling it D fails.</li>
+    <li>Across an interface, the normal jump in D equals the free surface charge, and the parallel jump equals the jump in the parallel polarization.</li>
+  </ul>
+</section>
+
+
+  <section id="practice" class="practice">
+    <h2>Exam practice</h2>
+    <p>Questions in the style of the end semester paper: 3 marks for short answers, 5 marks for short essays. Try each before opening the answer.</p>
+    <div class="q"><p class="mark">3 marks</p><p>Define the electric displacement and state Gauss’s law for dielectrics in differential and integral form.</p><details><summary>Show answer</summary><p>\(\vec D\equiv\epsilon_0\vec E+\vec P\). Then \(\nabla\cdot\vec D=\rho_f\) and \(\oint\vec D\cdot d\vec a=Q_{f,\text{enc}}\), where only the free charge appears.</p></details></div><div class="q"><p class="mark">3 marks</p><p>State the boundary conditions satisfied by \(\vec D\) at an interface.</p><details><summary>Show answer</summary><p>Normal component: \(D^\perp_{\text{above}}-D^\perp_{\text{below}}=\sigma_f\). Parallel component: \(\vec D^\parallel_{\text{above}}-\vec D^\parallel_{\text{below}}=\vec P^\parallel_{\text{above}}-\vec P^\parallel_{\text{below}}\).</p></details></div><div class="q"><p class="mark">5 marks</p><p>Explain why \(\vec D\) cannot in general be found from the free charge alone as if it were a Coulomb field. Use a uniformly polarized sphere as an example.</p><details><summary>Show answer</summary><p>\(\nabla\cdot\vec D=\rho_f\) fixes only the divergence. The curl is \(\nabla\times\vec D=\nabla\times\vec P\), which is generally not zero, so there is no Coulomb law for \(\vec D\).</p><p>A uniformly polarized sphere has \(\rho_f=0\). A naive use of the free-charge “Gauss field” gives \(\vec D=0\), hence \(\vec E=-\vec P/\epsilon_0\) inside and zero outside. The true field is \(\vec E=-\vec P/3\epsilon_0\) inside, with a dipole field outside. Gauss’s law gives \(\vec D\) directly only when spherical, cylindrical or planar symmetry makes the curl problem disappear.</p></details></div>
+  </section>
+  <footer class="source">Adapted from Griffiths, <em>Introduction to Electrodynamics</em> (4th ed.), §4.3, and the chapter notes at <a href="https://peppyhare.github.io/r/notes/griffiths/ch4-3/">peppyhare.github.io</a>.</footer>
+  <nav class="pager" aria-label="Lesson navigation"><a href="g-4-2.html">Previous: The Field of a Polarized Object</a><a href="g-4-4.html">Next: Linear Dielectrics</a></nav>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+  function fit(c) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h, ctx };
+  }
+
+  function arrow(ctx, x1, y1, x2, y2, color, lw) {
+    ctx.save();
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    const hl = 6 + lw;
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(a - 0.4), y2 - hl * Math.sin(a - 0.4));
+    ctx.lineTo(x2 - hl * Math.cos(a + 0.4), y2 - hl * Math.sin(a + 0.4));
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  // Slider readouts
+  [['wl', 'wlv'], ['wa', 'wav'], ['nP', 'nPv'], ['bf', 'bfv'], ['bDl', 'bDlv'], ['bPl', 'bPlv'], ['bPa', 'bPav']]
+    .forEach(([id, out]) => {
+      const f = () => { $(out).textContent = $(id).value; };
+      $(id).addEventListener('input', f);
+      f();
+    });
+
+  // generic 1D plot
+  function plot(cv, o) {
+    const { w, h, ctx } = fit(cv);
+    const pad = 18;
+    const X = (x) => pad + (x - o.xmin) / (o.xmax - o.xmin) * (w - 2 * pad);
+    const Y = (y) => h - pad - (y - o.ymin) / (o.ymax - o.ymin) * (h - 2 * pad);
+    const ink = css('--ink'), muted = css('--muted'), rule = css('--rule');
+    ctx.clearRect(0, 0, w, h);
+    if (o.ymin < 0 && o.ymax > 0) {
+      ctx.strokeStyle = rule; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(X(o.xmin), Y(0)); ctx.lineTo(X(o.xmax), Y(0)); ctx.stroke();
+    }
+    (o.vlines || []).forEach((x) => {
+      ctx.strokeStyle = rule; ctx.setLineDash([3, 4]); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(X(x), pad); ctx.lineTo(X(x), h - pad); ctx.stroke();
+      ctx.setLineDash([]);
+    });
+    const N = 500;
+    for (const c of o.curves) {
+      ctx.strokeStyle = c.color || ink; ctx.lineWidth = c.lw || 2.5;
+      ctx.setLineDash(c.dash || []);
+      ctx.beginPath(); let pen = false;
+      for (let i = 0; i <= N; i++) {
+        const x = o.xmin + (o.xmax - o.xmin) * i / N;
+        const y = c.f(x);
+        if (!isFinite(y)) { pen = false; continue; }
+        if (!pen) { ctx.moveTo(X(x), Y(y)); pen = true; } else ctx.lineTo(X(x), Y(y));
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'right'; ctx.fillText(o.xl || '', w - pad, h - 4);
+    ctx.textAlign = 'left'; ctx.fillText(o.yl || '', pad + 2, pad + 8);
+  }
+
+  // ---------- Example 4.4: insulated wire ----------
+  function drawWire() {
+    const lam = +$('wl').value, a = +$('wa').value;
+    const { w, h, ctx } = fit($('wire'));
+    const cx = w / 2, cy = h / 2;
+    const s = Math.min(w, h) / (2 * 1.8);
+    const ink = css('--ink'), pos = css('--pos'), muted = css('--muted');
+    ctx.clearRect(0, 0, w, h);
+    // insulation disc
+    ctx.beginPath(); ctx.arc(cx, cy, a * s, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(184,156,116,0.18)'; ctx.fill();
+    ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.stroke();
+    // wire
+    ctx.beginPath(); ctx.arc(cx, cy, 0.08 * s, 0, Math.PI * 2);
+    ctx.fillStyle = pos; ctx.fill();
+    // D arrows radiating from the wire
+    const n = 8;
+    for (let k = 0; k < n; k++) {
+      const ang = k * 2 * Math.PI / n;
+      const r0 = 0.18 * s, r1 = Math.min(1.6 * s, r0 + 0.35 * s * Math.min(3, lam));
+      arrow(ctx, cx + r0 * Math.cos(ang), cy - r0 * Math.sin(ang), cx + r1 * Math.cos(ang), cy - r1 * Math.sin(ang), ink, 1.2);
+    }
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace'; ctx.textAlign = 'left';
+    ctx.fillText('D ∝ λ/s', cx + 0.9 * s, cy - 0.9 * s);
+
+    plot($('Dplot'), {
+      xmin: 0.2, xmax: 3, ymin: 0, ymax: 2.2 * lam / (2 * Math.PI * 0.2) > 0 ? 1.2 * lam / (2 * Math.PI * 0.2) : 1,
+      curves: [{ f: (x) => lam / (2 * Math.PI * x), color: ink }],
+      vlines: [a], xl: 's', yl: 'D'
+    });
+    plot($('Eplot'), {
+      xmin: 0.2, xmax: 3, ymin: 0, ymax: 1.2 * lam / (2 * Math.PI * 0.2) > 0 ? 1.2 * lam / (2 * Math.PI * 0.2) : 1,
+      curves: [{ f: (x) => (x > a ? lam / (2 * Math.PI * x) : NaN), color: ink }],
+      vlines: [a], xl: 's', yl: 'E (ε₀ = 1)'
+    });
+
+    const Dsurf = lam / (2 * Math.PI * a);
+    $('wireOut').innerHTML =
+      `Gauss check: D · 2πs = ${(2 * Math.PI * a * Dsurf).toFixed(4)} at s = a (equals λ = ${lam.toFixed(2)})<br>` +
+      `D at the insulation surface = λ/2πa = ${Dsurf.toFixed(4)}<br>` +
+      `E just outside (s = a⁺) = λ/2πε₀a = ${Dsurf.toFixed(4)} (ε₀ = 1)<br>` +
+      `inside the insulation, E is not determined by D alone`;
+  }
+
+  // ---------- 4.3.2: naive versus true field of a polarized sphere ----------
+  function drawNaive() {
+    const P = +$('nP').value;
+    const trueE = (z) => (z < 1 ? -P / 3 : (2 / 3) * P / (z * z * z));
+    const naiveE = (z) => (z < 1 ? -P : 0);
+    const ymax = 1.2 * P;
+    plot($('naive'), {
+      xmin: 0.05, xmax: 3, ymin: -ymax, ymax,
+      curves: [
+        { f: trueE, color: css('--ink'), lw: 2.5 },
+        { f: naiveE, color: css('--neg'), lw: 2, dash: [5, 4] }
+      ],
+      vlines: [1], xl: 'z / R', yl: 'E_z (ε₀ = 1)'
+    });
+    const z = 2;
+    const tr = trueE(z), nv = naiveE(z);
+    $('naiveOut').innerHTML =
+      `inside (z < R): true E = −P/3 = ${(-P / 3).toFixed(4)}, naive E = −P = ${(-P).toFixed(4)}<br>` +
+      `outside at z = 2R: true E = (2/3)P/z³ = ${tr.toFixed(4)}, naive E = ${nv.toFixed(4)}<br>` +
+      `the naive answer is wrong because ∇×D ≠ 0 here`;
+  }
+
+  // ---------- 4.3.3: interface with free charge and polarization ----------
+  function drawIface() {
+    const sf = +$('bf').value, Dl = +$('bDl').value, Pl = +$('bPl').value, Pa = +$('bPa').value;
+    const { w, h, ctx } = fit($('iface'));
+    const yMid = h / 2;
+    const ink = css('--ink'), pos = css('--pos'), muted = css('--muted');
+    const scale = h * 0.3;
+    const Dab = Dl + sf;                                  // normal D above the interface
+    ctx.clearRect(0, 0, w, h);
+    // shaded lower medium, interface line
+    ctx.fillStyle = 'rgba(45,95,139,0.12)';
+    ctx.fillRect(0, yMid, w, h - yMid);
+    ctx.strokeStyle = ink; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, yMid); ctx.lineTo(w, yMid); ctx.stroke();
+    const xL = w * 0.3, xR = w * 0.7;
+    // D (normal) below and above, drawn as arrows of length proportional to D
+    arrow(ctx, xL, yMid + scale * 0.8, xL, yMid + scale * 0.8 - scale * 0.6 * Dl, ink, 2);
+    arrow(ctx, xR, yMid + scale * 0.8, xR, yMid + scale * 0.8 - scale * 0.6 * Dab, ink, 2);
+    // P (normal) below and above
+    arrow(ctx, xL + 24, yMid + scale * 0.8, xL + 24, yMid + scale * 0.8 - scale * Pl * 0.8, pos, 1.5);
+    arrow(ctx, xR + 24, yMid + scale * 0.8, xR + 24, yMid + scale * 0.8 - scale * Pa * 0.8, pos, 1.5);
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+    ctx.fillText('below', xL, 16);
+    ctx.fillText('above', xR, 16);
+    ctx.fillStyle = ink;
+    ctx.fillText(`σ_f = ${sf.toFixed(2)}`, w / 2, yMid - 8);
+
+    const Dab2 = Dl + sf;
+    const sigmaB = Pl - Pa;
+    const Ebelow = (Dl - Pl) / 1, Eabove = (Dab2 - Pa) / 1;     // E = (D − P)/ε₀ with ε₀ = 1
+    const dEjump = Eabove - Ebelow;
+    const viaCharge = (sf + sigmaB);
+    $('ifaceOut').innerHTML =
+      `D jump: D_above − D_below = ${(Dab2 - Dl).toFixed(3)} = σ_f ✓<br>` +
+      `bound surface charge σ_b = P_below − P_above = ${sigmaB.toFixed(3)}<br>` +
+      `E jump from D and P: (D_above − P_above) − (D_below − P_below) = ${dEjump.toFixed(3)}<br>` +
+      `E jump from charges: (σ_f + σ_b)/ε₀ = ${viaCharge.toFixed(3)}<br>` +
+      (Math.abs(dEjump - viaCharge) < 1e-9 ? 'the two routes agree' : 'check the signs');
+  }
+
+  // ---------- Wiring ----------
+  function updateAll() {
+    drawWire();
+    drawNaive();
+    drawIface();
+  }
+  ['wl', 'wa'].forEach((id) => $(id).addEventListener('input', drawWire));
+  $('nP').addEventListener('input', drawNaive);
+  ['bf', 'bDl', 'bPl', 'bPa'].forEach((id) => $(id).addEventListener('input', drawIface));
+  window.addEventListener('resize', updateAll);
+
+  // Quiz
+  document.querySelectorAll('.quiz .q').forEach((q) => {
+    q.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const ok = b.dataset.ok === '1';
+        q.querySelectorAll('button').forEach((x) => {
+          x.disabled = true;
+          if (x.dataset.ok === '1') x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        q.querySelector('.fb').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.dataset.why;
+      });
+    });
+  });
+
+  updateAll();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">MG4DSCPHY201 · Electromagnetic Theory · 4 credits · 60 hours<br>This page is maintained by: <strong>Dr. Noble P. Abraham</strong>, Mar Thoma College, Tiruvalla</div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

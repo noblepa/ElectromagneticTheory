@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnetization · Electromagnetic Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/units.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Electromagnetic Theory</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">Syllabus</a><a href="../modules/module-1.html">Module 1</a><a href="../modules/module-2.html">Module 2</a><a href="../modules/module-3.html" aria-current="page">Module 3</a><a href="../modules/module-4.html">Module 4</a><a href="../resources.html">Resources</a></nav>
+  </div>
+</header>
+<main id="main"><noscript><p class="fig-note">The interactive explorers on this page need JavaScript. The text and figures are still available.</p></noscript>
+
+<div class="unit">
+  <p class="crumbs"><a href="module-3.html">Module 3 · Electric and Magnetic Fields in Matter</a> › Magnetization</p>
+  <h1>Magnetization</h1>
+  <p class="lede">Magnetism comes from charges in motion. Atoms behave as tiny current loops, and a field can align or distort them. The three classes of material respond in quite different ways.</p>
+  <div class="meta"><span>Unit 3.2.1</span><span>Griffiths §6.1</span><span><a href="../about.html#co5">CO 5</a></span></div>
+  
+  <div class="goals"><h2>Syllabus coverage</h2><p><strong>Unit 3.2.1 Diamagnets, paramagnets and ferromagnets.</strong> Diamagnets, Paramagnets and Ferromagnets. Magnetization, Field of a magnetized object, Relation between M, B and H.</p>
+    <h2>By the end of this lesson you should be able to</h2><ul><li>Distinguish diamagnets, paramagnets and ferromagnets.</li><li>Find the torque and force on a magnetic dipole.</li><li>Explain diamagnetism from the change of orbital motion and define \(\vec M\).</li></ul></div>
+  
+
+<section id="classes">
+  <h2>6.1.1 Diamagnets, paramagnets, ferromagnets</h2>
+  <p>Atoms carry tiny currents from electrons orbiting nuclei and spinning about their axes. These are small enough to treat as magnetic dipoles. Ordinarily they point in random directions and cancel. A field produces a net alignment, and the medium becomes magnetized.</p>
+  <p>Unlike electric polarization, which almost always points along <span>\(\vec{E}\)</span>, magnetization can point along or against <span>\(\vec{B}\)</span>. Paramagnets are magnetized parallel to the field, diamagnets antiparallel. Ferromagnets, such as iron, keep their magnetization after the field is removed, so their state depends on history as well as on the present field. The explorer below compares the three responses.</p>
+
+  <div class="panel">
+    <canvas id="mat" class="fig" style="height:260px" aria-label="Magnetization against applied field for paramagnet, diamagnet and ferromagnet"></canvas>
+    <div class="legend"><span class="ink">magnetization M(B)</span></div>
+    <div class="row"><label for="mMode">material</label><select id="mMode"><option value="para">paramagnet</option><option value="dia">diamagnet</option><option value="ferro">ferromagnet (hysteresis)</option></select></div>
+    <div class="row"><label for="mB">applied field B</label><input type="range" id="mB" min="-2" max="2" step="0.05" value="1"><output id="mBv" for="mB"></output></div>
+    <div class="row"><label for="mChi">susceptibility χ</label><input type="range" id="mChi" min="0.1" max="2" step="0.05" value="0.6"><output id="mChiv" for="mChi"></output></div>
+    <div class="row"><label for="mBc">coercivity B_c</label><input type="range" id="mBc" min="0.2" max="1.5" step="0.05" value="0.6"><output id="mBcv" for="mBc"></output></div>
+    <div class="row"><label for="mHist">ferro branch</label><select id="mHist"><option value="up">rising from negative field</option><option value="down">falling from positive field</option></select></div>
+    <div id="matOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">These are schematic models with M in arbitrary units, meant to show the shapes of the responses. The paramagnet and diamagnet are linear, with opposite signs. The ferromagnet is a tanh model whose rising and falling branches differ, which gives a remanent magnetization at B = 0.</p>
+</section>
+
+<section id="torque">
+  <figure class="sfig"><svg viewBox="0 0 640 236" role="img" aria-label="Magnetic domains in a ferromagnet: each domain is saturated, but they point in all directions until an applied field lines them up."><defs><marker id="ai109" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa109" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><rect x="60" y="30" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="67.0" y1="50.0" x2="93.0" y2="50.0" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="102" y="30" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="122.0" y1="63.0" x2="122.0" y2="37.0" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="144" y="30" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="176.2160040702168" y1="45.553738136766306" x2="151.7839959297832" y2="54.446261863233694" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="186" y="30" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="199.5" y1="38.7416697508023" x2="212.5" y2="61.2583302491977" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="60" y="72" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="70.80761184457488" y1="101.19238815542512" x2="89.19238815542512" y2="82.80761184457488" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="102" y="72" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="126.44626186323369" y1="79.78399592978319" x2="117.55373813676631" y2="104.21600407021681" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="144" y="72" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="176.2160040702168" y1="96.4462618632337" x2="151.7839959297832" y2="87.5537381367663" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="186" y="72" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="194.74166975080232" y1="85.5" x2="217.25833024919768" y2="98.5" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="60" y="114" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="86.5" y1="145.2583302491977" x2="73.5" y2="122.7416697508023" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="102" y="114" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="109.78399592978319" y1="138.4462618632337" x2="134.2160040702168" y2="129.5537381367663" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="144" y="114" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="161.74257369032992" y1="121.1974992108413" x2="166.25742630967008" y2="146.8025007891587" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="186" y="114" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="219.0" y1="134.0" x2="193.0" y2="134.0" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="60" y="156" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="75.5537381367663" y1="188.2160040702168" x2="84.4462618632337" y2="163.7839959297832" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="102" y="156" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="130.35623892592503" y1="166.04142223945328" x2="113.64376107407499" y2="185.95857776054672" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="144" y="156" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="151.7839959297832" y1="171.5537381367663" x2="176.2160040702168" y2="180.4462618632337" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="186" y="156" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="210.4462618632337" y1="188.2160040702168" x2="201.5537381367663" y2="163.7839959297832" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><text x="144" y="222" text-anchor="middle" font-size="12" fill="currentColor">unmagnetised: domains point every way</text><rect x="370" y="30" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="390.0" y1="63.0" x2="390.0" y2="37.0" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="412" y="30" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="432.0" y1="63.0" x2="432.0" y2="37.0" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="454" y="30" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="474.0" y1="63.0" x2="474.0" y2="37.0" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="496" y="30" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="516.0" y1="63.0" x2="516.0" y2="37.0" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="370" y="72" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="390.0" y1="105.0" x2="390.0" y2="79.0" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="412" y="72" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="428.63535241366725" y1="104.55703574175789" x2="435.36464758633275" y2="79.44296425824211" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="454" y="72" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="474.0" y1="105.0" x2="474.0" y2="79.0" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="496" y="72" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="516.0" y1="105.0" x2="516.0" y2="79.0" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="370" y="114" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="390.0" y1="147.0" x2="390.0" y2="121.0" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="412" y="114" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="432.0" y1="147.0" x2="432.0" y2="121.0" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="454" y="114" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="474.0" y1="147.0" x2="474.0" y2="121.0" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="496" y="114" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="516.0" y1="147.0" x2="516.0" y2="121.0" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="370" y="156" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="390.0" y1="189.0" x2="390.0" y2="163.0" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="412" y="156" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="432.0" y1="189.0" x2="432.0" y2="163.0" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="454" y="156" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="474.0" y1="189.0" x2="474.0" y2="163.0" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><rect x="496" y="156" width="40" height="40" fill="none" style="stroke:currentColor" stroke-width="1" opacity=".5"/><line x1="516.0" y1="189.0" x2="516.0" y2="163.0" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa109)"/><text x="454" y="222" text-anchor="middle" font-size="12" fill="currentColor">magnetised: domains lined up</text></svg><figcaption>Magnetic domains in a ferromagnet: each domain is saturated, but they point in all directions until an applied field lines them up.</figcaption></figure>
+<h2>6.1.2 Torques and forces on magnetic dipoles</h2>
+  <p>A rectangular loop of sides a and b, carrying current I, tilted at angle θ in a uniform field B, has no net force. The forces on the sides cancel, but the forces on the two horizontal sides give a torque:</p>
+  <p>\[ \vec{N} = \vec{m}\times\vec{B}, \qquad m = Iab \]</p>
+  <p>This is the same form as the torque on an electric dipole, and it lines the dipole up parallel to the field. Paramagnetism comes from this torque acting on the unpaired electrons. In a nonuniform field there is also a net force, <span>\(\vec{F} = \nabla(\vec{m}\cdot\vec{B})\)</span>.</p>
+
+  <div class="panel">
+    <canvas id="tq" class="fig" style="height:220px" aria-label="Current loop tilted in a magnetic field, with its magnetic moment and torque"></canvas>
+    <div class="legend"><span class="ink">B (along z)</span><span class="pos">moment m (normal to loop)</span></div>
+    <div class="row"><label for="tth">tilt θ</label><input type="range" id="tth" min="0" max="180" step="1" value="50"><output id="tthv" for="tth"></output></div>
+    <div class="row"><label for="tm">moment m</label><input type="range" id="tm" min="0.2" max="2" step="0.05" value="1"><output id="tmv" for="tm"></output></div>
+    <div class="row"><label for="tB">field B</label><input type="range" id="tB" min="0.2" max="2" step="0.05" value="1"><output id="tBv" for="tB"></output></div>
+    <div id="tqOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <div class="example">
+    <p class="tag">Ring above a solenoid</p>
+    <p>A circular ring of radius R carrying current I sits in the fringing field of a short solenoid, where B has a radial component. The forces around the ring do not cancel, and the net force is</p>
+    <p>\[ F = 2\pi I R B\cos\theta \]</p>
+    <p>so a paramagnetic sample is pulled into the field and a diamagnetic one pushed out.</p>
+  </div>
+</section>
+
+<section id="orbits">
+  <h2>6.1.3 Effect of a magnetic field on atomic orbits</h2>
+  <p>An electron in a circular orbit of radius R and speed v forms an effective current <span>\(I = -ev/2\pi R\)</span>, with orbital moment <span>\(\vec{m} = -\tfrac{1}{2}evR\,\hat{z}\)</span>. Turning on a field changes the orbital speed, because the magnetic force adds to the electrical centripetal force. The speed-up is <span>\(\Delta v = eRB/2m_e\)</span>, and the change in dipole moment is</p>
+  <p>\[ \Delta\vec{m} = -\frac{e^2R^2}{4m_e}\,\vec{B} \]</p>
+  <p>This is opposite to B, whichever way the electron circulates. Random orbits cancel, but each atom picks up this extra moment, and the result is diamagnetism. It is universal, but usually much weaker than paramagnetism. The formula is a classical estimate, and diamagnetism is really a quantum effect, so only the sign and rough size should be taken seriously.</p>
+
+  <div class="panel">
+    <canvas id="orb" class="fig" style="height:220px" aria-label="Induced orbital moment against field for two orbit radii"></canvas>
+    <div class="legend"><span class="neg">|Δm| for R = 1 (units)</span><span class="pos">|Δm| for R = 2 (units)</span></div>
+    <div class="row"><label for="oB">field B (units)</label><input type="range" id="oB" min="0" max="2" step="0.05" value="1"><output id="oBv" for="oB"></output></div>
+    <div id="orbOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">Units: e = m_e = 1 in the plot, so Δm is proportional to R²B/4. The readout gives the SI size for a hydrogen-like orbit of radius 10⁻¹⁰ m.</p>
+</section>
+
+<section id="magnetization">
+  <h2>6.1.4 Magnetization</h2>
+  <p>Whatever the cause, the state of magnetic polarization is described by the magnetization, the magnetic dipole moment per unit volume:</p>
+  <p>\[ \vec{M} = \text{(dipole moment per unit volume)} \]</p>
+  <p><strong>M</strong> plays the role of <strong>P</strong> in electrostatics. In the next section it is taken as given, and the field it produces is calculated. Diamagnetism and paramagnetism are weak, so a piece of copper or wood is not picked up by a magnet. A paramagnetic sample suspended over a solenoid is pulled in, and a diamagnetic one is pushed out, with forces about 10⁴ to 10⁵ times weaker than for iron. That is why Chapter 5 could ignore magnetization when computing fields inside ordinary wires.</p>
+</section>
+
+<section id="check">
+  <h2>Check yourself</h2>
+  <div class="quiz">
+    <div class="q" data-why="The torque m×B tends to rotate the dipole into alignment with the field, which is the mechanism behind paramagnetism.">
+      <p class="stem">A magnetic dipole in a uniform field experiences a torque that tends to</p>
+      <button data-ok="0">spin it about its own axis indefinitely.</button>
+      <button data-ok="1">align m parallel to B.</button>
+      <button data-ok="0">align m perpendicular to B.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="Diamagnetism comes from the orbital moment changing in the direction opposite to the field, as the speed-up from the magnetic force shows.">
+      <p class="stem">In a diamagnetic material, the induced dipole moments point</p>
+      <button data-ok="0">along the applied field.</button>
+      <button data-ok="1">opposite to the applied field.</button>
+      <button data-ok="0">perpendicular to the applied field.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="A ferromagnet keeps some magnetization when the field is removed, which is why its state depends on the history of the field.">
+      <p class="stem">What distinguishes a ferromagnet from a paramagnet?</p>
+      <button data-ok="0">A ferromagnet is magnetized opposite to the field.</button>
+      <button data-ok="1">A ferromagnet retains magnetization after the field is removed.</button>
+      <button data-ok="0">A ferromagnet has no magnetic dipoles.</button>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>Keep in mind</h2>
+  <ul class="takeaways">
+    <li>Magnetic moments come from current loops. Paramagnets are magnetized along B, diamagnets against it, and ferromagnets keep magnetization after the field is removed.</li>
+    <li>Torque on a dipole is N = m×B, and the force in a nonuniform field is ∇(m·B).</li>
+    <li>In diamagnetism, orbital speeds change so that Δm = −(e²R²/4m_e)B.</li>
+    <li>M is the dipole moment per unit volume, and it plays the role of P in electrostatics.</li>
+  </ul>
+</section>
+
+
+  <section id="practice" class="practice">
+    <h2>Exam practice</h2>
+    <p>Questions in the style of the end semester paper: 3 marks for short answers, 5 marks for short essays. Try each before opening the answer.</p>
+    <div class="q"><p class="mark">3 marks</p><p>Distinguish diamagnets, paramagnets and ferromagnets.</p><details><summary>Show answer</summary><p>Paramagnets become magnetized parallel to the applied field. Diamagnets become magnetized antiparallel to it. Ferromagnets keep their magnetization after the field is removed, so their state depends on history.</p></details></div><div class="q"><p class="mark">3 marks</p><p>Write the torque on a current loop in a uniform field and the force in a nonuniform field.</p><details><summary>Show answer</summary><p>With magnetic moment \(\vec m=I\vec a\), the torque is \(\vec N=\vec m\times\vec B\), which tends to align \(\vec m\) with \(\vec B\). The net force is zero in a uniform field, and \(\vec F=\nabla(\vec m\cdot\vec B)\) in a nonuniform field.</p></details></div><div class="q"><p class="mark">5 marks</p><p>Explain diamagnetism by considering the change in the orbital motion of an electron, and show that the induced dipole moment is \(\Delta\vec m=-\dfrac{e^2R^2}{4m_e}\vec B\).</p><details><summary>Show answer</summary><p>Take an electron in a circular orbit of radius \(R\) and speed \(v\), with orbital moment of magnitude \(m=\tfrac12evR\). Without a field the electric force supplies the centripetal force. Switch on \(\vec B\) perpendicular to the orbit, with the circulation chosen so the magnetic force points inward. The orbit radius stays at \(R\) and the new speed \(\bar v\) satisfies \[\frac{m_e\bar v^2}{R}=\frac{m_ev^2}{R}+e\bar vB.\] For small \(B\), \(\Delta v=\bar v-v\approx eRB/2m_e\). The change in moment is \(\Delta m=\tfrac12eR\,\Delta v\) in magnitude, \(=e^2R^2B/4m_e\), and it points opposite to \(\vec B\). For the opposite circulation the electron slows down and its moment points the other way, but the change is again opposite to \(\vec B\). The result is diamagnetism.</p></details></div>
+  </section>
+  <footer class="source">Adapted from Griffiths, <em>Introduction to Electrodynamics</em> (4th ed.), §6.1, and the chapter notes at <a href="https://peppyhare.github.io/r/notes/griffiths/ch6-1/">peppyhare.github.io</a>.</footer>
+  <nav class="pager" aria-label="Lesson navigation"><a href="g-4-4.html">Previous: Linear Dielectrics</a><a href="g-6-2.html">Next: The Field of a Magnetized Object</a></nav>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+  function fit(c) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h, ctx };
+  }
+
+  function arrow(ctx, x1, y1, x2, y2, color, lw) {
+    ctx.save();
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    const hl = 6 + lw;
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(a - 0.4), y2 - hl * Math.sin(a - 0.4));
+    ctx.lineTo(x2 - hl * Math.cos(a + 0.4), y2 - hl * Math.sin(a + 0.4));
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  // Slider readouts
+  [['mB', 'mBv'], ['mChi', 'mChiv'], ['mBc', 'mBcv'], ['tth', 'tthv'], ['tm', 'tmv'], ['tB', 'tBv'], ['oB', 'oBv']]
+    .forEach(([id, out]) => {
+      const f = () => { $(out).textContent = $(id).value; };
+      $(id).addEventListener('input', f);
+      f();
+    });
+
+  // ---------- Magnetization curves ----------
+  const WIDTH = 0.35;          // width of the ferromagnetic tanh transition (schematic)
+  function Mpara(B, chi) { return chi * B; }
+  function Mdia(B, chi) { return -chi * B; }
+  function Mup(B, Bc) { return Math.tanh((B - Bc) / WIDTH); }     // rising branch
+  function Mdown(B, Bc) { return Math.tanh((B + Bc) / WIDTH); }   // falling branch
+
+  function drawMat() {
+    const mode = $('mMode').value, B = +$('mB').value, chi = +$('mChi').value, Bc = +$('mBc').value;
+    const hist = $('mHist').value;
+    const { w, h, ctx } = fit($('mat'));
+    const pad = 22, xmin = -2, xmax = 2, ymin = -1.3, ymax = 1.3;
+    const X = (x) => pad + (x - xmin) / (xmax - xmin) * (w - 2 * pad);
+    const Y = (y) => h - pad - (y - ymin) / (ymax - ymin) * (h - 2 * pad);
+    const ink = css('--ink'), muted = css('--muted'), rule = css('--rule'), pos = css('--pos'), neg = css('--neg');
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = rule; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(X(xmin), Y(0)); ctx.lineTo(X(xmax), Y(0)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X(0), Y(ymin)); ctx.lineTo(X(0), Y(ymax)); ctx.stroke();
+
+    const draw = (fn, color, dash) => {
+      ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.setLineDash(dash || []);
+      ctx.beginPath();
+      for (let i = 0; i <= 300; i++) {
+        const x = xmin + (xmax - xmin) * i / 300;
+        const y = fn(x);
+        if (i === 0) ctx.moveTo(X(x), Y(y)); else ctx.lineTo(X(x), Y(y));
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    };
+
+    let M, text;
+    if (mode === 'para') {
+      draw((x) => Mpara(x, chi), pos);
+      M = Mpara(B, chi);
+      text = `paramagnet: M = χB = ${M.toFixed(4)} (parallel to B when χ > 0)`;
+    } else if (mode === 'dia') {
+      draw((x) => Mdia(x, chi), neg);
+      M = Mdia(B, chi);
+      text = `diamagnet: M = −χB = ${M.toFixed(4)} (antiparallel to B)`;
+    } else {
+      draw((x) => Mup(x, Bc), pos, [6, 4]);
+      draw((x) => Mdown(x, Bc), neg);
+      M = hist === 'up' ? Mup(B, Bc) : Mdown(B, Bc);
+      const Mrem = Mdown(0, Bc);
+      text = `ferromagnet on the ${hist === 'up' ? 'rising' : 'falling'} branch: M = ${M.toFixed(4)}<br>` +
+        `remanent magnetization at B = 0 on the falling branch: ${Mrem.toFixed(4)} (remains after the field is removed)`;
+    }
+    ctx.beginPath(); ctx.arc(X(B), Y(M), 6, 0, Math.PI * 2); ctx.fillStyle = ink; ctx.fill();
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'right'; ctx.fillText('B', w - pad, Y(0) - 6);
+    ctx.textAlign = 'left'; ctx.fillText('M', X(0) + 6, pad + 8);
+    $('matOut').innerHTML = text;
+  }
+
+  // ---------- Torque on a tilted loop ----------
+  function drawTorque() {
+    const th = (+$('tth').value) * Math.PI / 180, m = +$('tm').value, B = +$('tB').value;
+    const { w, h, ctx } = fit($('tq'));
+    const ink = css('--ink'), pos = css('--pos'), muted = css('--muted');
+    const cx = w * 0.42, cy = h * 0.55, s = Math.min(w, h) * 0.32;
+    ctx.clearRect(0, 0, w, h);
+    // B along +z (up the page); side view in the y–z plane (y to the right)
+    arrow(ctx, cx - 120, cy + 0, cx - 120, cy - 100 * B / 2, ink, 2.5);
+    ctx.fillStyle = ink; ctx.font = '13px "IBM Plex Mono", monospace'; ctx.textAlign = 'left';
+    ctx.fillText('B', cx - 112, cy - 80 * B / 2);
+    // loop edge: direction (cosθ, sinθ) in (y, z); its normal is (−sinθ, cosθ) = m direction
+    const dy = Math.cos(th), dz = Math.sin(th);
+    const ny = -Math.sin(th), nz = Math.cos(th);
+    ctx.strokeStyle = muted; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(cx - s * dy, cy + s * dz); ctx.lineTo(cx + s * dy, cy - s * dz);
+    ctx.stroke();
+    const L = 70 * Math.sqrt(m);
+    arrow(ctx, cx, cy, cx + ny * L, cy - nz * L, pos, 2.5);
+    ctx.fillStyle = pos; ctx.fillText('m', cx + ny * L + 6, cy - nz * L);
+    // torque is along x (out of the page); show it as a circle with dot
+    const tau = m * B * Math.sin(th);
+    ctx.beginPath(); ctx.arc(w * 0.82, h * 0.5, 14, 0, Math.PI * 2);
+    ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(w * 0.82, h * 0.5, 3, 0, Math.PI * 2); ctx.fillStyle = ink; ctx.fill();
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+    ctx.fillText('N (out of page)', w * 0.82, h * 0.5 + 34);
+    $('tqOut').innerHTML =
+      `torque magnitude N = mB sin θ = ${tau.toFixed(4)}<br>` +
+      `m × B = mB sin θ, directed to align m with B<br>` +
+      `net force on the loop in a uniform field: zero`;
+  }
+
+  // ---------- Orbital moment ----------
+  function drawOrb() {
+    const B = +$('oB').value;
+    const { w, h, ctx } = fit($('orb'));
+    const pad = 22, xmax = 2, ymax = 2.2;   // R = 2 gives R² B/4 = B, which reaches 2 at B = 2
+    const X = (x) => pad + x / xmax * (w - 2 * pad);
+    const Y = (y) => h - pad - y / ymax * (h - 2 * pad);
+    const ink = css('--ink'), muted = css('--muted'), rule = css('--rule'), pos = css('--pos'), neg = css('--neg');
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = rule; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(xmax), Y(0)); ctx.stroke();
+    const curve = (R, color) => {
+      ctx.strokeStyle = color; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let i = 0; i <= 200; i++) {
+        const b = xmax * i / 200;
+        const dm = R * R * b / 4;
+        if (i === 0) ctx.moveTo(X(b), Y(dm)); else ctx.lineTo(X(b), Y(dm));
+      }
+      ctx.stroke();
+    };
+    curve(1, neg);
+    curve(2, pos);
+    const dm1 = B / 4, dm2 = 4 * B / 4;
+    ctx.beginPath(); ctx.arc(X(B), Y(dm1), 5, 0, Math.PI * 2); ctx.fillStyle = neg; ctx.fill();
+    ctx.beginPath(); ctx.arc(X(B), Y(dm2), 5, 0, Math.PI * 2); ctx.fillStyle = pos; ctx.fill();
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'right'; ctx.fillText('B', w - pad, Y(0) - 6);
+
+    // SI size for a hydrogen-like orbit, R = 1e-10 m
+    const e = 1.602e-19, me = 9.109e-31, R = 1e-10;
+    const BT = B;
+    const dmSI = e * e * R * R * BT / (4 * me);
+    $('orbOut').innerHTML =
+      `Δm = −(e²R²/4m_e) B, opposite to B<br>` +
+      `(units e = m_e = 1: R = 1 gives Δm = B/4; R = 2 gives Δm = B)<br>` +
+      `SI, R = 10⁻¹⁰ m, B = ${BT.toFixed(2)} T: |Δm| = ${dmSI.toExponential(3)} A·m² (magnitude)`;
+  }
+
+  // ---------- Wiring ----------
+  function updateAll() { drawMat(); drawTorque(); drawOrb(); }
+  ['mMode', 'mHist'].forEach((id) => $(id).addEventListener('change', drawMat));
+  ['mB', 'mChi', 'mBc'].forEach((id) => $(id).addEventListener('input', drawMat));
+  ['tth', 'tm', 'tB'].forEach((id) => $(id).addEventListener('input', drawTorque));
+  $('oB').addEventListener('input', drawOrb);
+  window.addEventListener('resize', updateAll);
+
+  // Quiz
+  document.querySelectorAll('.quiz .q').forEach((q) => {
+    q.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const ok = b.dataset.ok === '1';
+        q.querySelectorAll('button').forEach((x) => {
+          x.disabled = true;
+          if (x.dataset.ok === '1') x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        q.querySelector('.fb').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.dataset.why;
+      });
+    });
+  });
+
+  updateAll();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">MG4DSCPHY201 · Electromagnetic Theory · 4 credits · 60 hours<br>This page is maintained by: <strong>Dr. Noble P. Abraham</strong>, Mar Thoma College, Tiruvalla</div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Biot-Savart Law · Electromagnetic Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/units.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Electromagnetic Theory</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">Syllabus</a><a href="../modules/module-1.html">Module 1</a><a href="../modules/module-2.html" aria-current="page">Module 2</a><a href="../modules/module-3.html">Module 3</a><a href="../modules/module-4.html">Module 4</a><a href="../resources.html">Resources</a></nav>
+  </div>
+</header>
+<main id="main"><noscript><p class="fig-note">The interactive explorers on this page need JavaScript. The text and figures are still available.</p></noscript>
+
+<div class="unit">
+  <p class="crumbs"><a href="module-2.html">Module 2 · Magnetostatics</a> › The Biot-Savart Law</p>
+  <h1>The Biot-Savart Law</h1>
+  <p class="lede">Steady currents produce static magnetic fields, and the Biot-Savart law gives them, element by element, in the same spirit as Coulomb’s law. The explorers below let you build up fields from wires and loops and check the closed forms.</p>
+  <div class="meta"><span>Unit 2.2</span><span>Griffiths §5.2</span><span><a href="../about.html#co3">CO 3</a></span></div>
+  
+  <div class="goals"><h2>Syllabus coverage</h2><p><strong>Unit 2.2 Biot–Savart law and Ampère’s law.</strong> Biot–Savart law, Magnetic field of steady current, Divergence of B, Straight line currents, Ampère’s law.</p>
+    <h2>By the end of this lesson you should be able to</h2><ul><li>Explain what a steady current is and why magnetostatics needs one.</li><li>Apply the Biot–Savart law to a straight wire and a circular loop.</li><li>Find the force between parallel currents.</li></ul></div>
+  
+
+<section id="steady">
+  <h2>5.2.1 Steady currents</h2>
+  <p>Electrostatics describes stationary charges, and magnetostatics describes steady currents, meaning flows that continue forever without changing and without piling up anywhere. Such currents satisfy <span>\(\partial\rho/\partial t = 0\)</span> and <span>\(\partial\vec{J}/\partial t = 0\)</span>, so the continuity equation reduces to <span>\(\nabla\cdot\vec{J} = 0\)</span>. No real current is perfectly steady, but magnetostatics is an excellent approximation for household currents, even though they alternate 120 times a second.</p>
+  <p>A single moving point charge cannot be a steady current, because it is here one moment and gone the next. That rules out the simple route used in electrostatics, building the field from point charges and invoking superposition. Magnetostatics must work with extended current distributions from the start. When current flows in a wire its magnitude has to be the same all along it, otherwise charge would accumulate somewhere.</p>
+</section>
+
+<section id="biot">
+  <h2>5.2.2 The magnetic field of a steady current</h2>
+  <p>The field of a steady line current is given by the Biot-Savart law:</p>
+  <p>\[ \vec{B}(\vec{r}) = \frac{\mu_0}{4\pi}\,I\int\frac{d\vec{l}\,'\times\hat{\gamma}}{\gamma^2} \]</p>
+  <p>The integral runs along the current path in the direction of flow, <span>\(\hat{\gamma}\)</span> points from source to field point, and <span>\(\mu_0 = 4\pi\times10^{-7}\,\text{N/A}^2\)</span> is the permeability of free space. In the SI system before 2019, \(\mu_0\) was defined to be exactly this value and fixed the ampere. Since the 2019 redefinition it is a measured constant, equal to this value to better than one part in a billion. A tesla is one newton per ampere-metre. Biot-Savart plays the role Coulomb’s law plays in electrostatics, and the same <span>\(1/\gamma^2\)</span> dependence appears in both. For surface and volume currents the law becomes <span>\(\vec{B} = \frac{\mu_0}{4\pi}\int \vec{K}\times\hat{\gamma}/\gamma^2\,da'\)</span> and <span>\(\vec{B} = \frac{\mu_0}{4\pi}\int \vec{J}\times\hat{\gamma}/\gamma^2\,d\tau'\)</span>.</p>
+
+  <div class="example">
+    <p class="tag">Example 5.5</p>
+    <p class="question">Find the magnetic field a distance s from a long straight wire carrying current I.</p>
+    <p>Parametrize the wire by its angle <span>\(\theta\)</span> as seen from the field point. Substituting <span>\(l' = s\tan\theta\)</span> and <span>\(\gamma = s/\cos\theta\)</span> gives a clean integrand, and the result for a finite segment running from <span>\(\theta_1\)</span> to <span>\(\theta_2\)</span> is</p>
+    <p>\[ B = \frac{\mu_0 I}{4\pi s}\left(\sin\theta_2 - \sin\theta_1\right) \]</p>
+    <p>A finite segment cannot carry a steady current by itself, but it can be part of a closed circuit, and this is its contribution. For an infinite wire, <span>\(\theta_1 = -\pi/2\)</span> and <span>\(\theta_2 = \pi/2\)</span>, which gives <span>\(B = \mu_0 I/2\pi s\)</span>, circulating around the wire as the right-hand rule says. The explorer below plots the finite wire against the infinite one, and checks the finite-segment formula by summing Biot-Savart directly.</p>
+
+    <div class="panel">
+      <canvas id="wire" class="fig" aria-label="Magnetic field of a finite straight wire compared with an infinite wire"></canvas>
+      <div class="legend"><span class="ink">finite segment, length 2L</span><span class="dash">infinite wire</span></div>
+      <div class="row"><label for="wI">current I</label><input type="range" id="wI" min="0.5" max="5" step="0.1" value="2"><output id="wIv" for="wI"></output></div>
+      <div class="row"><label for="wL">half-length L</label><input type="range" id="wL" min="0.2" max="4" step="0.05" value="1.5"><output id="wLv" for="wL"></output></div>
+      <div class="row"><label for="ws">distance s</label><input type="range" id="ws" min="0.2" max="3" step="0.05" value="1"><output id="wsv" for="ws"></output></div>
+      <div id="wireOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <p class="hint">Plot units: μ₀ = 1, so B is shown as I/(2πs) times a dimensionless factor. The SI readout uses μ₀ = 4π × 10⁻⁷ N/A².</p>
+  </div>
+
+  <div class="example">
+    <p class="tag">Two parallel wires</p>
+    <p>Two long parallel wires a distance d apart, carrying currents I₁ and I₂, exert forces on each other. The field of wire 1 at wire 2 is <span>\(\mu_0 I_1/2\pi d\)</span>, and the Lorentz force on wire 2 gives a force per unit length</p>
+    <p>\[ f = \frac{\mu_0}{2\pi}\,\frac{I_1 I_2}{d} \]</p>
+    <p>Parallel currents attract and antiparallel currents repel, which matches the demonstration from Section 5.1.</p>
+
+    <div class="panel">
+      <canvas id="par" class="fig" style="height:160px" aria-label="Two parallel wires with arrows showing the force between them"></canvas>
+      <div class="legend"><span class="pos">wire 1</span><span class="ink">wire 2</span></div>
+      <div class="row"><label for="pI1">current I₁</label><input type="range" id="pI1" min="-5" max="5" step="0.1" value="2"><output id="pI1v" for="pI1"></output></div>
+      <div class="row"><label for="pI2">current I₂</label><input type="range" id="pI2" min="-5" max="5" step="0.1" value="3"><output id="pI2v" for="pI2"></output></div>
+      <div class="row"><label for="pd">separation d</label><input type="range" id="pd" min="0.2" max="3" step="0.05" value="1"><output id="pdv" for="pd"></output></div>
+      <div id="parOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <p class="hint">Negative currents mean flow in the opposite direction. Units: μ₀ = 1 in the readout.</p>
+  </div>
+</section>
+
+<section id="loop">
+  <figure class="sfig"><svg viewBox="0 0 640 240" role="img" aria-label="A straight wire segment seen from the field point P. With l′ = s tan θ and γ = s/cos θ the integral runs from θ₁ to θ₂; for the current shown, B at P points into the page."><defs><marker id="ai9" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa9" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><line x1="200" y1="225" x2="200" y2="36" style="stroke:currentColor" stroke-width="2.4" marker-end="url(#ai9)"/><text x="184" y="60" text-anchor="end" font-size="13" fill="currentColor">I</text><circle cx="440" cy="130" r="13" fill="none" style="stroke:currentColor" stroke-width="1.6"/><line x1="432" y1="122" x2="448" y2="138" style="stroke:currentColor" stroke-width="1.6"/><line x1="448" y1="122" x2="432" y2="138" style="stroke:currentColor" stroke-width="1.6"/><text x="470" y="135" text-anchor="start" font-size="12" fill="currentColor">B into page</text><text x="450" y="170" text-anchor="start" font-size="13" fill="currentColor">P</text><line x1="200" y1="130" x2="440" y2="130" style="stroke:currentColor" stroke-width="1.6" stroke-dasharray="5 4"/><text x="320" y="148" text-anchor="middle" font-size="13" fill="currentColor">s</text><line x1="200" y1="70" x2="440" y2="130" style="stroke:var(--accent)" stroke-width="2"/><line x1="200" y1="64" x2="200" y2="78" style="stroke:var(--accent)" stroke-width="7"/><text x="212" y="62" text-anchor="start" font-size="13" fill="currentColor">dl′</text><text x="310" y="92" text-anchor="end" font-size="13" fill="currentColor">γ</text><line x1="200" y1="225" x2="440" y2="130" style="stroke:currentColor" stroke-width="1" stroke-dasharray="5 4"/><line x1="200" y1="32" x2="440" y2="130" style="stroke:currentColor" stroke-width="1" stroke-dasharray="5 4"/><text x="196" y="128" text-anchor="end" font-size="13" fill="currentColor">l′</text><text x="395" y="150" text-anchor="end" font-size="13" fill="currentColor">θ</text><text x="300" y="40" text-anchor="middle" font-size="13" fill="currentColor">θ₂</text><text x="300" y="220" text-anchor="middle" font-size="13" fill="currentColor">θ₁ (negative)</text></svg><figcaption>A straight wire segment seen from the field point P. With l′ = s tan θ and γ = s/cos θ the integral runs from θ₁ to θ₂; for the current shown, B at P points into the page.</figcaption></figure>
+<h2>Example 5.6: a circular loop</h2>
+  <p>Find the field a distance z above the centre of a circular loop of radius R carrying current I. Each element <span>\(d\vec{l}'\)</span> is perpendicular to <span>\(\hat{\gamma}\)</span>, and as you go around the loop the horizontal components cancel while the vertical components add. The result is</p>
+  <p>\[ B(z) = \frac{\mu_0 I}{2}\,\frac{R^2}{(R^2+z^2)^{3/2}} \]</p>
+  <p>The field is strongest at the centre, where <span>\(B = \mu_0 I/2R\)</span>. Far away it approaches the dipole field of a loop with moment <span>\(m = I\pi R^2\)</span>, which falls off as <span>\(1/z^3\)</span>.</p>
+
+  <div class="panel">
+    <canvas id="loopc" class="fig" style="height:220px" aria-label="Field along the axis of a circular current loop"></canvas>
+    <div class="legend"><span class="ink">exact B(z)</span><span class="dash">dipole approximation</span></div>
+    <div class="row"><label for="lR">loop radius R</label><input type="range" id="lR" min="0.3" max="2" step="0.05" value="1"><output id="lRv" for="lR"></output></div>
+    <div class="row"><label for="lI">current I</label><input type="range" id="lI" min="0.5" max="4" step="0.1" value="2"><output id="lIv" for="lI"></output></div>
+    <div class="row"><label for="lz">height z</label><input type="range" id="lz" min="0.05" max="4" step="0.05" value="1.5"><output id="lzv" for="lz"></output></div>
+    <div id="loopOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">Units: μ₀ = 1. The marker shows the field at the chosen height. Set z ≫ R to see the dipole approximation take over.</p>
+</section>
+
+<section id="moving">
+  <h2>Why the Biot-Savart law does not apply to a moving charge</h2>
+  <p>It is tempting to replace the current element by a moving point charge, using the dictionary <span>\(I\,d\vec{l} \to q\vec{v}\)</span>, and write <span>\(\vec{B} = \frac{\mu_0}{4\pi}\,q\vec{v}\times\hat{\gamma}/\gamma^2\)</span>. The result is wrong. The Biot-Savart law holds only for steady currents, and a single moving point charge is not one. The field of a moving charge has to be found another way, which is beyond magnetostatics. Superposition still holds, so the field of a collection of steady currents is the vector sum of the field of each.</p>
+</section>
+
+<section id="check">
+  <h2>Check yourself</h2>
+  <div class="quiz">
+    <div class="q" data-why="Both laws depend on the inverse square of the distance, which is why they look alike. The magnetic law is a cross product, not a scalar relation.">
+      <p class="stem">The Biot-Savart law resembles Coulomb’s law in that both</p>
+      <button data-ok="0">give fields that point radially from the source.</button>
+      <button data-ok="1">have a 1/γ² dependence on the distance from the source element.</button>
+      <button data-ok="0">are linear in the field of a single moving charge.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="Biot-Savart requires a steady current. A single moving charge is not steady, so the formula does not give its field.">
+      <p class="stem">Why is B = (μ₀/4π) q v × γ̂/γ² wrong for a single moving point charge?</p>
+      <button data-ok="0">Because the field of a moving charge is always zero.</button>
+      <button data-ok="1">Because a moving point charge is not a steady current, and Biot-Savart holds only for steady currents.</button>
+      <button data-ok="0">Because the magnetic force on a point charge is always zero.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="For an infinite wire the angles run from −π/2 to π/2, and sin θ₂ − sin θ₁ = 2, which gives B = μ₀I/2πs.">
+      <p class="stem">The field of an infinite straight wire at distance s is</p>
+      <button data-ok="0">independent of s.</button>
+      <button data-ok="1">μ₀I/2πs, circulating around the wire.</button>
+      <button data-ok="0">proportional to s.</button>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>Keep in mind</h2>
+  <ul class="takeaways">
+    <li>Magnetostatics treats steady currents, with ∇·J = 0. Biot-Savart gives the field, B = (μ₀/4π)∫I dl′×γ̂/γ².</li>
+    <li>A long straight wire gives B = μ₀I/2πs, and a finite segment gives B = (μ₀I/4πs)(sin θ₂ − sin θ₁).</li>
+    <li>The field on the axis of a loop is μ₀IR²/2(R²+z²)^(3/2), which becomes a dipole field far away.</li>
+    <li>Parallel currents attract with force per unit length μ₀I₁I₂/2πd. The Biot-Savart law does not apply to a single moving charge.</li>
+  </ul>
+</section>
+
+
+  <section id="practice" class="practice">
+    <h2>Exam practice</h2>
+    <p>Questions in the style of the end semester paper: 3 marks for short answers, 5 marks for short essays. Try each before opening the answer.</p>
+    <div class="q"><p class="mark">3 marks</p><p>State the Biot–Savart law for a steady line current. What is a steady current?</p><details><summary>Show answer</summary><p>\[\vec B(\vec r)=\frac{\mu_0}{4\pi}\,I\int\frac{d\vec l\,'\times\hat\gamma}{\gamma^2}.\] A steady current is a flow that is constant in time and does not pile up charge anywhere, so \(\partial\rho/\partial t=0\) and \(\nabla\cdot\vec J=0\).</p></details></div><div class="q"><p class="mark">3 marks</p><p>Two long parallel wires a distance \(d\) apart carry currents \(I_1\) and \(I_2\) in the same direction. Find the force per unit length between them.</p><details><summary>Show answer</summary><p>The field of wire 1 at wire 2 is \(\mu_0I_1/2\pi d\). The Lorentz force on a length of wire 2 gives \[f=\frac{\mu_0}{2\pi}\frac{I_1I_2}{d}.\] Parallel currents attract. Antiparallel currents repel.</p></details></div><div class="q"><p class="mark">5 marks</p><p>Find the magnetic field on the axis of a circular loop of radius \(R\) carrying current \(I\), at height \(z\) above its centre. Give the value at the centre and for \(z\gg R\).</p><details><summary>Show answer</summary><p>Each element \(d\vec l'\) is perpendicular to \(\hat\gamma\), and \(\gamma^2=R^2+z^2\), so \(dB=\dfrac{\mu_0I\,dl'}{4\pi(R^2+z^2)}\). By symmetry the horizontal components cancel, and the vertical component carries the factor \(R/\sqrt{R^2+z^2}\). Integrating over \(dl'=2\pi R\): \[B(z)=\frac{\mu_0I}{2}\frac{R^2}{(R^2+z^2)^{3/2}}.\] At the centre \(B=\mu_0I/2R\). For \(z\gg R\), \(B\approx\mu_0IR^2/2z^3=\mu_0m/2\pi z^3\) with \(m=I\pi R^2\), the field of a magnetic dipole.</p></details></div>
+  </section>
+  <footer class="source">Adapted from Griffiths, <em>Introduction to Electrodynamics</em> (4th ed.), §5.2, and the chapter notes at <a href="https://peppyhare.github.io/r/notes/griffiths/ch5-2/">peppyhare.github.io</a>.</footer>
+  <nav class="pager" aria-label="Lesson navigation"><a href="g-5-1.html">Previous: The Lorentz Force Law</a><a href="g-5-3.html">Next: The Divergence and Curl of B</a></nav>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const MU0_SI = 4 * Math.PI * 1e-7;
+
+  function fit(c) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h, ctx };
+  }
+
+  // Slider readouts
+  [['wI', 'wIv'], ['wL', 'wLv'], ['ws', 'wsv'], ['pI1', 'pI1v'], ['pI2', 'pI2v'], ['pd', 'pdv'],
+   ['lR', 'lRv'], ['lI', 'lIv'], ['lz', 'lzv']].forEach(([id, out]) => {
+    const f = () => { $(out).textContent = $(id).value; };
+    $(id).addEventListener('input', f);
+    f();
+  });
+
+  // generic plot
+  function plot(cv, o) {
+    const { w, h, ctx } = fit(cv);
+    const pad = 18;
+    const X = (x) => pad + (x - o.xmin) / (o.xmax - o.xmin) * (w - 2 * pad);
+    const Y = (y) => h - pad - (y - o.ymin) / (o.ymax - o.ymin) * (h - 2 * pad);
+    const ink = css('--ink'), muted = css('--muted'), rule = css('--rule');
+    ctx.clearRect(0, 0, w, h);
+    if (o.ymin < 0 && o.ymax > 0) {
+      ctx.strokeStyle = rule; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(X(o.xmin), Y(0)); ctx.lineTo(X(o.xmax), Y(0)); ctx.stroke();
+    }
+    (o.vlines || []).forEach((x) => {
+      ctx.strokeStyle = rule; ctx.setLineDash([3, 4]); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(X(x), pad); ctx.lineTo(X(x), h - pad); ctx.stroke();
+      ctx.setLineDash([]);
+    });
+    const N = 500;
+    for (const c of o.curves) {
+      ctx.strokeStyle = c.color || ink; ctx.lineWidth = c.lw || 2.5;
+      ctx.setLineDash(c.dash || []);
+      ctx.beginPath(); let pen = false;
+      for (let i = 0; i <= N; i++) {
+        const x = o.xmin + (o.xmax - o.xmin) * i / N;
+        const y = c.f(x);
+        if (!isFinite(y)) { pen = false; continue; }
+        if (!pen) { ctx.moveTo(X(x), Y(y)); pen = true; } else ctx.lineTo(X(x), Y(y));
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    (o.markers || []).forEach((m) => {
+      ctx.beginPath(); ctx.arc(X(m.x), Y(m.y), 5, 0, Math.PI * 2);
+      ctx.fillStyle = m.color || ink; ctx.fill();
+    });
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'right'; ctx.fillText(o.xl || '', w - pad, h - 4);
+    ctx.textAlign = 'left'; ctx.fillText(o.yl || '', pad + 2, pad + 8);
+  }
+
+  // ---------- Example 5.5: finite and infinite wire (μ₀ = 1) ----------
+  function drawWire() {
+    const I = +$('wI').value, L = +$('wL').value, s = +$('ws').value;
+    const sinTheta0 = (x) => L / Math.sqrt(L * L + x * x);
+    // B for a finite segment of half-length L:  I sinθ₀/(2π s) on each side, 2 sinθ₀ in total
+    const Bfin = (x) => I * sinTheta0(x) / (2 * Math.PI * x);
+    const Binf = (x) => I / (2 * Math.PI * x);
+    const ymax = 1.15 * Binf(0.2);
+    plot($('wire'), {
+      xmin: 0.2, xmax: 3, ymin: 0, ymax,
+      curves: [
+        { f: Bfin, color: css('--ink') },
+        { f: Binf, color: css('--neg'), dash: [5, 4], lw: 2 }
+      ],
+      markers: [{ x: s, y: Bfin(s), color: css('--pos') }],
+      xl: 's', yl: 'B (μ₀ = 1)'
+    });
+
+    // closed form, and direct Biot-Savart sum: B = (I/4π) ∫ s/(x²+s²)^{3/2} dx over −L..L
+    const closed = I * 2 * sinTheta0(s) / (4 * Math.PI * s);
+    const N = 4000, dx = 2 * L / N;
+    let num = 0;
+    for (let i = 0; i < N; i++) {
+      const x = -L + (i + 0.5) * dx;
+      num += s / Math.pow(x * x + s * s, 1.5) * dx;
+    }
+    num *= I / (4 * Math.PI);
+    const binfSI = MU0_SI * I / (2 * Math.PI * s);
+    $('wireOut').innerHTML =
+      `finite segment (closed form) B = (μ₀I/4πs)(sin θ₂ − sin θ₁) = ${closed.toFixed(5)} (μ₀ = 1)<br>` +
+      `direct sum of Biot-Savart elements = ${num.toFixed(5)}<br>` +
+      `infinite wire, μ₀I/2πs = ${(I / (2 * Math.PI * s)).toFixed(5)} (μ₀ = 1)<br>` +
+      `SI check, infinite wire: B = ${binfSI.toExponential(3)} T`;
+  }
+
+  // ---------- Two parallel wires ----------
+  function drawPar() {
+    const I1 = +$('pI1').value, I2 = +$('pI2').value, d = +$('pd').value;
+    const { w, h, ctx } = fit($('par'));
+    const ink = css('--ink'), pos = css('--pos'), neg = css('--neg'), muted = css('--muted');
+    ctx.clearRect(0, 0, w, h);
+    const sc = Math.min(w * 0.3 / 3, 80);             // pixels per unit of separation
+    const x1 = w / 2 - d * sc / 2, x2 = w / 2 + d * sc / 2, yc = h / 2;
+    // wires drawn as dots, with the current direction shown by a small arrow along each wire
+    const dot = (x, c) => { ctx.beginPath(); ctx.arc(x, yc, 8, 0, Math.PI * 2); ctx.fillStyle = c; ctx.fill(); };
+    dot(x1, pos); dot(x2, ink);
+    // force on wire 2 (from wire 1) and on wire 1 (from wire 2)
+    const f = I1 * I2 / (2 * Math.PI * d);            // force per unit length, μ₀ = 1
+    const mag = Math.min(60, Math.abs(f) * 40);
+    const dir = f > 0 ? 1 : f < 0 ? -1 : 0;           // + means attraction (toward each other)
+    if (dir !== 0) {
+      const sgn = dir > 0 ? 1 : -1;
+      ctx.strokeStyle = muted; ctx.fillStyle = muted; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(x2, yc - 30); ctx.lineTo(x2 - sgn * mag, yc - 30); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x1, yc + 30); ctx.lineTo(x1 + sgn * mag, yc + 30); ctx.stroke();
+    }
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+    ctx.fillText(`I₁ = ${I1.toFixed(1)}`, x1, yc - 16);
+    ctx.fillText(`I₂ = ${I2.toFixed(1)}`, x2, yc - 16);
+
+    const kind = f > 0 ? 'attraction' : f < 0 ? 'repulsion' : 'no force';
+    $('parOut').innerHTML =
+      `field of wire 1 at wire 2: B = μ₀I₁/2πd = ${(I1 / (2 * Math.PI * d)).toFixed(5)} (μ₀ = 1)<br>` +
+      `force per unit length f = μ₀I₁I₂/2πd = ${f.toFixed(5)}<br>` +
+      `the force is ${kind}`;
+  }
+
+  // ---------- Example 5.6: loop on axis (μ₀ = 1) ----------
+  function drawLoop() {
+    const R = +$('lR').value, I = +$('lI').value, z = +$('lz').value;
+    const B = (x) => (I / 2) * R * R / Math.pow(R * R + x * x, 1.5);
+    const Bdip = (x) => I * R * R / (2 * Math.pow(x, 3));
+    const ymax = 1.15 * B(0);
+    plot($('loopc'), {
+      xmin: 0.05, xmax: 4, ymin: 0, ymax,
+      curves: [
+        { f: B, color: css('--ink') },
+        { f: Bdip, color: css('--neg'), dash: [5, 4], lw: 2 }
+      ],
+      markers: [{ x: z, y: B(z), color: css('--pos') }],
+      vlines: [R], xl: 'z', yl: 'B (μ₀ = 1)'
+    });
+    const exact = B(z), dip = Bdip(z);
+    const ratio = dip > 0 ? exact / dip : NaN;
+    $('loopOut').innerHTML =
+      `B(z) = μ₀IR²/2(R²+z²)^{3/2} = ${exact.toFixed(5)} (μ₀ = 1)<br>` +
+      `dipole approximation μ₀IR²/2z³ = ${dip.toFixed(5)}<br>` +
+      `at the centre B = μ₀I/2R = ${(I / (2 * R)).toFixed(5)}<br>` +
+      `exact/dipole ratio = ${ratio.toFixed(4)} (→ 1 as z/R grows)`;
+  }
+
+  // ---------- Wiring ----------
+  function updateAll() {
+    drawWire();
+    drawPar();
+    drawLoop();
+  }
+  ['wI', 'wL', 'ws'].forEach((id) => $(id).addEventListener('input', drawWire));
+  ['pI1', 'pI2', 'pd'].forEach((id) => $(id).addEventListener('input', drawPar));
+  ['lR', 'lI', 'lz'].forEach((id) => $(id).addEventListener('input', drawLoop));
+  window.addEventListener('resize', updateAll);
+
+  // Quiz
+  document.querySelectorAll('.quiz .q').forEach((q) => {
+    q.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const ok = b.dataset.ok === '1';
+        q.querySelectorAll('button').forEach((x) => {
+          x.disabled = true;
+          if (x.dataset.ok === '1') x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        q.querySelector('.fb').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.dataset.why;
+      });
+    });
+  });
+
+  updateAll();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">MG4DSCPHY201 · Electromagnetic Theory · 4 credits · 60 hours<br>This page is maintained by: <strong>Dr. Noble P. Abraham</strong>, Mar Thoma College, Tiruvalla</div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

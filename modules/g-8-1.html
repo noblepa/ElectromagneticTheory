@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charge and Energy · Electromagnetic Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/units.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Electromagnetic Theory</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">Syllabus</a><a href="../modules/module-1.html">Module 1</a><a href="../modules/module-2.html">Module 2</a><a href="../modules/module-3.html">Module 3</a><a href="../modules/module-4.html" aria-current="page">Module 4</a><a href="../resources.html">Resources</a></nav>
+  </div>
+</header>
+<main id="main"><noscript><p class="fig-note">The interactive explorers on this page need JavaScript. The text and figures are still available.</p></noscript>
+
+<div class="unit">
+  <p class="crumbs"><a href="module-4.html">Module 4 · Maxwell’s Equations</a> › Charge and Energy</p>
+  <h1>Charge and Energy</h1>
+  <p class="lede">Fields carry energy and momentum as well as charges. Conservation of charge and of energy both follow from Maxwell’s equations, and the Poynting vector says where the energy goes.</p>
+  <div class="meta"><span>Unit 4.3</span><span>Griffiths §8.1</span><span><a href="../about.html#co7">CO 7</a></span></div>
+  
+  <div class="goals"><h2>Syllabus coverage</h2><p><strong>Unit 4.3 Continuity equation and wave equation.</strong> Continuity equation. Wave equation for E and B in vacuum.</p>
+    <h2>By the end of this lesson you should be able to</h2><ul><li>State charge conservation in integral and differential form.</li><li>Show that the continuity equation follows from Maxwell’s equations.</li><li>Enrichment: state Poynting’s theorem and the meaning of the Poynting vector.</li></ul></div>
+  
+
+<section id="charge">
+  <h2>8.1.1 Conservation of charge</h2>
+  <p>Charge cannot be created or destroyed locally. If charge leaves a region, it must flow out through the boundary, and the rate of change of charge inside equals minus the current flowing out:</p>
+  <p>\[ \frac{dQ}{dt} = -\oint\vec{J}\cdot d\vec{a} \]</p>
+  <p>Using the divergence theorem and the fact that the region is arbitrary, this becomes the continuity equation:</p>
+  <p>\[ \frac{\partial\rho}{\partial t} = -\nabla\cdot\vec{J} \]</p>
+  <p>This is a statement of local conservation, which is stronger than conservation of the total. Maxwell’s equations imply it. Take the divergence of the Ampère–Maxwell law, <span>\(\nabla\times\vec{B} = \mu_0\vec{J} + \mu_0\epsilon_0\,\partial\vec{E}/\partial t\)</span>. The left side vanishes, and the right side, using Gauss’s law, gives exactly the continuity equation. Maxwell’s correction is therefore the thing that makes charge conservation consistent with the field equations.</p>
+</section>
+
+<section id="poynting">
+  <figure class="sfig"><svg viewBox="0 0 640 256" role="img" aria-label="Conservation of charge: current flowing out through the closed surface S must equal the rate at which the charge inside V decreases. This is the continuity equation."><defs><marker id="ai303" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa303" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><ellipse cx="320" cy="115" rx="130" ry="85" style="fill:var(--accent-soft);stroke:currentColor" stroke-width="2" stroke-dasharray="6 4"/><circle cx="260.3609220121066" cy="78.77664702972834" r="3" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="344.9994144493962" cy="60.86014360209352" r="3" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="314.1246590344591" cy="59.19889330689092" r="3" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="392.3469384980648" cy="123.34317838661983" r="3" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="394.7992118757187" cy="97.43126348893313" r="3" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="369.7786247783267" cy="92.48926191364316" r="3" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="255.25497320200114" cy="123.04160453124521" r="3" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="245.5664675111326" cy="101.94058011095294" r="3" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="384.7569424934627" cy="118.34661339811424" r="3" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="303.66448645564225" cy="169.84765057933265" r="3" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="326.06233017842703" cy="75.73557308376076" r="3" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="338.03161008807405" cy="77.67245256932136" r="3" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="274.1439918366965" cy="88.99467773563661" r="3" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="407.5580244681738" cy="115.61104455768223" r="3" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><line x1="436.0" y1="115.0" x2="484.0" y2="115.0" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa303)"/><line x1="413.8459713474939" y1="159.67167917422796" x2="452.6787870774914" y2="177.89302199529462" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa303)"/><line x1="355.8459713474939" y1="187.28029523843165" x2="370.6787870774914" y2="216.7630472435814" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa303)"/><line x1="284.15402865250616" y1="187.28029523843168" x2="269.32121292250866" y2="216.76304724358144" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa303)"/><line x1="226.1540286525061" y1="159.671679174228" x2="187.32121292250864" y2="177.89302199529465" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa303)"/><line x1="204.0" y1="115.00000000000001" x2="156.0" y2="115.00000000000001" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa303)"/><line x1="226.15402865250607" y1="70.32832082577205" x2="187.3212129225086" y2="52.10697800470538" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa303)"/><line x1="284.1540286525061" y1="42.71970476156834" x2="269.3212129225086" y2="13.236952756418578" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa303)"/><line x1="355.84597134749384" y1="42.71970476156832" x2="370.67878707749134" y2="13.23695275641856" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa303)"/><line x1="413.84597134749384" y1="70.32832082577202" x2="452.67878707749134" y2="52.10697800470535" style="stroke:var(--accent)" stroke-width="1.8" marker-end="url(#aa303)"/><text x="320" y="108" text-anchor="middle" font-size="14" fill="currentColor">charge Q inside</text><text x="320" y="128" text-anchor="middle" font-size="12" fill="currentColor">volume V</text><text x="500" y="40" text-anchor="start" font-size="13" fill="currentColor">surface S</text><text x="470" y="92" text-anchor="start" font-size="15" fill="currentColor">J</text><text x="320" y="243" text-anchor="middle" font-size="14" fill="currentColor">dQ/dt = −∮ J·da   ⇒   ∂ρ/∂t = −∇·J</text></svg><figcaption>Conservation of charge: current flowing out through the closed surface S must equal the rate at which the charge inside V decreases. This is the continuity equation.</figcaption></figure>
+<h2>8.1.2 Conservation of energy and Poynting’s theorem<span class="badge">Enrichment</span></h2>
+  <p>The force on a charge is <span>\(\vec{F} = q(\vec{E} + \vec{v}\times\vec{B})\)</span>. The work done on a distribution of charge per unit time is <span>\(\int_V \vec{E}\cdot\vec{J}\,d\tau\)</span>, because the magnetic force does no work. Substituting for J from Ampère–Maxwell and using the vector identity for the divergence of a cross product, the field terms can be rearranged into the form</p>
+  <p>\[ \frac{dW}{dt} = -\frac{d}{dt}\int_V u\,d\tau - \oint_S\vec{S}\cdot d\vec{a} \]</p>
+  <p>with energy density <span>\(u = \tfrac{1}{2}\epsilon_0 E^2 + \tfrac{1}{2\mu_0}B^2\)</span> and the Poynting vector <span>\(\vec{S} = \vec{E}\times\vec{B}/\mu_0\)</span>. In a charge-free region this reduces to a local statement:</p>
+  <p>\[ \frac{\partial u}{\partial t} + \nabla\cdot\vec{S} = 0 \]</p>
+  <p>The Poynting vector is the energy flux. Its direction is perpendicular to both fields, and its divergence gives the rate at which the field energy changes at each point.</p>
+
+  <div class="example">
+    <p class="tag">Problem 8.2</p>
+    <p class="question">Take the charging capacitor from Chapter 7, with plates of radius a and gap width w. Find the fields in the gap, the energy density and Poynting vector, and check that the power flowing into the gap equals the rate of increase of the energy stored there.</p>
+    <p>The fields in the gap, with ε₀ = μ₀ = 1, are <span>\(E = It/(\pi a^2)\,\hat{z}\)</span> and <span>\(B = Is/(2\pi a^2)\,\hat{\phi}\)</span>. The energy density is <span>\(u = \tfrac{1}{2}E^2 + \tfrac{1}{2}B^2\)</span>, and the Poynting vector <span>\(\vec{S} = \vec{E}\times\vec{B}\)</span> points radially inward, with magnitude <span>\(I^2 st/(2\pi^2a^4)\)</span>. Energy flows into the gap from the edges, not along the wires. The explorer below computes each quantity at the time you choose and checks the two forms of energy conservation.</p>
+
+    <div class="panel">
+      <canvas id="udens" class="fig" aria-label="Energy density in the gap against distance from the axis"></canvas>
+      <div class="legend"><span class="ink">u(s), energy density</span></div>
+      <canvas id="poy" class="fig" style="margin-top:12px;height:180px" aria-label="Radial Poynting vector in the gap against distance from the axis"></canvas>
+      <div class="legend"><span class="pos">S_s(s), radial Poynting vector (negative = inward)</span></div>
+      <div class="row"><label for="pI">current I</label><input type="range" id="pI" min="0.2" max="3" step="0.1" value="1"><output id="pIv" for="pI"></output></div>
+      <div class="row"><label for="pa">plate radius a</label><input type="range" id="pa" min="0.5" max="2" step="0.05" value="1"><output id="pav" for="pa"></output></div>
+      <div class="row"><label for="pw">gap width w</label><input type="range" id="pw" min="0.1" max="1.5" step="0.05" value="0.5"><output id="pwv" for="pw"></output></div>
+      <div class="row"><label for="pt">time t</label><input type="range" id="pt" min="0.2" max="4" step="0.02" value="2"><output id="ptv" for="pt"></output></div>
+      <div id="poyOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <p class="hint">Units: ε₀ = μ₀ = 1. The energy stored in the gap is found by integrating u over the cylinder, and its rate of change is compared with the power flowing in through the curved surface, −∮S·da.</p>
+  </div>
+</section>
+
+<section id="check">
+  <figure class="sfig"><svg viewBox="0 0 640 248" role="img" aria-label="Poynting flow into a current-carrying resistive wire: E along the wire and B circling it give S pointing radially inward."><defs><marker id="ai114" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa114" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><rect x="150" y="95" width="340" height="40" style="fill:var(--wash);stroke:currentColor" stroke-width="1.8"/><line x1="175" y1="115" x2="300" y2="115" style="stroke:#c2410c" stroke-width="2" marker-end="url(#aa114)"/><line x1="340" y1="115" x2="465" y2="115" style="stroke:#c2410c" stroke-width="2" marker-end="url(#aa114)"/><text x="320" y="110" text-anchor="middle" font-size="12" fill="currentColor">E, I</text><circle cx="190" cy="58" r="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><circle cx="190" cy="58" r="1.6" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="190" cy="172" r="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><line x1="186" y1="168" x2="194" y2="176" style="stroke:currentColor" stroke-width="1.2"/><line x1="194" y1="168" x2="186" y2="176" style="stroke:currentColor" stroke-width="1.2"/><circle cx="320" cy="58" r="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><circle cx="320" cy="58" r="1.6" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="320" cy="172" r="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><line x1="316" y1="168" x2="324" y2="176" style="stroke:currentColor" stroke-width="1.2"/><line x1="324" y1="168" x2="316" y2="176" style="stroke:currentColor" stroke-width="1.2"/><circle cx="450" cy="58" r="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><circle cx="450" cy="58" r="1.6" fill="currentColor" style="stroke:currentColor" stroke-width="1.6"/><circle cx="450" cy="172" r="6" fill="none" style="stroke:currentColor" stroke-width="1.6"/><line x1="446" y1="168" x2="454" y2="176" style="stroke:currentColor" stroke-width="1.2"/><line x1="454" y1="168" x2="446" y2="176" style="stroke:currentColor" stroke-width="1.2"/><line x1="255" y1="20" x2="255" y2="90" style="stroke:var(--accent)" stroke-width="2.2" marker-end="url(#aa114)"/><line x1="255" y1="210" x2="255" y2="140" style="stroke:var(--accent)" stroke-width="2.2" marker-end="url(#aa114)"/><line x1="385" y1="20" x2="385" y2="90" style="stroke:var(--accent)" stroke-width="2.2" marker-end="url(#aa114)"/><line x1="385" y1="210" x2="385" y2="140" style="stroke:var(--accent)" stroke-width="2.2" marker-end="url(#aa114)"/><text x="560" y="60" text-anchor="start" font-size="12" fill="currentColor">B out of page</text><text x="560" y="176" text-anchor="start" font-size="12" fill="currentColor">B into page</text><text x="270" y="15" text-anchor="middle" font-size="13" fill="currentColor">S</text><text x="320" y="232" text-anchor="middle" font-size="12" fill="currentColor">S = E × B/μ₀ points into the wire all round: the energy dissipated as heat arrives through the sides</text></svg><figcaption>Poynting flow into a current-carrying resistive wire: E along the wire and B circling it give S pointing radially inward.</figcaption></figure>
+<h2>Check yourself</h2>
+  <div class="quiz">
+    <div class="q" data-why="The continuity equation follows from the divergence of Ampère–Maxwell and Gauss’s law. It expresses local conservation of charge.">
+      <p class="stem">The equation of continuity states that</p>
+      <button data-ok="0">charge is created at a constant rate everywhere.</button>
+      <button data-ok="1">∂ρ/∂t = −∇·J, so charge in a region changes only by the current flowing across its boundary.</button>
+      <button data-ok="0">the total current through any closed surface is always zero.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="S = E×B/μ0 is the energy flux, and ∂u/∂t + ∇·S = 0 is energy conservation in a charge-free region.">
+      <p class="stem">The Poynting vector S = E×B/μ₀ represents</p>
+      <button data-ok="0">the momentum density of the field.</button>
+      <button data-ok="1">the energy flux, the rate of energy flow per unit area.</button>
+      <button data-ok="0">the electric potential of the field.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="The Poynting theorem in a charge-free region is a continuity equation for field energy: whatever energy leaves a region through its surface must have been drawn from the field inside.">
+      <p class="stem">In a charge-free region, Poynting’s theorem says</p>
+      <button data-ok="0">the field energy in the region is always constant.</button>
+      <button data-ok="1">∂u/∂t + ∇·S = 0, so field energy changes only through flux across the boundary.</button>
+      <button data-ok="0">the magnetic energy is always larger than the electric energy.</button>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>Keep in mind</h2>
+  <ul class="takeaways">
+    <li>Local conservation of charge, ∂ρ/∂t = −∇·J, follows from Maxwell’s equations.</li>
+    <li>The work done on charges can be rewritten as the change in field energy plus a flux term through the Poynting vector, S = E×B/μ₀.</li>
+    <li>In a charge-free region, ∂u/∂t + ∇·S = 0, with u = ε₀E²/2 + B²/2μ₀.</li>
+    <li>For the charging capacitor, the energy enters the gap through the edges, with the Poynting vector pointing radially inward.</li>
+  </ul>
+</section>
+
+
+  <section id="practice" class="practice">
+    <h2>Exam practice</h2>
+    <p>Questions in the style of the end semester paper: 3 marks for short answers, 5 marks for short essays. Try each before opening the answer.</p>
+    <div class="q"><p class="mark">3 marks</p><p>State the equation of continuity in integral and differential form.</p><details><summary>Show answer</summary><p>\[\frac{dQ}{dt}=-\oint\vec J\cdot d\vec a,\qquad\frac{\partial\rho}{\partial t}=-\nabla\cdot\vec J.\] The charge inside a region changes only through the current crossing its boundary. This is local conservation of charge.</p></details></div><div class="q"><p class="mark">3 marks</p><p>Show how the continuity equation follows from the divergence of the Ampère–Maxwell law.</p><details><summary>Show answer</summary><p>Take the divergence of \(\nabla\times\vec B=\mu_0\vec J+\mu_0\epsilon_0\,\partial\vec E/\partial t\). The left side is zero, so \(0=\mu_0\nabla\cdot\vec J+\mu_0\epsilon_0\,\partial(\nabla\cdot\vec E)/\partial t\). With Gauss’s law \(\nabla\cdot\vec E=\rho/\epsilon_0\), this is \(\nabla\cdot\vec J=-\partial\rho/\partial t\).</p></details></div><div class="q"><p class="mark">5 marks</p><p>Starting from the continuity equation, show that the charge in a volume can change only by current across its boundary, and state Poynting’s theorem. Enrichment: what is the Poynting vector?</p><details><summary>Show answer</summary><p>Integrate \(\partial\rho/\partial t=-\nabla\cdot\vec J\) over a volume \(V\) and use the divergence theorem: \(\dfrac{d}{dt}\int_V\rho\,d\tau=-\oint_S\vec J\cdot d\vec a\). So the charge inside changes only by the current crossing the surface \(S\), and because the equation holds at each point, charge cannot disappear in one place and reappear in another without crossing the space between.</p><p>Poynting’s theorem: \[\frac{dW}{dt}=-\frac{d}{dt}\int_V u\,d\tau-\oint_S\vec S\cdot d\vec a,\] with \(u=\tfrac12\epsilon_0E^2+\tfrac{1}{2\mu_0}B^2\) and \(\vec S=\vec E\times\vec B/\mu_0\). The work done on the charges equals the decrease in field energy minus the energy that flows out. The Poynting vector is the energy flux, the energy crossing unit area per unit time, perpendicular to \(\vec E\) and \(\vec B\).</p></details></div>
+  </section>
+  <footer class="source">Adapted from Griffiths, <em>Introduction to Electrodynamics</em> (4th ed.), §8.1, and the chapter notes at <a href="https://peppyhare.github.io/r/notes/griffiths/ch8-1/">peppyhare.github.io</a>.</footer>
+  <nav class="pager" aria-label="Lesson navigation"><a href="g-7-3.html">Previous: Maxwell’s Equations</a><a href="g-9-1.html">Next: Electromagnetic Waves in One Dimension</a></nav>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+  function fit(c) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h, ctx };
+  }
+
+  [['pI', 'pIv'], ['pa', 'pav'], ['pw', 'pwv'], ['pt', 'ptv']].forEach(([id, out]) => {
+    const f = () => { $(out).textContent = $(id).value; };
+    $(id).addEventListener('input', f);
+    f();
+  });
+
+  // Fields in the gap, ε₀ = μ₀ = 1
+  function fields(s, t, I, a) {
+    const E = I * t / (Math.PI * a * a);             // along z
+    const B = I * s / (2 * Math.PI * a * a);         // along φ̂
+    return { E, B };
+  }
+  const u = (s, t, I, a) => { const f = fields(s, t, I, a); return 0.5 * f.E * f.E + 0.5 * f.B * f.B; };
+  // S = E×B/μ₀: ẑ × φ̂ = −ŝ, so the radial component is −EB (inward)
+  const Sr = (s, t, I, a) => { const f = fields(s, t, I, a); return -f.E * f.B; };
+
+  // energy stored in the gap, U(t) = ∫₀ᵃ u · 2πs w ds
+  function gapEnergy(t, I, a, w) {
+    const N = 800, ds = a / N;
+    let sum = 0;
+    for (let i = 0; i < N; i++) {
+      const s = (i + 0.5) * ds;
+      sum += u(s, t, I, a) * 2 * Math.PI * s * w * ds;
+    }
+    return sum;
+  }
+
+  function draw() {
+    const I = +$('pI').value, a = +$('pa').value, w = +$('pw').value, t = +$('pt').value;
+
+    // energy density plot
+    {
+      const { w: W, h: H, ctx } = fit($('udens'));
+      const pad = 22, smax = a * 1.15;
+      const umax = u(a, t, I, a) * 1.2 + 1e-9;
+      const X = (s) => pad + s / smax * (W - 2 * pad);
+      const Y = (y) => H - pad - y / umax * (H - 2 * pad);
+      ctx.clearRect(0, 0, W, H);
+      ctx.strokeStyle = css('--rule'); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(smax), Y(0)); ctx.stroke();
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath(); ctx.moveTo(X(a), pad); ctx.lineTo(X(a), H - pad); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.strokeStyle = css('--ink'); ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let i = 0; i <= 300; i++) {
+        const s = smax * i / 300;
+        i === 0 ? ctx.moveTo(X(s), Y(u(s, t, I, a))) : ctx.lineTo(X(s), Y(u(s, t, I, a)));
+      }
+      ctx.stroke();
+      ctx.fillStyle = css('--muted'); ctx.font = '13px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'right'; ctx.fillText('s', W - pad, H - 4);
+    }
+
+    // Poynting vector plot
+    {
+      const { w: W, h: H, ctx } = fit($('poy'));
+      const pad = 22, smax = a * 1.15;
+      const smag = Math.abs(Sr(a, t, I, a)) * 1.3 + 1e-9;
+      const X = (s) => pad + s / smax * (W - 2 * pad);
+      const Y = (y) => H / 2 - y / smag * (H / 2 - pad);
+      ctx.clearRect(0, 0, W, H);
+      ctx.strokeStyle = css('--rule'); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(smax), Y(0)); ctx.stroke();
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath(); ctx.moveTo(X(a), pad); ctx.lineTo(X(a), H - pad); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.strokeStyle = css('--pos'); ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let i = 0; i <= 300; i++) {
+        const s = smax * i / 300;
+        i === 0 ? ctx.moveTo(X(s), Y(Sr(s, t, I, a))) : ctx.lineTo(X(s), Y(Sr(s, t, I, a)));
+      }
+      ctx.stroke();
+      ctx.fillStyle = css('--muted'); ctx.font = '13px "IBM Plex Mono", monospace';
+      ctx.textAlign = 'right'; ctx.fillText('s', W - pad, H - 4);
+    }
+
+    // numerical checks
+    const h = 1e-4;
+    const dUdt = (gapEnergy(t + h, I, a, w) - gapEnergy(t - h, I, a, w)) / (2 * h);
+    const U = gapEnergy(t, I, a, w);
+    // power flowing in through the curved surface at s = a: −∮S·da = −S_r(a)·2πa w
+    const Pin = -Sr(a, t, I, a) * 2 * Math.PI * a * w;
+    // divergence check at an interior point: ∂u/∂t + (1/s) d(sS_s)/ds should vanish
+    const s0 = 0.6 * a;
+    const dudt = (u(s0, t + h, I, a) - u(s0, t - h, I, a)) / (2 * h);
+    const ds2 = 1e-4;
+    const divS = (1 / s0) * ((s0 + ds2) * Sr(s0 + ds2, t, I, a) - (s0 - ds2) * Sr(s0 - ds2, t, I, a)) / (2 * ds2);
+    const Eclosed = I * t / (Math.PI * a * a);
+    $('poyOut').innerHTML =
+      `E = It/(πa²) = ${Eclosed.toFixed(4)} (along ẑ), B(a) = I a/(2πa²) = ${(I / (2 * Math.PI * a)).toFixed(4)} (along φ̂)<br>` +
+      `S_s(a) = −I²at/(2π²a⁴) = ${Sr(a, t, I, a).toFixed(5)} (inward)<br>` +
+      `∂u/∂t + ∇·S at s = 0.6a: ${(dudt + divS).toExponential(2)} (≈ 0 in the gap)<br>` +
+      `energy in gap U(t) = ${U.toFixed(5)}, dU/dt = ${dUdt.toFixed(5)}<br>` +
+      `power into gap −∮S·da = ${Pin.toFixed(5)} ${Math.abs(Pin - dUdt) < 1e-3 * Math.max(1, Math.abs(Pin)) ? '(matches dU/dt)' : '(check numerics)'}`;
+  }
+
+  ['pI', 'pa', 'pw', 'pt'].forEach((id) => $(id).addEventListener('input', draw));
+  window.addEventListener('resize', draw);
+
+  // Quiz
+  document.querySelectorAll('.quiz .q').forEach((q) => {
+    q.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const ok = b.dataset.ok === '1';
+        q.querySelectorAll('button').forEach((x) => {
+          x.disabled = true;
+          if (x.dataset.ok === '1') x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        q.querySelector('.fb').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.dataset.why;
+      });
+    });
+  });
+
+  draw();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">MG4DSCPHY201 · Electromagnetic Theory · 4 credits · 60 hours<br>This page is maintained by: <strong>Dr. Noble P. Abraham</strong>, Mar Thoma College, Tiruvalla</div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

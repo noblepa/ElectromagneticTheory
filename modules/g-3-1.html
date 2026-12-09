@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laplace’s Equation · Electromagnetic Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/units.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Electromagnetic Theory</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">Syllabus</a><a href="../modules/module-1.html" aria-current="page">Module 1</a><a href="../modules/module-2.html">Module 2</a><a href="../modules/module-3.html">Module 3</a><a href="../modules/module-4.html">Module 4</a><a href="../resources.html">Resources</a></nav>
+  </div>
+</header>
+<main id="main"><noscript><p class="fig-note">The interactive explorers on this page need JavaScript. The text and figures are still available.</p></noscript>
+
+<div class="unit">
+  <p class="crumbs"><a href="module-1.html">Module 1 · Electrostatics</a> › Laplace’s Equation</p>
+  <h1>Laplace’s Equation</h1>
+  <p class="lede">Find the field of a charge distribution by first finding the potential. Where there is no charge, the potential obeys Laplace’s equation, and its solutions are unusually tame. This page lets you see why.</p>
+  <div class="meta"><span>Unit 1.3</span><span>Griffiths §3.1</span><span><a href="../about.html#co1">CO 1</a>, <a href="../about.html#co2">CO 2</a></span><span>Enrichment</span></div>
+  <div class="key"><p><strong>Enrichment.</strong> This lesson goes beyond the syllabus wording for unit 1.3. Read it for depth, and treat it as extra unless your instructor says otherwise.</p></div>
+  <div class="goals"><h2>Syllabus coverage</h2><p><strong>Unit 1.3 Electric potential.</strong> Electric potential, Poisson’s Equation and Laplace’s Equation, Potential of a localized charge distribution, Boundary Conditions.</p>
+    <h2>By the end of this lesson you should be able to</h2><ul><li>State Laplace’s equation and the averaging and no-extrema properties of its solutions.</li><li>Solve it in one dimension and explain relaxation in two.</li><li>State and use the first uniqueness theorem.</li></ul></div>
+  
+
+<section id="intro">
+  <h2>3.1.1 Introduction</h2>
+  <p>In principle Coulomb’s law gives the field directly, but the integrals are hard for anything beyond the simplest configurations. Symmetry and Gauss’s law help sometimes. The more general strategy is to compute the potential first, which needs a simpler scalar integral. When charge is free to move, as on conductors, the charge density is not known in advance, and it is more useful to work with the differential form.</p>
+  <p>Poisson’s equation <span>\(\nabla^2 V = -\rho/\epsilon_0\)</span> covers all cases. Where <span>\(\rho = 0\)</span>, it reduces to Laplace’s equation:</p>
+  <p>\[ \nabla^2 V = 0 \]</p>
+  <p>Solutions are called harmonic functions. The same equation appears in gravitation, heat flow, fluid flow, and the shapes of soap films, so the properties we find here apply well beyond electrostatics. We start with one and two dimensions, where you can picture the solutions, and then extend the results to three.</p>
+</section>
+
+<section id="oned">
+  <h2>3.1.2 Laplace’s equation in one dimension</h2>
+  <p>If V depends only on x, the equation is <span>\(d^2V/dx^2 = 0\)</span>, whose general solution is a straight line, <span>\(V = mx + b\)</span>. Two constants need two boundary conditions. Specify the values at both ends and the line is fixed.</p>
+  <p>Two features of that line carry over to higher dimensions. First, <span>\(V(x)\)</span> is the average of its values a distance <span>\(a\)</span> to either side:</p>
+  <p>\[ V(x) = \tfrac{1}{2}\left[V(x+a) + V(x-a)\right] \]</p>
+  <p>Laplace’s equation is an averaging rule. Second, there are no local maxima or minima in the interior, since a maximum would sit above its own average. The extreme values must lie on the boundary.</p>
+
+  <div class="panel">
+    <canvas id="rod" class="fig" aria-label="Straight-line potential between two fixed ends"></canvas>
+    <div class="legend"><span class="ink">V(x) on the rod</span><span class="pos">averaging probe</span></div>
+    <div class="row"><label for="ra">left end V(0)</label><input type="range" id="ra" min="-2" max="2" step="0.1" value="3"><output id="rav" for="ra"></output></div>
+    <div class="row"><label for="rb">right end V(1)</label><input type="range" id="rb" min="-2" max="2" step="0.1" value="0"><output id="rbv" for="rb"></output></div>
+    <div class="row"><label for="rx">point x</label><input type="range" id="rx" min="0.05" max="0.95" step="0.01" value="0.4"><output id="rxv" for="rx"></output></div>
+    <div class="row"><label for="rh">step a</label><input type="range" id="rh" min="0.02" max="0.4" step="0.01" value="0.15"><output id="rhv" for="rh"></output></div>
+    <div id="rodOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">The line is fixed entirely by its endpoints. The averaging check gives the same number as V(x) for any step a, which is what Laplace’s equation demands.</p>
+</section>
+
+<section id="twod">
+  <h2>3.1.3 Laplace’s equation in two dimensions</h2>
+  <p>In two dimensions the equation is a partial differential equation, and the general solution contains no finite set of constants. There is no closed form to write down, but there are properties that every solution shares.</p>
+  <p>A useful picture is a rubber membrane stretched over a wavy frame. Its height above each point satisfies Laplace’s equation in the small-slope limit. Two properties follow. First, the value at any point is the average of the values on a circle around it. Second, there are no hills or valleys inside the region, so extremes appear only on the boundary.</p>
+  <p>The averaging property suggests a way to solve the equation numerically, called relaxation. Fix the boundary, guess the interior, and replace each interior value with the average of its four neighbours. Repeat until the numbers stop changing. The explorer below does exactly that on a grid of 48 by 48 points. Set the four edge values, run the relaxation, and watch the solution settle.</p>
+
+  <div class="panel">
+    <canvas id="grid" class="fig crosshair" style="height:auto;aspect-ratio:1" aria-label="Relaxation solution of Laplace’s equation on a square grid"></canvas>
+    <div class="legend"><span class="pos">positive V</span><span class="neg">negative V</span></div>
+    <div class="row"><label for="bt">top edge</label><input type="range" id="bt" min="-1" max="1" step="0.1" value="1"><output id="btv" for="bt"></output></div>
+    <div class="row"><label for="bb">bottom edge</label><input type="range" id="bb" min="-1" max="1" step="0.1" value="-1"><output id="bbv" for="bb"></output></div>
+    <div class="row"><label for="bl">left edge</label><input type="range" id="bl" min="-1" max="1" step="0.1" value="0"><output id="blv" for="bl"></output></div>
+    <div class="row"><label for="br">right edge</label><input type="range" id="br" min="-1" max="1" step="0.1" value="0"><output id="brv" for="br"></output></div>
+    <div class="btns">
+      <button class="btn" id="run">run</button>
+      <button class="btn" id="step">one sweep</button>
+      <button class="btn" id="zero">reset interior to 0</button>
+      <button class="btn" id="rand">random start</button>
+    </div>
+    <div id="gridOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">Tap a point to probe it. The readout compares its value with the average of its four neighbours. Both numbers agree once the relaxation has converged, whatever the starting guess. Try “random start” and see that the same final picture appears.</p>
+
+  <details>
+    <summary>Why the relaxation converges</summary>
+    <p>Each sweep replaces every interior point by the average of its neighbours. A value that is too high pulls down its neighbours, and one that is too low pulls them up. The largest change shrinks steadily with each sweep, and the process stops when the solution has no further room to adjust. That final state satisfies the averaging rule at every point, which is the discrete form of Laplace’s equation.</p>
+  </details>
+</section>
+
+<section id="threed">
+  <h2>3.1.4 Laplace’s equation in three dimensions</h2>
+  <p>Here we cannot write down solutions or draw a rubber sheet, but the same two properties hold. The value at a point equals the average over a sphere centred on it, and there are no interior extrema.</p>
+  <p>Griffiths proves the averaging property for a point charge outside a sphere of radius <span>\(R\)</span>. Write the potential of the charge at a point on the sphere, average it over the surface, and the result equals the potential at the centre. Superposition then carries the result to any collection of charges outside. Since the potential of a charge outside the sphere is harmonic inside it, the same averaging holds there too.</p>
+
+  <div class="panel">
+    <div class="row"><label for="sd">charge distance d</label><input type="range" id="sd" min="1.2" max="5" step="0.1" value="2.4"><output id="sdv" for="sd"></output></div>
+    <div class="row"><label for="sR">sphere radius R</label><input type="range" id="sR" min="0.2" max="1.1" step="0.05" value="0.8"><output id="sRv" for="sR"></output></div>
+    <div id="sphOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">A point charge q = 1 sits at height d on the z-axis, with ε₀ = 1 (so the prefactor is 1/4π). The sphere of radius R is centred at the origin, and d is always larger than R.</p>
+</section>
+
+<section id="uniqueness">
+  <h2>3.1.5 Boundary conditions and uniqueness</h2>
+  <p>Laplace’s equation alone does not determine V. In one dimension two boundary conditions are needed. In two or three dimensions, specifying the value of V everywhere on the boundary is enough to fix the solution uniquely. That is the first uniqueness theorem.</p>
+  <p>Its proof is short. Suppose two solutions agree on the boundary. Their difference is harmonic and vanishes on the boundary. Since a harmonic function has no interior extrema, the difference must be zero everywhere. The same idea extends to Poisson’s equation: specifying the charge density in the region together with V on the boundary also fixes V uniquely.</p>
+  <p>The relaxation explorer is a physical version of this argument. Different starting guesses converge to the same answer, because the boundary values leave only one harmonic function consistent with them.</p>
+
+  <div class="example">
+    <p class="tag">Example 3.1</p>
+    <p class="question">Show that the potential is constant inside an empty cavity surrounded by a conductor.</p>
+    <p>The wall is an equipotential with value <span>\(V_0\)</span>, and the interior potential satisfies Laplace’s equation. The constant <span>\(V = V_0\)</span> is a solution that matches the boundary, so by uniqueness it is the only solution. The field inside is therefore zero, which is the same result we reached in Section 2.5 by a different route.</p>
+  </div>
+</section>
+
+<section id="conductors">
+  <h2>3.1.6 Conductors and the second uniqueness theorem</h2>
+  <p>Often the potential on the boundary is not known. Instead we know the total charge on each conductor. In that case the second uniqueness theorem says the field is still determined uniquely, as long as the charge density in the region and the total charge on each conductor are specified.</p>
+  <p>The proof uses the difference of two candidate fields. That difference is divergence-free and has zero net flux through each conductor, and the potential difference is constant on each conductor. Multiplying by that potential and integrating gives the total field energy of the difference, which must therefore vanish. So the field of the difference is zero, and the two candidates are the same.</p>
+  <p>A neat consequence follows. Four conductors carry charges ±Q, arranged so each positive charge sits near a negative one. Joining them in pairs with thin wires looks as if it should leave things unchanged, but it does not. The charges flow along the wires and cancel, leaving zero field, and the uniqueness theorem says that is the only possible outcome.</p>
+</section>
+
+<section id="check">
+  <h2>Check yourself</h2>
+  <div class="quiz">
+    <div class="q" data-why="The potential in one dimension satisfies d²V/dx² = 0, which is a straight line. Mx + b is the general solution.">
+      <p class="stem">In one dimension, the solutions of Laplace’s equation are</p>
+      <button data-ok="0">exponentials e^(kx).</button>
+      <button data-ok="1">straight lines V = mx + b.</button>
+      <button data-ok="0">parabolas with a single maximum.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="A harmonic function cannot have an interior maximum or minimum. Any interior extremum would be inconsistent with the averaging property.">
+      <p class="stem">A solution of Laplace’s equation in a region with no charge can have</p>
+      <button data-ok="0">a local maximum in the interior.</button>
+      <button data-ok="1">its extreme values only on the boundary.</button>
+      <button data-ok="0">a local minimum in the interior but no maximum.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="Uniqueness means the boundary values fix the interior solution. Changing the starting guess only changes the route, not the endpoint.">
+      <p class="stem">Two relaxation runs start from different interior guesses but share the same boundary values. Their final solutions</p>
+      <button data-ok="0">will generally differ.</button>
+      <button data-ok="1">are the same, by the uniqueness theorem.</button>
+      <button data-ok="0">depend on how many sweeps were run, even after convergence.</button>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>Keep in mind</h2>
+  <ul class="takeaways">
+    <li>Where there is no charge, V obeys Laplace’s equation. Solutions are harmonic functions.</li>
+    <li>A harmonic function equals its average over any circle or sphere centred on the point, and it has no interior extrema.</li>
+    <li>Specifying V on a boundary fixes the solution in that region uniquely.</li>
+    <li>For conductors, specifying the total charge on each one also fixes the field uniquely.</li>
+  </ul>
+</section>
+
+
+  <section id="practice" class="practice">
+    <h2>Exam practice</h2>
+    <p>Questions in the style of the end semester paper: 3 marks for short answers, 5 marks for short essays. Try each before opening the answer.</p>
+    <div class="q"><p class="mark">3 marks</p><p>State Laplace’s equation and two properties of its solutions.</p><details><summary>Show answer</summary><p>In a region with no charge, \(\nabla^2V=0\). (i) The value of \(V\) at a point equals its average over any sphere (circle in two dimensions) centred on that point. (ii) \(V\) has no local maximum or minimum in the interior, so its extreme values lie on the boundary.</p></details></div><div class="q"><p class="mark">3 marks</p><p>State the first uniqueness theorem.</p><details><summary>Show answer</summary><p>The solution of Laplace’s equation in a volume is uniquely determined if the value of \(V\) is specified on the whole boundary surface. The same holds for Poisson’s equation when \(\rho\) is also given.</p></details></div><div class="q"><p class="mark">5 marks</p><p>Prove the first uniqueness theorem.</p><details><summary>Show answer</summary><p>Suppose \(V_1\) and \(V_2\) both satisfy Laplace’s equation and take the same values on the boundary. Let \(V_3=V_1-V_2\). Laplace’s equation is linear, so \(\nabla^2V_3=0\), and \(V_3=0\) on the boundary.</p><p>A solution of Laplace’s equation has no interior maximum or minimum, so its largest and smallest values occur on the boundary, where \(V_3=0\). Hence \(V_3=0\) everywhere, and \(V_1=V_2\).</p></details></div>
+  </section>
+  <footer class="source">Adapted from Griffiths, <em>Introduction to Electrodynamics</em> (4th ed.), §3.1, and the chapter notes at <a href="https://peppyhare.github.io/r/notes/griffiths/ch3-1/">peppyhare.github.io</a>.</footer>
+  <nav class="pager" aria-label="Lesson navigation"><a href="unit-1-3.html">Previous: Electric Potential</a><a href="unit-1-4.html">Next: Work and Energy in Electrostatics</a></nav>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const PI4 = 4 * Math.PI;
+
+  function fit(c) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h, ctx };
+  }
+
+  // Slider readouts
+  ['ra', 'rb', 'rx', 'rh', 'bt', 'bb', 'bl', 'br', 'sd', 'sR'].forEach((id) => {
+    const out = () => { $(id + 'v').textContent = $(id).value; };
+    $(id).addEventListener('input', out);
+    out();
+  });
+
+  // ---------- 3.1.2: one dimension ----------
+  function drawRod() {
+    const a = +$('ra').value, b = +$('rb').value, x = +$('rx').value, hstep = +$('rh').value;
+    const V = (t) => a + (b - a) * t;               // linear solution on [0, 1]
+    const { w, h, ctx } = fit($('rod'));
+    const pad = 22;
+    const ymin = Math.min(a, b) - 0.5, ymax = Math.max(a, b) + 0.5;
+    const X = (t) => pad + t * (w - 2 * pad);
+    const Y = (v) => h - pad - (v - ymin) / (ymax - ymin) * (h - 2 * pad);
+    const ink = css('--ink'), muted = css('--muted'), rule = css('--rule'), pos = css('--pos');
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = rule; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(1), Y(0)); ctx.stroke();
+    ctx.strokeStyle = ink; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(X(0), Y(V(0))); ctx.lineTo(X(1), Y(V(1))); ctx.stroke();
+
+    // boundary dots
+    ctx.fillStyle = ink;
+    ctx.beginPath(); ctx.arc(X(0), Y(a), 5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(X(1), Y(b), 5, 0, Math.PI * 2); ctx.fill();
+
+    // averaging probe at x with step a
+    const left = x - hstep, right = x + hstep;
+    const avg = 0.5 * (V(left) + V(right));
+    ctx.strokeStyle = pos; ctx.setLineDash([3, 4]); ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(X(left), Y(V(left))); ctx.lineTo(X(x), Y(avg)); ctx.lineTo(X(right), Y(V(right))); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = pos;
+    ctx.beginPath(); ctx.arc(X(x), Y(V(x)), 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('V(0)', X(0) + 4, Y(a) - 8);
+    ctx.fillText('V(1)', X(1) - 36, Y(b) - 8);
+
+    $('rodOut').innerHTML =
+      `V(x) = ${V(x).toFixed(4)}<br>` +
+      `½[V(x+a) + V(x−a)] = ${avg.toFixed(4)} &nbsp;(a = ${hstep.toFixed(2)})<br>` +
+      `slope = V(1) − V(0) = ${(b - a).toFixed(2)}, constant everywhere on the rod`;
+  }
+
+  // ---------- 3.1.3: relaxation on a grid ----------
+  const N = 48;
+  let grid = new Float64Array(N * N);
+  let running = false, sweeps = 0, lastChange = 0, probe = null;
+
+  function idx(i, j) { return j * N + i; }
+
+  function applyBoundary() {
+    const bt = +$('bt').value, bb = +$('bb').value, bl = +$('bl').value, br = +$('br').value;
+    for (let k = 0; k < N; k++) {
+      grid[idx(0, k)] = bl;          // left edge (x = 0)
+      grid[idx(N - 1, k)] = br;      // right edge (x = N − 1)
+      grid[idx(k, 0)] = bt;          // top edge (y = 0)
+      grid[idx(k, N - 1)] = bb;      // bottom edge
+    }
+  }
+
+  function sweep() {
+    let change = 0;
+    for (let j = 1; j < N - 1; j++) {
+      for (let i = 1; i < N - 1; i++) {
+        const k = idx(i, j);
+        const nv = 0.25 * (grid[k - 1] + grid[k + 1] + grid[k - N] + grid[k + N]);
+        const d = Math.abs(nv - grid[k]);
+        if (d > change) change = d;
+        grid[k] = nv;
+      }
+    }
+    lastChange = change;
+    sweeps++;
+  }
+
+  function colour(v) {
+    const t = Math.max(-1, Math.min(1, v));
+    const PAPER = [245, 241, 232], POSC = [184, 67, 42], NEGC = [45, 95, 139];
+    const base = t >= 0 ? POSC : NEGC;
+    const a = Math.abs(t);
+    return [0, 1, 2].map((c) => Math.round(PAPER[c] + (base[c] - PAPER[c]) * a));
+  }
+
+  function drawGrid() {
+    const { w, h, ctx } = fit($('grid'));
+    const off = document.createElement('canvas');
+    off.width = N; off.height = N;
+    const octx = off.getContext('2d');
+    const img = octx.createImageData(N, N);
+    for (let j = 0; j < N; j++) {
+      for (let i = 0; i < N; i++) {
+        const [r, g, b] = colour(grid[idx(i, j)]);
+        const p = (j * N + i) * 4;
+        img.data[p] = r; img.data[p + 1] = g; img.data[p + 2] = b; img.data[p + 3] = 255;
+      }
+    }
+    octx.putImageData(img, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(off, 0, 0, w, h);
+
+    if (probe) {
+      const px = (probe.i + 0.5) / N * w, py = (probe.j + 0.5) / N * h;
+      ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2);
+      ctx.strokeStyle = css('--ink'); ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = css('--ink'); ctx.fill();
+    }
+  }
+
+  function gridReadout() {
+    let interiorMax = -Infinity, interiorMin = Infinity;
+    for (let j = 1; j < N - 1; j++) {
+      for (let i = 1; i < N - 1; i++) {
+        const v = grid[idx(i, j)];
+        if (v > interiorMax) interiorMax = v;
+        if (v < interiorMin) interiorMin = v;
+      }
+    }
+    const bmax = Math.max(+$('bt').value, +$('bb').value, +$('bl').value, +$('br').value);
+    const bmin = Math.min(+$('bt').value, +$('bb').value, +$('bl').value, +$('br').value);
+    let probeText = 'tap the grid to probe a point';
+    if (probe) {
+      const k = idx(probe.i, probe.j);
+      const v = grid[k];
+      const avg = 0.25 * (grid[k - 1] + grid[k + 1] + grid[k - N] + grid[k + N]);
+      probeText = `probe V = ${v.toFixed(4)}, average of 4 neighbours = ${avg.toFixed(4)}`;
+    }
+    $('gridOut').innerHTML =
+      `sweeps: ${sweeps} &nbsp; largest change last sweep: ${lastChange.toExponential(2)}<br>` +
+      `interior range: [${interiorMin.toFixed(3)}, ${interiorMax.toFixed(3)}]<br>` +
+      `boundary range: [${bmin.toFixed(2)}, ${bmax.toFixed(2)}] &nbsp;(interior stays inside it)<br>` +
+      probeText;
+  }
+
+  function refreshGrid() {
+    applyBoundary();
+    drawGrid();
+    gridReadout();
+  }
+
+  function runLoop() {
+    if (!running) return;
+    for (let s = 0; s < 15; s++) sweep();
+    drawGrid();
+    gridReadout();
+    if (lastChange < 1e-6) { running = false; $('run').textContent = 'run'; return; }
+    requestAnimationFrame(runLoop);
+  }
+
+  $('run').addEventListener('click', () => {
+    running = !running;
+    $('run').textContent = running ? 'pause' : 'run';
+    if (running) runLoop();
+  });
+  $('step').addEventListener('click', () => { running = false; $('run').textContent = 'run'; sweep(); refreshGrid(); });
+  $('zero').addEventListener('click', () => {
+    running = false; $('run').textContent = 'run';
+    grid.fill(0); sweeps = 0; lastChange = 0; refreshGrid();
+  });
+  $('rand').addEventListener('click', () => {
+    running = false; $('run').textContent = 'run';
+    for (let j = 1; j < N - 1; j++) for (let i = 1; i < N - 1; i++) grid[idx(i, j)] = Math.random() * 2 - 1;
+    sweeps = 0; lastChange = 0; refreshGrid();
+  });
+
+  $('grid').addEventListener('click', (e) => {
+    const r = $('grid').getBoundingClientRect();
+    const i = Math.min(N - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * N)));
+    const j = Math.min(N - 1, Math.max(0, Math.floor((e.clientY - r.top) / r.height * N)));
+    probe = { i, j };
+    refreshGrid();
+  });
+
+  // ---------- 3.1.4: sphere average of a point charge ----------
+  const NFIB = 3000;
+  const SPH = [];
+  for (let k = 0; k < NFIB; k++) {
+    const y = 1 - 2 * (k + 0.5) / NFIB;
+    const rr = Math.sqrt(1 - y * y);
+    const phi = k * Math.PI * (3 - Math.sqrt(5));
+    SPH.push([rr * Math.cos(phi), y, rr * Math.sin(phi)]);
+  }
+
+  function drawSphereAverage() {
+    const d = +$('sd').value, R = +$('sR').value;
+    const q = 1;
+    let sum = 0;
+    for (const n of SPH) {
+      const x = R * n[0], y = R * n[1], z = R * n[2];
+      const dist = Math.sqrt(x * x + y * y + (z - d) * (z - d));
+      sum += q / (PI4 * dist);
+    }
+    const avg = sum / NFIB;                          // equal-area weights on the sphere
+    const centre = q / (PI4 * d);                    // potential of the charge at the origin
+    $('sphOut').innerHTML =
+      `average of V over the sphere = ${avg.toFixed(6)}<br>` +
+      `V at the centre (origin)     = ${centre.toFixed(6)}<br>` +
+      `difference = ${(avg - centre).toExponential(2)}<br>` +
+      `The average equals the centre value, as the mean-value property requires.`;
+  }
+
+  // ---------- Wiring ----------
+  function updateAll() {
+    drawRod();
+    drawSphereAverage();
+    drawGrid();
+    gridReadout();
+  }
+  ['bt', 'bb', 'bl', 'br'].forEach((id) => {
+    $(id).addEventListener('input', () => { applyBoundary(); drawGrid(); gridReadout(); });
+  });
+  ['ra', 'rb', 'rx', 'rh', 'sd', 'sR'].forEach((id) => {
+    $(id).addEventListener('input', () => { drawRod(); drawSphereAverage(); });
+  });
+  window.addEventListener('resize', updateAll);
+
+  // Quiz
+  document.querySelectorAll('.quiz .q').forEach((q) => {
+    q.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const ok = b.dataset.ok === '1';
+        q.querySelectorAll('button').forEach((x) => {
+          x.disabled = true;
+          if (x.dataset.ok === '1') x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        q.querySelector('.fb').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.dataset.why;
+      });
+    });
+  });
+
+  applyBoundary();
+  updateAll();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">MG4DSCPHY201 · Electromagnetic Theory · 4 credits · 60 hours<br>This page is maintained by: <strong>Dr. Noble P. Abraham</strong>, Mar Thoma College, Tiruvalla</div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electromagnetic Waves in Matter · Electromagnetic Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/units.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Electromagnetic Theory</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">Syllabus</a><a href="../modules/module-1.html">Module 1</a><a href="../modules/module-2.html">Module 2</a><a href="../modules/module-3.html">Module 3</a><a href="../modules/module-4.html" aria-current="page">Module 4</a><a href="../resources.html">Resources</a></nav>
+  </div>
+</header>
+<main id="main"><noscript><p class="fig-note">The interactive explorers on this page need JavaScript. The text and figures are still available.</p></noscript>
+
+<div class="unit">
+  <p class="crumbs"><a href="module-4.html">Module 4 · Maxwell’s Equations</a> › Electromagnetic Waves in Matter</p>
+  <h1>Electromagnetic Waves in Matter</h1>
+  <p class="lede">In a medium the speed of light drops by the index of refraction. Where two media meet, part of the wave reflects and part transmits, and the fractions depend on the indices and on the angle of incidence.</p>
+  <div class="meta"><span>Unit 4.3</span><span>Griffiths §9.3</span><span><a href="../about.html#co7">CO 7</a></span><span>Enrichment</span></div>
+  <div class="key"><p><strong>Enrichment.</strong> This lesson goes beyond the syllabus wording for unit 4.3. Read it for depth, and treat it as extra unless your instructor says otherwise.</p></div>
+  <div class="goals"><h2>Syllabus coverage</h2><p><strong>Unit 4.3 Continuity equation and wave equation.</strong> Continuity equation. Wave equation for E and B in vacuum.</p>
+    <h2>By the end of this lesson you should be able to</h2><ul><li>Relate the wave speed in a medium to the index of refraction.</li><li>Find the reflected and transmitted intensities at normal incidence.</li><li>State Snell’s law, the critical angle and the Brewster angle.</li></ul></div>
+  
+
+<section id="linear">
+  <h2>9.3.1 Propagation in linear media</h2>
+  <p>In a charge-free linear medium, with <span>\(\vec{D} = \epsilon\vec{E}\)</span> and <span>\(\vec{H} = \vec{B}/\mu\)</span>, Maxwell’s equations take the vacuum form with ε₀ and μ₀ replaced by ε and μ. The wave equations for E and B are then the same as before, with the new speed</p>
+  <p>\[ v = \frac{1}{\sqrt{\mu\epsilon}} = \frac{c}{n}, \qquad n \equiv \sqrt{\frac{\mu}{\mu_0}\frac{\epsilon}{\epsilon_0}} \]</p>
+  <p>The index of refraction n is the ratio of the vacuum speed to the speed in the medium. Light slows down, and its wavelength shrinks, while its frequency stays the same. A wave with frequency ω has wavelength <span>\(\lambda = 2\pi v/\omega\)</span> in the medium, so the wavelength in a medium of index n is the vacuum wavelength divided by n. The explorer below shows how the speed and wavelength change with n, and the intensity formula for a plane wave.</p>
+
+  <div class="panel">
+    <div class="row"><label for="ln">index n</label><input type="range" id="ln" min="1" max="2.5" step="0.01" value="1.5"><output id="lnv" for="ln"></output></div>
+    <div class="row"><label for="lE0">amplitude E₀</label><input type="range" id="lE0" min="0.2" max="2" step="0.05" value="1"><output id="lE0v" for="lE0"></output></div>
+    <div id="linOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">Units: c = 1, ε₀ = 1, vacuum wavelength 1 for display. The intensity I = ½ n c ε₀ E₀² in a linear medium, so a larger index carries more intensity for the same amplitude.</p>
+</section>
+
+<section id="normal">
+  <h2>9.3.2 Reflection and transmission at normal incidence</h2>
+  <p>When light crosses a sudden interface between media 1 and 2, with indices n₁ and n₂, the incident, reflected and transmitted waves must satisfy the boundary conditions at the interface. At normal incidence the phase factors match automatically, and the boundary conditions give</p>
+  <p>\[ \vec{E}_{0,R} = \frac{n_1 - n_2}{n_1 + n_2}\,\vec{E}_{0,I}, \qquad \vec{E}_{0,T} = \frac{2n_1}{n_1 + n_2}\,\vec{E}_{0,I} \]</p>
+  <p>(the sign is relative to the incident field: \(E_{0,R}\) is negative when \(n_2>n_1\), a phase flip). The intensity coefficients are the squares of these, and they add to one, because nothing is absorbed:</p>
+  <p>\[ R = \left(\frac{n_1 - n_2}{n_1 + n_2}\right)^2, \qquad T = \frac{4n_1n_2}{(n_1+n_2)^2}, \qquad R + T = 1 \]</p>
+
+  <div class="panel">
+    <canvas id="nrm" class="fig" aria-label="Reflection and transmission coefficients against index n2 at normal incidence"></canvas>
+    <div class="legend"><span class="pos">R</span><span class="ink">T</span></div>
+    <div class="row"><label for="n1n">index n₁</label><input type="range" id="n1n" min="1" max="2.5" step="0.01" value="1"><output id="n1nv" for="n1n"></output></div>
+    <div class="row"><label for="n2n">index n₂</label><input type="range" id="n2n" min="1" max="2.5" step="0.01" value="1.5"><output id="n2nv" for="n2n"></output></div>
+    <div id="nrmOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">Moving from air (n₁ = 1) into glass (n₂ ≈ 1.5), about 4% of the intensity is reflected. The reflected fraction grows as the indices become more different.</p>
+</section>
+
+<section id="oblique">
+  <figure class="sfig"><svg viewBox="0 0 640 290" role="img" aria-label="Reflection and refraction at a plane boundary: θI = θR, and for n₂ > n₁ the transmitted ray bends toward the normal (n₁ sin θI = n₂ sin θT)."><defs><marker id="ai10" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa10" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><line x1="60" y1="140" x2="580" y2="140" style="stroke:currentColor" stroke-width="2.2"/><line x1="320" y1="25" x2="320" y2="255" style="stroke:currentColor" stroke-width="1" stroke-dasharray="5 4"/><line x1="243" y1="48" x2="318" y2="138" style="stroke:var(--accent)" stroke-width="2.4" marker-end="url(#aa10)"/><line x1="322" y1="138" x2="397" y2="48" style="stroke:var(--accent)" stroke-width="2.4" marker-end="url(#aa10)"/><line x1="322" y1="142" x2="371" y2="249" style="stroke:var(--accent)" stroke-width="2.4" marker-end="url(#aa10)"/><text x="70" y="60" text-anchor="start" font-size="16" fill="currentColor">n₁</text><text x="70" y="222" text-anchor="start" font-size="16" fill="currentColor">n₂ (> n₁)</text><text x="285" y="70" text-anchor="end" font-size="13" fill="currentColor">θ<tspan baseline-shift="sub" font-size="9">I</tspan></text><text x="355" y="70" text-anchor="start" font-size="13" fill="currentColor">θ<tspan baseline-shift="sub" font-size="9">R</tspan></text><text x="308" y="200" text-anchor="start" font-size="13" fill="currentColor">θ<tspan baseline-shift="sub" font-size="9">T</tspan></text><text x="215" y="40" text-anchor="end" font-size="12" fill="currentColor">incident</text><text x="405" y="40" text-anchor="start" font-size="12" fill="currentColor">reflected</text><text x="380" y="255" text-anchor="start" font-size="12" fill="currentColor">transmitted</text><text x="320" y="276" text-anchor="middle" font-size="12" fill="currentColor">s: E ⟂ plane of incidence   ·   p: E in the plane of incidence</text></svg><figcaption>Reflection and refraction at a plane boundary: θI = θR, and for n₂ > n₁ the transmitted ray bends toward the normal (n₁ sin θI = n₂ sin θT).</figcaption></figure>
+<h2>9.3.3 Reflection and transmission at oblique incidence</h2>
+  <p>At an oblique angle the wave vectors lie in the plane of incidence, and their in-plane components must match across the boundary. That gives the law of reflection, θ_I = θ_R, and Snell’s law:</p>
+  <p>\[ \frac{\sin\theta_T}{\sin\theta_I} = \frac{n_1}{n_2} \]</p>
+  <p>The angles are measured from the normal. When light goes from a dense medium into a less dense one, sin θ_T can exceed 1. Then no transmitted wave exists, and all the light is reflected. That is total internal reflection, and it sets in at the critical angle <span>\(\sin\theta_c = n_2/n_1\)</span>.</p>
+  <p>The fraction reflected depends on the polarization. Write the Fresnel coefficients with a standard convention, with the electric field either parallel to the plane of incidence (p) or perpendicular to it (s):</p>
+  <p>\[ R_p = \left(\frac{n_1\cos\theta_T - n_2\cos\theta_I}{n_1\cos\theta_T + n_2\cos\theta_I}\right)^2, \qquad R_s = \left(\frac{n_1\cos\theta_I - n_2\cos\theta_T}{n_1\cos\theta_I + n_2\cos\theta_T}\right)^2 \]</p>
+  <p>The s-polarized form above is the standard Fresnel result. For p-polarization, R_p vanishes at the Brewster angle, <span>\(\tan\theta_B = n_2/n_1\)</span>, where the reflected and transmitted rays are perpendicular.</p>
+
+  <div class="panel">
+    <canvas id="obl" class="fig" aria-label="Reflectance against angle of incidence for p and s polarization"></canvas>
+    <div class="legend"><span class="pos">R_p</span><span class="ink">R_s</span></div>
+    <div class="row"><label for="o1">index n₁</label><input type="range" id="o1" min="1" max="2.5" step="0.01" value="1"><output id="o1v" for="o1"></output></div>
+    <div class="row"><label for="o2">index n₂</label><input type="range" id="o2" min="1" max="2.5" step="0.01" value="1.5"><output id="o2v" for="o2"></output></div>
+    <div class="row"><label for="oa">incidence θ_I</label><input type="range" id="oa" min="0" max="89" step="1" value="45"><output id="oav" for="oa"></output></div>
+    <div id="oblOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">The plot runs from normal incidence to grazing incidence. A marker shows the current angle, and the dashed line marks the Brewster angle for p-polarization. If n₁ > n₂, the curves reach 1 at the critical angle.</p>
+
+  <details>
+    <summary>Why the sine law follows from matching phases</summary>
+    <p>All three waves share the same frequency. For the boundary conditions to hold at every point of the interface and at all times, the phases must agree along it. That requires the components of the wave vectors parallel to the surface to match: k_I sin θ_I = k_R sin θ_R = k_T sin θ_T. Since k is proportional to n at fixed frequency, the refraction law follows.</p>
+  </details>
+</section>
+
+<section id="check">
+  <figure class="sfig"><svg viewBox="0 0 640 268" role="img" aria-label="Left: beyond the critical angle all the light is reflected. Right: at Brewster’s angle the p-polarized reflection vanishes, because the reflected and transmitted rays would be at right angles."><defs><marker id="ai205" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa205" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><line x1="30" y1="140" x2="290" y2="140" style="stroke:currentColor" stroke-width="2.2"/><line x1="160" y1="40" x2="160" y2="240" style="stroke:currentColor" stroke-width="1" stroke-dasharray="5 4"/><line x1="69.06733260263395" y1="87.49999999999999" x2="160" y2="140" style="stroke:var(--accent)" stroke-width="2.4" marker-end="url(#aa205)"/><line x1="160" y1="140" x2="250.93266739736606" y2="87.49999999999999" style="stroke:var(--accent)" stroke-width="2.4" marker-end="url(#aa205)"/><line x1="160" y1="152" x2="220" y2="152" style="stroke:currentColor" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="160" y1="162" x2="202" y2="162" style="stroke:currentColor" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="160" y1="172" x2="186" y2="172" style="stroke:currentColor" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="160" y1="182" x2="172" y2="182" style="stroke:currentColor" stroke-width="1.2" stroke-dasharray="5 4"/><text x="40" y="62" text-anchor="start" font-size="13" fill="currentColor">n₁ > n₂</text><text x="160" y="255" text-anchor="middle" font-size="12" fill="currentColor">θ > θc: no transmitted wave, evanescent field only</text><line x1="350" y1="140" x2="610" y2="140" style="stroke:currentColor" stroke-width="2.2"/><line x1="480" y1="40" x2="480" y2="240" style="stroke:currentColor" stroke-width="1" stroke-dasharray="5 4"/><line x1="392.64481717629934" y1="81.74133511796006" x2="480" y2="140" style="stroke:var(--accent)" stroke-width="2.4" marker-end="url(#aa205)"/><line x1="480" y1="140" x2="567.3551828237007" y2="81.74133511796006" style="stroke:var(--accent)" stroke-width="1.4" stroke-dasharray="5 4"/><line x1="480" y1="140" x2="538.25866488204" y2="227.35518282370066" style="stroke:var(--accent)" stroke-width="2.4" marker-end="url(#aa205)"/><text x="630" y="62" text-anchor="end" font-size="12" fill="currentColor">no p reflection</text><text x="360" y="62" text-anchor="start" font-size="13" fill="currentColor">n₁</text><text x="360" y="225" text-anchor="start" font-size="13" fill="currentColor">n₂ > n₁</text><text x="480" y="255" text-anchor="middle" font-size="12" fill="currentColor">θB: reflected ⟂ transmitted, tan θB = n₂/n₁</text></svg><figcaption>Left: beyond the critical angle all the light is reflected. Right: at Brewster’s angle the p-polarized reflection vanishes, because the reflected and transmitted rays would be at right angles.</figcaption></figure>
+<h2>Check yourself</h2>
+  <div class="quiz">
+    <div class="q" data-why="The intensity reflection coefficient at normal incidence is ((n₁ − n₂)/(n₁ + n₂))², and the transmitted fraction is the rest.">
+      <p class="stem">At normal incidence on an interface, the fraction of intensity reflected is</p>
+      <button data-ok="0">n₁ n₂ / (n₁ + n₂).</button>
+      <button data-ok="1">((n₁ − n₂)/(n₁ + n₂))².</button>
+      <button data-ok="0">zero, since light always transmits fully.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="At the Brewster angle the p-polarized reflection vanishes, which happens when tan θ_B = n₂/n₁.">
+      <p class="stem">For light in air (n₁ = 1) hitting glass (n₂ = 1.5), the Brewster angle θ_B satisfies</p>
+      <button data-ok="0">tan θ_B = 1.5.</button>
+      <button data-ok="1">tan θ_B = n₂/n₁ = 1.5, so the p-polarized reflection vanishes.</button>
+      <button data-ok="0">sin θ_B = 1.5.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="Total internal reflection needs n₁ > n₂ and an incidence angle beyond the critical angle, where sin θ_T would exceed 1.">
+      <p class="stem">Total internal reflection occurs when light</p>
+      <button data-ok="0">passes from a less dense into a denser medium at any angle.</button>
+      <button data-ok="1">passes from a denser into a less dense medium beyond the critical angle.</button>
+      <button data-ok="0">hits a boundary exactly at normal incidence.</button>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>Keep in mind</h2>
+  <ul class="takeaways">
+    <li>In a linear medium v = c/n, and the wavelength and speed shrink by n while the frequency is unchanged.</li>
+    <li>At normal incidence R = ((n₁ − n₂)/(n₁ + n₂))² and T = 4n₁n₂/(n₁ + n₂)², with R + T = 1.</li>
+    <li>At oblique incidence, Snell’s law sin θ_T/sin θ_I = n₁/n₂ follows from matching phases, and total internal reflection occurs beyond the critical angle.</li>
+    <li>The p-polarized reflection vanishes at the Brewster angle, tan θ_B = n₂/n₁.</li>
+  </ul>
+</section>
+
+
+  <section id="practice" class="practice">
+    <h2>Exam practice</h2>
+    <p>Questions in the style of the end semester paper: 3 marks for short answers, 5 marks for short essays. Try each before opening the answer.</p>
+    <div class="q"><p class="mark">3 marks</p><p>Relate the speed of electromagnetic waves in a linear medium to its refractive index.</p><details><summary>Show answer</summary><p>In a linear medium \(v=1/\sqrt{\mu\epsilon}=c/n\), with \(n=\sqrt{\mu\epsilon/\mu_0\epsilon_0}\). The frequency is unchanged, so the wavelength in the medium is the vacuum wavelength divided by \(n\).</p></details></div><div class="q"><p class="mark">3 marks</p><p>Give the reflected and transmitted intensity fractions at normal incidence from medium 1 to medium 2. Evaluate the reflected fraction for air to glass (\(n=1.5\)).</p><details><summary>Show answer</summary><p>\(R=\Big(\dfrac{n_1-n_2}{n_1+n_2}\Big)^2\), \(T=\dfrac{4n_1n_2}{(n_1+n_2)^2}\), and \(R+T=1\). For \(n_1=1\), \(n_2=1.5\): \(R=(0.5/2.5)^2=0.04\), so about 4% is reflected.</p></details></div><div class="q"><p class="mark">5 marks</p><p>State the laws of reflection and refraction, show that Snell’s law follows from matching phases at the boundary, and explain total internal reflection.</p><details><summary>Show answer</summary><p>The incident, reflected and transmitted waves have the same frequency. For the boundary conditions to hold at every point and time, the phases must agree along the surface, so the components of the wave vectors parallel to it are equal: \(k_I\sin\theta_I=k_R\sin\theta_R=k_T\sin\theta_T\). Since \(k_I=k_R\), \(\theta_I=\theta_R\) (law of reflection). With \(k\propto n\) at fixed frequency, \(\sin\theta_T/\sin\theta_I=n_1/n_2\) (Snell’s law).</p><p>If \(n_1>n_2\), \(\sin\theta_T\) would exceed 1 for \(\sin\theta_I>n_2/n_1\). No transmitted wave exists then, and all the light is reflected. The critical angle is \(\sin\theta_c=n_2/n_1\).</p></details></div>
+  </section>
+  <footer class="source">Adapted from Griffiths, <em>Introduction to Electrodynamics</em> (4th ed.), §9.3, and the chapter notes at <a href="https://peppyhare.github.io/r/notes/griffiths/ch9-3/">peppyhare.github.io</a>.</footer>
+  <nav class="pager" aria-label="Lesson navigation"><a href="g-9-1.html">Previous: Electromagnetic Waves in One Dimension</a><a href="g-9-4.html">Next: Electromagnetic Waves in Conductors</a></nav>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+  function fit(c) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h, ctx };
+  }
+
+  [['ln', 'lnv'], ['lE0', 'lE0v'], ['n1n', 'n1nv'], ['n2n', 'n2nv'], ['o1', 'o1v'], ['o2', 'o2v'], ['oa', 'oav']]
+    .forEach(([id, out]) => {
+      const f = () => { $(out).textContent = $(id).value + (id === 'oa' ? '°' : ''); };
+      $(id).addEventListener('input', f);
+      f();
+    });
+
+  // generic plot
+  function plot(cv, o) {
+    const { w, h, ctx } = fit(cv);
+    const pad = 22;
+    const X = (x) => pad + (x - o.xmin) / (o.xmax - o.xmin) * (w - 2 * pad);
+    const Y = (y) => h - pad - (y - o.ymin) / (o.ymax - o.ymin) * (h - 2 * pad);
+    const ink = css('--ink'), muted = css('--muted'), rule = css('--rule');
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = rule; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(X(o.xmin), Y(0)); ctx.lineTo(X(o.xmax), Y(0)); ctx.stroke();
+    (o.vlines || []).forEach((x) => {
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath(); ctx.moveTo(X(x), pad); ctx.lineTo(X(x), h - pad); ctx.stroke();
+      ctx.setLineDash([]);
+    });
+    const N = 400;
+    for (const c of o.curves) {
+      ctx.strokeStyle = c.color || ink; ctx.lineWidth = c.lw || 2.5;
+      ctx.setLineDash(c.dash || []);
+      ctx.beginPath(); let pen = false;
+      for (let i = 0; i <= N; i++) {
+        const x = o.xmin + (o.xmax - o.xmin) * i / N;
+        const y = c.f(x);
+        if (!isFinite(y)) { pen = false; continue; }
+        if (!pen) { ctx.moveTo(X(x), Y(y)); pen = true; } else ctx.lineTo(X(x), Y(y));
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    (o.markers || []).forEach((m) => {
+      ctx.beginPath(); ctx.arc(X(m.x), Y(m.y), 5, 0, Math.PI * 2);
+      ctx.fillStyle = m.color || ink; ctx.fill();
+    });
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'right'; ctx.fillText(o.xl || '', w - pad, h - 4);
+    ctx.textAlign = 'left'; ctx.fillText(o.yl || '', pad + 2, pad + 8);
+  }
+
+  // ---------- 9.3.1: linear medium ----------
+  function drawLin() {
+    const n = +$('ln').value, E0 = +$('lE0').value;
+    const c = 1, eps0 = 1;
+    const v = c / n;
+    const I = 0.5 * n * c * eps0 * E0 * E0;
+    const I0 = 0.5 * c * eps0 * E0 * E0;
+    $('linOut').innerHTML =
+      `speed in medium v = c/n = ${v.toFixed(4)} (c = 1)<br>` +
+      `vacuum wavelength λ₀ = 1, so λ in medium = λ₀/n = ${(1 / n).toFixed(4)}<br>` +
+      `frequency unchanged; ω = vk with k = nω/c<br>` +
+      `intensity I = ½ n c ε₀ E₀² = ${I.toFixed(4)} (vacuum with the same E₀: ${I0.toFixed(4)})`;
+  }
+
+  // ---------- 9.3.2: normal incidence ----------
+  function drawNrm() {
+    const n1 = +$('n1n').value;
+    const R = (n2) => Math.pow((n1 - n2) / (n1 + n2), 2);
+    const T = (n2) => 4 * n1 * n2 / Math.pow(n1 + n2, 2);
+    const n2 = +$('n2n').value;
+    plot($('nrm'), {
+      xmin: 1, xmax: 2.5, ymin: 0, ymax: 1,
+      curves: [{ f: R, color: css('--pos') }, { f: T, color: css('--ink') }],
+      markers: [{ x: n2, y: R(n2), color: css('--pos') }, { x: n2, y: T(n2), color: css('--ink') }],
+      xl: 'n₂', yl: 'R, T'
+    });
+    $('nrmOut').innerHTML =
+      `R = ((n₁−n₂)/(n₁+n₂))² = ${R(n2).toFixed(4)}<br>` +
+      `T = 4n₁n₂/(n₁+n₂)² = ${T(n2).toFixed(4)}<br>` +
+      `R + T = ${(R(n2) + T(n2)).toFixed(4)} (= 1, no absorption)`;
+  }
+
+  // ---------- 9.3.3: oblique incidence ----------
+  function drawObl() {
+    const n1 = +$('o1').value, n2 = +$('o2').value, thI = (+$('oa').value) * Math.PI / 180;
+    const sinT = n1 / n2 * Math.sin(thI);
+    const tir = sinT > 1;
+    const cosT = tir ? 0 : Math.sqrt(1 - sinT * sinT);
+    const cosI = Math.cos(thI);
+
+    // Reflectance as a function of incidence angle (degrees), with TIR handled as R = 1
+    const Rp = (deg) => {
+      const th = deg * Math.PI / 180;
+      const st = n1 / n2 * Math.sin(th);
+      if (st > 1) return 1;
+      const ct = Math.sqrt(1 - st * st), ci = Math.cos(th);
+      return Math.pow((n1 * ct - n2 * ci) / (n1 * ct + n2 * ci), 2);
+    };
+    const Rs = (deg) => {
+      const th = deg * Math.PI / 180;
+      const st = n1 / n2 * Math.sin(th);
+      if (st > 1) return 1;
+      const ct = Math.sqrt(1 - st * st), ci = Math.cos(th);
+      return Math.pow((n1 * ci - n2 * ct) / (n1 * ci + n2 * ct), 2);
+    };
+    const thB = Math.atan(n2 / n1) * 180 / Math.PI;
+    const thC = n1 > n2 ? Math.asin(n2 / n1) * 180 / Math.PI : null;
+
+    const { w, h, ctx } = fit($('obl'));
+    const pad = 24, xmax = 89;
+    const X = (d) => pad + d / xmax * (w - 2 * pad);
+    const Y = (r) => h - pad - r * (h - 2 * pad);
+    const ink = css('--ink'), muted = css('--muted'), rule = css('--rule'), pos = css('--pos');
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = rule; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(xmax), Y(0)); ctx.stroke();
+    if (thB < xmax) {
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(X(thB), pad); ctx.lineTo(X(thB), h - pad); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    const drawCurve = (fn, color) => {
+      ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let i = 0; i <= 300; i++) {
+        const d = xmax * i / 300;
+        const r = fn(d);
+        if (i === 0) ctx.moveTo(X(d), Y(r)); else ctx.lineTo(X(d), Y(r));
+      }
+      ctx.stroke();
+    };
+    drawCurve(Rs, ink);
+    drawCurve(Rp, pos);
+    ctx.beginPath(); ctx.arc(X(thI * 180 / Math.PI), Y(Rp(thI * 180 / Math.PI)), 5, 0, Math.PI * 2);
+    ctx.fillStyle = pos; ctx.fill();
+    ctx.beginPath(); ctx.arc(X(thI * 180 / Math.PI), Y(Rs(thI * 180 / Math.PI)), 5, 0, Math.PI * 2);
+    ctx.fillStyle = ink; ctx.fill();
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'right'; ctx.fillText('θ_I', w - pad, h - 6);
+    ctx.textAlign = 'left'; ctx.fillText('R', pad + 2, pad + 8);
+
+    const Rp_now = Rp(thI * 180 / Math.PI), Rs_now = Rs(thI * 180 / Math.PI);
+    $('oblOut').innerHTML =
+      (tir
+        ? `total internal reflection: sin θ_T = (n₁/n₂) sin θ_I = ${sinT.toFixed(4)} > 1, so R = 1<br>`
+        : `Snell: sin θ_T = (n₁/n₂) sin θ_I = ${sinT.toFixed(4)}, θ_T = ${(Math.asin(sinT) * 180 / Math.PI).toFixed(2)}°<br>`) +
+      `R_p = ${Rp_now.toFixed(4)} &nbsp; R_s = ${Rs_now.toFixed(4)}<br>` +
+      `Brewster angle tan θ_B = n₂/n₁: θ_B = ${thB.toFixed(2)}°` +
+      (thC !== null ? `<br>critical angle sin θ_c = n₂/n₁: θ_c = ${thC.toFixed(2)}°` : '');
+  }
+
+  // ---------- Wiring ----------
+  function updateAll() { drawLin(); drawNrm(); drawObl(); }
+  ['ln', 'lE0'].forEach((id) => $(id).addEventListener('input', drawLin));
+  ['n1n', 'n2n'].forEach((id) => $(id).addEventListener('input', drawNrm));
+  ['o1', 'o2', 'oa'].forEach((id) => $(id).addEventListener('input', drawObl));
+  window.addEventListener('resize', updateAll);
+
+  // Quiz
+  document.querySelectorAll('.quiz .q').forEach((q) => {
+    q.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const ok = b.dataset.ok === '1';
+        q.querySelectorAll('button').forEach((x) => {
+          x.disabled = true;
+          if (x.dataset.ok === '1') x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        q.querySelector('.fb').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.dataset.why;
+      });
+    });
+  });
+
+  updateAll();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">MG4DSCPHY201 · Electromagnetic Theory · 4 credits · 60 hours<br>This page is maintained by: <strong>Dr. Noble P. Abraham</strong>, Mar Thoma College, Tiruvalla</div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear Dielectrics · Electromagnetic Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/units.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Electromagnetic Theory</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">Syllabus</a><a href="../modules/module-1.html">Module 1</a><a href="../modules/module-2.html">Module 2</a><a href="../modules/module-3.html" aria-current="page">Module 3</a><a href="../modules/module-4.html">Module 4</a><a href="../resources.html">Resources</a></nav>
+  </div>
+</header>
+<main id="main"><noscript><p class="fig-note">The interactive explorers on this page need JavaScript. The text and figures are still available.</p></noscript>
+
+<div class="unit">
+  <p class="crumbs"><a href="module-3.html">Module 3 · Electric and Magnetic Fields in Matter</a> › Linear Dielectrics</p>
+  <h1>Linear Dielectrics</h1>
+  <p class="lede">When the polarization is proportional to the field, the messy coupling between free and bound charge collapses into a single constant. That makes many problems solvable with the tools you already have.</p>
+  <div class="meta"><span>Unit 3.1.2</span><span>Griffiths §4.4</span><span><a href="../about.html#co5">CO 5</a></span></div>
+  
+  <div class="goals"><h2>Syllabus coverage</h2><p><strong>Unit 3.1.2 Electric displacement and linear dielectrics.</strong> Electric displacement, Gauss’s law in the presence of dielectrics, Linear dielectrics, Susceptibility, Permittivity, Dielectric constant.</p>
+    <h2>By the end of this lesson you should be able to</h2><ul><li>Use \(\vec P=\epsilon_0\chi_e\vec E\), \(\epsilon\) and \(\epsilon_r\) in simple problems.</li><li>Solve problems with a dielectric sphere and a capacitor.</li><li>Write the energy of a system with dielectric.</li></ul></div>
+  
+
+<section id="linear">
+  <h2>4.4.1 Susceptibility, permittivity, dielectric constant</h2>
+  <p>For many materials, provided the field is not too strong, the polarization is proportional to the total field:</p>
+  <p>\[ \vec{P} = \epsilon_0\chi_e\vec{E} \]</p>
+  <p>The constant <span>\(\chi_e\)</span> is the electric susceptibility. It depends on the microscopic structure and on conditions such as temperature. Materials obeying this relation are called linear dielectrics. The <span>\(\vec{E}\)</span> here is the total field, which may come partly from free charges and partly from the polarization itself. That makes the problem circular: the external field polarizes the material, which produces its own field, which changes the polarization, and so on.</p>
+  <p>The way out is to start with <span>\(\vec{D}\)</span>, which can often be found from the free charge alone. In a linear medium it is also proportional to <span>\(\vec{E}\)</span>:</p>
+  <p>\[ \vec{D} = \epsilon_0(1+\chi_e)\vec{E} \equiv \epsilon\vec{E} \]</p>
+  <p>The constant <span>\(\epsilon\)</span> is the permittivity. Dividing by <span>\(\epsilon_0\)</span> gives the dimensionless relative permittivity, or dielectric constant, <span>\(\epsilon_r = 1+\chi_e\)</span>, which is greater than 1 for all ordinary materials. In vacuum <span>\(\chi_e = 0\)</span>, so <span>\(\epsilon = \epsilon_0\)</span>. The name “permittivity of free space” suggests vacuum is a special dielectric, which is misleading, since vacuum simply has no matter to polarize.</p>
+
+  <div class="example">
+    <p class="tag">Example 4.5</p>
+    <p class="question">A metal sphere of radius a carries charge Q and is surrounded, out to radius b, by linear dielectric of permittivity ε. Find the potential at the centre, relative to infinity.</p>
+    <p>The free charge is known and the symmetry is spherical, so <span>\(\vec{D}\)</span> follows directly from Gauss’s law: <span>\(\vec{D} = Q\hat{r}/4\pi r^2\)</span> for every <span>\(r > a\)</span>. Inside the metal the fields are zero, so</p>
+    <p>\[ \vec{E} = \begin{cases} \dfrac{Q}{4\pi\epsilon r^2}\hat{r}, & a < r < b \\[8pt] \dfrac{Q}{4\pi\epsilon_0 r^2}\hat{r}, & r > b \end{cases} \]</p>
+    <p>Integrating from infinity gives the potential of the metal, which is also the potential at the centre:</p>
+    <p>\[ V = \frac{Q}{4\pi}\left(\frac{1}{\epsilon_0 b} + \frac{1}{\epsilon a} - \frac{1}{\epsilon b}\right) \]</p>
+    <p>The bound charge follows from <span>\(\vec{P} = \epsilon_0\chi_e\vec{E}\)</span>. Its volume density is zero, and the surface densities are positive at <span>\(r = b\)</span> and negative at <span>\(r = a\)</span>. The explorer below plots D and E, and checks the potential numerically.</p>
+
+    <div class="panel">
+      <canvas id="sh" class="fig" aria-label="Electric field and displacement for a metal sphere with a dielectric shell"></canvas>
+      <div class="legend"><span class="ink">E(r)</span><span class="pos dash">D(r)</span></div>
+      <div class="row"><label for="mQ">charge Q</label><input type="range" id="mQ" min="0.5" max="3" step="0.1" value="1"><output id="mQv" for="mQ"></output></div>
+      <div class="row"><label for="ma">inner radius a</label><input type="range" id="ma" min="0.2" max="1" step="0.05" value="0.5"><output id="mav" for="ma"></output></div>
+      <div class="row"><label for="mb">outer radius b</label><input type="range" id="mb" min="1.1" max="2.5" step="0.05" value="1.2"><output id="mbv" for="mb"></output></div>
+      <div class="row"><label for="me">εᵣ (ε₀ = 1)</label><input type="range" id="me" min="1" max="6" step="0.1" value="3"><output id="mev" for="me"></output></div>
+      <div id="shOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <p class="hint">Units: ε₀ = 1, so the relative permittivity εᵣ equals ε. The numerical potential integrates E from a to infinity and should match the closed form.</p>
+  </div>
+
+  <div class="example">
+    <p class="tag">Example 4.6 and the point charge</p>
+    <p>A dielectric-filled parallel-plate capacitor has its field reduced by the factor 1/εᵣ, so its capacitance rises to <span>\(C = \epsilon_r C_{\text{vac}}\)</span>. More generally, when a homogeneous linear dielectric fills all of space, every field is reduced by the same factor. A free charge <span>\(q\)</span> embedded in such a medium produces <span>\(\vec{E} = q\hat{r}/4\pi\epsilon r^2\)</span>. The bound charge shields the free charge, but Coulomb’s law itself is not wrong. Only the constant changes.</p>
+  </div>
+</section>
+
+<section id="sphere">
+  <h2>4.4.2 Boundary-value problems with linear dielectrics</h2>
+  <p>In a homogeneous isotropic linear dielectric, the bound volume charge is proportional to the free charge density:</p>
+  <p>\[ \rho_b = -\frac{\chi_e}{1+\chi_e}\,\rho_f \]</p>
+  <p>So unless free charge is embedded in the material, there is no volume charge, and any net charge sits on the surface. Within such a dielectric the potential obeys Laplace’s equation, and the methods of Chapter 3 apply. The boundary conditions are more naturally written in terms of free charge:</p>
+  <p>\[ \epsilon_{\text{above}}E^{\perp}_{\text{above}} - \epsilon_{\text{below}}E^{\perp}_{\text{below}} = \sigma_f, \qquad V_{\text{above}} = V_{\text{below}} \]</p>
+  <p>The first is equivalent to the normal jump in D. The second says the potential is continuous. The sphere example below uses these conditions to find the field inside a dielectric sphere in a uniform external field.</p>
+
+  <div class="example">
+    <p class="tag">Example 4.7</p>
+    <p class="question">A sphere of linear dielectric is placed in an otherwise uniform field E₀. Find the field inside.</p>
+    <p>This resembles the conducting sphere of Section 2.5, but the cancellation is incomplete. Solving Laplace’s equation inside and outside, with the boundary conditions above and the uniform field at infinity, gives a uniform field inside the sphere:</p>
+    <p>\[ \vec{E} = \frac{3}{\epsilon_r + 2}\,\vec{E}_0 \]</p>
+    <p>This is smaller than E₀ for any finite εᵣ, and it approaches zero as εᵣ grows, which is the limit of a conductor. The explorer below plots the reduction factor.</p>
+
+    <div class="panel">
+      <canvas id="s7" class="fig" style="height:200px" aria-label="Reduction factor 3/(εr+2) against relative permittivity"></canvas>
+      <div class="legend"><span class="ink">E_in / E₀ = 3 / (εᵣ + 2)</span></div>
+      <div class="row"><label for="s7e">εᵣ</label><input type="range" id="s7e" min="1" max="10" step="0.1" value="3"><output id="s7ev" for="s7e"></output></div>
+      <div class="row"><label for="s7E">field E₀</label><input type="range" id="s7E" min="0.2" max="3" step="0.1" value="1"><output id="s7Ev" for="s7E"></output></div>
+      <div id="s7Out" class="readout" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </div>
+
+  <div class="example">
+    <p class="tag">Example 4.8</p>
+    <p class="question">The region z &lt; 0 is filled with linear dielectric of susceptibility χₑ. A point charge q sits a distance d above the origin. Find the force on q.</p>
+    <p>There is no volume bound charge, only a surface charge on the plane z = 0, which opposes q and so attracts it. The surface charge can be found by direct integration, but the image method is quicker. Replace the dielectric by a single image charge <span>\(q_b\)</span> at <span>\((0,0,-d)\)</span>, inside the dielectric region, and check that for z &gt; 0 the potential of q plus the image has the right boundary behaviour. The image charge turns out to be</p>
+    <p>\[ q_b = -\frac{\chi_e}{\chi_e+2}\,q \]</p>
+    <p>so the force on q is</p>
+    <p>\[ \vec{F} = -\frac{1}{4\pi\epsilon_0}\,\frac{\chi_e}{\chi_e+2}\,\frac{q^2}{4d^2}\,\hat{z} \]</p>
+    <p>The force is attractive, toward the dielectric. The explorer below shows the geometry and the image charge.</p>
+
+    <div class="panel">
+      <canvas id="img" class="fig" style="height:auto;aspect-ratio:1;max-height:280px" aria-label="Point charge above a dielectric half-space with its image charge"></canvas>
+      <div class="legend"><span class="pos">charge q</span><span class="neg">image q_b</span></div>
+      <div class="row"><label for="xc">susceptibility χₑ</label><input type="range" id="xc" min="0.5" max="6" step="0.1" value="2"><output id="xcv" for="xc"></output></div>
+      <div class="row"><label for="xd">distance d</label><input type="range" id="xd" min="0.3" max="1.5" step="0.05" value="0.8"><output id="xdv" for="xd"></output></div>
+      <div class="row"><label for="xq">charge q</label><input type="range" id="xq" min="0.5" max="2" step="0.1" value="1"><output id="xqv" for="xq"></output></div>
+      <div id="imgOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <p class="hint">Units: ε₀ = 1. The image charge sits at z = −d, inside the dielectric region, and the combined potential is valid only for z &gt; 0. The force on q is the Coulomb force between q and the image charge q_b a distance 2d away.</p>
+  </div>
+</section>
+
+<section id="energy">
+  <figure class="sfig"><svg viewBox="0 0 640 262" role="img" aria-label="Field lines refract at a dielectric boundary with no free charge: the line bends away from the normal in the medium of larger ε."><defs><marker id="ai201" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa201" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><line x1="60" y1="130" x2="580" y2="130" style="stroke:currentColor" stroke-width="2.4"/><rect x="60" y="130" width="520" height="95" style="fill:var(--accent-soft)" opacity=".6"/><line x1="129.38000443985018" y1="0" x2="190" y2="130" style="stroke:var(--accent)" stroke-width="2" marker-end="url(#aa201)"/><line x1="190" y1="130" x2="278.59845504944974" y2="225" style="stroke:var(--accent)" stroke-width="2" marker-end="url(#aa201)"/><line x1="239.38000443985018" y1="0" x2="300" y2="130" style="stroke:var(--accent)" stroke-width="2" marker-end="url(#aa201)"/><line x1="300" y1="130" x2="388.59845504944974" y2="225" style="stroke:var(--accent)" stroke-width="2" marker-end="url(#aa201)"/><line x1="349.38000443985015" y1="0" x2="410" y2="130" style="stroke:var(--accent)" stroke-width="2" marker-end="url(#aa201)"/><line x1="410" y1="130" x2="498.59845504944974" y2="225" style="stroke:var(--accent)" stroke-width="2" marker-end="url(#aa201)"/><line x1="300" y1="25" x2="300" y2="230" style="stroke:currentColor" stroke-width="1" stroke-dasharray="5 4"/><text x="330" y="95" text-anchor="start" font-size="14" fill="currentColor">θ<tspan baseline-shift="sub" font-size="9">1</tspan></text><text x="318" y="168" text-anchor="start" font-size="14" fill="currentColor">θ<tspan baseline-shift="sub" font-size="9">2</tspan></text><text x="80" y="60" text-anchor="start" font-size="16" fill="currentColor">ε<tspan baseline-shift="sub" font-size="9">1</tspan></text><text x="80" y="200" text-anchor="start" font-size="16" fill="currentColor">ε<tspan baseline-shift="sub" font-size="9">2</tspan> = 2ε<tspan baseline-shift="sub" font-size="9">1</tspan></text><text x="570" y="250" text-anchor="end" font-size="12" fill="currentColor">D⊥ continuous and E∥ continuous give tan θ<tspan baseline-shift="sub" font-size="9">2</tspan> / tan θ<tspan baseline-shift="sub" font-size="9">1</tspan> = ε<tspan baseline-shift="sub" font-size="9">2</tspan> / ε<tspan baseline-shift="sub" font-size="9">1</tspan></text></svg><figcaption>Field lines refract at a dielectric boundary with no free charge: the line bends away from the normal in the medium of larger ε.</figcaption></figure>
+<h2>4.4.3 Energy in dielectric systems</h2>
+  <p>Charging a capacitor costs work <span>\(W = \tfrac{1}{2}CV^2\)</span>, and filling it with dielectric multiplies both C and the work by εᵣ. The general energy formula <span>\(W = \tfrac{\epsilon_0}{2}\int E^2\,d\tau\)</span> needs revising for dielectrics. When you assemble the free charge one increment at a time, with the dielectric responding as it goes, the work is</p>
+  <p>\[ W = \frac{1}{2}\int \vec{D}\cdot\vec{E}\,d\tau \]</p>
+  <p>This is the energy when the free charge is brought in and the polarization is allowed to adjust. The first formula, with the bound charges placed one by one, excludes the work of stretching the molecules. The distinction matters, and the example below shows that the two results differ.</p>
+
+  <div class="example">
+    <p class="tag">Example 4.9</p>
+    <p class="question">A sphere of radius R is filled with material of dielectric constant εᵣ and uniform embedded free charge ρ_f. Find the energy of this configuration.</p>
+    <p>Gauss’s law gives D inside and outside the sphere, from which E follows. Integrating gives two results. The purely electrostatic energy <span>\(W_1\)</span> leaves out the molecular stretching, and the total <span>\(W_2\)</span> includes it:</p>
+    <p>\[ W_1 = \frac{2\pi}{9\epsilon_0}\rho_f^2R^5\left(\frac{1}{5\epsilon_r^2}+1\right), \qquad W_2 = \frac{2\pi}{9\epsilon_0}\rho_f^2R^5\left(\frac{1}{5\epsilon_r}+1\right) \]</p>
+    <p>Since εᵣ &gt; 1, <span>\(W_1 &lt; W_2\)</span>. The explorer below plots both values against εᵣ, with ε₀ = 1.</p>
+
+    <div class="panel">
+      <div class="row"><label for="ew">εᵣ</label><input type="range" id="ew" min="1" max="6" step="0.1" value="3"><output id="ewv" for="ew"></output></div>
+      <div class="row"><label for="erho">charge density ρ_f</label><input type="range" id="erho" min="0.5" max="2" step="0.1" value="1"><output id="erhov" for="erho"></output></div>
+      <div class="row"><label for="eR">radius R</label><input type="range" id="eR" min="0.5" max="2" step="0.1" value="1"><output id="eRv" for="eR"></output></div>
+      <div id="enOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </div>
+</section>
+
+<section id="check">
+  <figure class="sfig"><svg viewBox="0 0 640 240" role="img" aria-label="A dielectric slab entering a charged capacitor is pulled in by the fringing field at the plate edge: the force is directed toward the stronger-field, lower-energy region."><defs><marker id="ai202" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa202" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><line x1="150" y1="70" x2="430" y2="70" style="stroke:currentColor" stroke-width="4"/><line x1="150" y1="160" x2="430" y2="160" style="stroke:currentColor" stroke-width="4"/><text x="130" y="75" text-anchor="end" font-size="16" fill="currentColor">+</text><text x="130" y="165" text-anchor="end" font-size="16" fill="currentColor">−</text><rect x="40" y="82" width="215" height="66" style="fill:var(--accent-soft);stroke:currentColor" stroke-width="1.6"/><line x1="255" y1="70" x2="255" y2="160" style="stroke:var(--accent)" stroke-width="1.4" marker-end="url(#aa202)"/><line x1="295" y1="70" x2="295" y2="160" style="stroke:var(--accent)" stroke-width="1.4" marker-end="url(#aa202)"/><line x1="335" y1="70" x2="335" y2="160" style="stroke:var(--accent)" stroke-width="1.4" marker-end="url(#aa202)"/><line x1="375" y1="70" x2="375" y2="160" style="stroke:var(--accent)" stroke-width="1.4" marker-end="url(#aa202)"/><line x1="415" y1="70" x2="415" y2="160" style="stroke:var(--accent)" stroke-width="1.4" marker-end="url(#aa202)"/><line x1="160" y1="70" x2="160" y2="82" style="stroke:var(--accent)" stroke-width="1.4" marker-end="url(#aa202)"/><line x1="160" y1="148" x2="160" y2="160" style="stroke:var(--accent)" stroke-width="1.4" marker-end="url(#aa202)"/><line x1="200" y1="70" x2="200" y2="82" style="stroke:var(--accent)" stroke-width="1.4" marker-end="url(#aa202)"/><line x1="200" y1="148" x2="200" y2="160" style="stroke:var(--accent)" stroke-width="1.4" marker-end="url(#aa202)"/><line x1="240" y1="70" x2="240" y2="82" style="stroke:var(--accent)" stroke-width="1.4" marker-end="url(#aa202)"/><line x1="240" y1="148" x2="240" y2="160" style="stroke:var(--accent)" stroke-width="1.4" marker-end="url(#aa202)"/><path d="M152,72 C95,75 95,155 152,158" fill="none" style="stroke:var(--accent)" stroke-width="1.4" marker-end="url(#aa202)"/><path d="M165,72 C125,85 125,145 165,158" fill="none" style="stroke:var(--accent)" stroke-width="1.4" marker-end="url(#aa202)"/><line x1="60" y1="200" x2="150" y2="200" style="stroke:#c2410c" stroke-width="3" marker-end="url(#aa202)"/><text x="105" y="222" text-anchor="middle" font-size="16" fill="currentColor">F</text><text x="140" y="40" text-anchor="start" font-size="12" fill="currentColor">fringe field pulls the slab in</text></svg><figcaption>A dielectric slab entering a charged capacitor is pulled in by the fringing field at the plate edge: the force is directed toward the stronger-field, lower-energy region.</figcaption></figure>
+<h2>Check yourself</h2>
+  <div class="quiz">
+    <div class="q" data-why="In a homogeneous dielectric filling all of space, D = ε₀E_vac and E = E_vac/εᵣ, so the field is reduced by the dielectric constant.">
+      <p class="stem">In a region completely filled with a homogeneous linear dielectric, the field from a fixed free charge distribution is</p>
+      <button data-ok="0">unchanged from the vacuum value.</button>
+      <button data-ok="1">the vacuum value divided by the dielectric constant εᵣ.</button>
+      <button data-ok="0">the vacuum value multiplied by εᵣ.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="The image charge is −χₑ/(χₑ+2) times q, opposite in sign to q, so the force on q is attractive toward the dielectric.">
+      <p class="stem">A point charge q sits above a linear dielectric half-space. The image charge in the mathematical solution has the value</p>
+      <button data-ok="0">q, with the same sign.</button>
+      <button data-ok="1">−χₑ/(χₑ+2) times q, opposite in sign.</button>
+      <button data-ok="0">zero, because the dielectric shields the charge completely.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="Assembling only the free charge with the dielectric responding gives W = ½∫D·E. The ½ε₀∫E² formula holds only for vacuum.">
+      <p class="stem">For a configuration with a linear dielectric, the energy of the free charge, with the dielectric responding as it goes, is</p>
+      <button data-ok="0">½ε₀∫E² dτ, unchanged from vacuum.</button>
+      <button data-ok="1">½∫D·E dτ.</button>
+      <button data-ok="0">∫ρ_f V dτ with no factor of one half.</button>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>Keep in mind</h2>
+  <ul class="takeaways">
+    <li>For linear dielectrics, P = ε₀χₑE, D = εE, and ε = ε₀εᵣ with εᵣ = 1 + χₑ.</li>
+    <li>In a homogeneous dielectric filling all of space, every field is reduced by εᵣ, and capacitance increases by εᵣ.</li>
+    <li>Within a homogeneous linear dielectric, bound volume charge is −χₑ/(1+χₑ) times the free charge, so charge in a dielectric is on the surface or in the free charge.</li>
+    <li>Work to assemble free charge in a dielectric is ½∫D·E dτ, which differs from ½ε₀∫E² dτ by the work of stretching the molecules.</li>
+  </ul>
+</section>
+
+
+  <section id="practice" class="practice">
+    <h2>Exam practice</h2>
+    <p>Questions in the style of the end semester paper: 3 marks for short answers, 5 marks for short essays. Try each before opening the answer.</p>
+    <div class="q"><p class="mark">3 marks</p><p>Define electric susceptibility, permittivity and dielectric constant.</p><details><summary>Show answer</summary><p>For a linear dielectric \(\vec P=\epsilon_0\chi_e\vec E\). Then \(\vec D=\epsilon_0(1+\chi_e)\vec E=\epsilon\vec E\), where \(\epsilon\) is the permittivity. The dielectric constant (relative permittivity) is \(\epsilon_r=\epsilon/\epsilon_0=1+\chi_e\).</p></details></div><div class="q"><p class="mark">3 marks</p><p>Show that filling a parallel-plate capacitor with a linear dielectric of dielectric constant \(\epsilon_r\) multiplies its capacitance by \(\epsilon_r\).</p><details><summary>Show answer</summary><p>For a given free charge \(Q\), \(D=\sigma_f\) is unchanged, so the field is \(E=\sigma_f/\epsilon=E_{\text{vac}}/\epsilon_r\). The potential difference falls by the same factor, and \(C=Q/V\) rises: \(C=\epsilon_rC_{\text{vac}}\).</p></details></div><div class="q"><p class="mark">5 marks</p><p>A metal sphere of radius \(a\) carries charge \(Q\) and is surrounded out to radius \(b\) by a linear dielectric of permittivity \(\epsilon\). Find \(\vec E\) and the potential of the sphere relative to infinity.</p><details><summary>Show answer</summary><p>By Gauss’s law for \(\vec D\), \(\vec D=\dfrac{Q}{4\pi r^2}\hat r\) for \(r>a\). Then \(\vec E=\dfrac{Q}{4\pi\epsilon r^2}\hat r\) for \(a<r<b\), \(\vec E=\dfrac{Q}{4\pi\epsilon_0r^2}\hat r\) for \(r>b\), and \(\vec E=0\) inside the metal. Integrating from infinity: \[V=-\int_\infty^b\frac{Q\,dr}{4\pi\epsilon_0r^2}-\int_b^a\frac{Q\,dr}{4\pi\epsilon r^2}=\frac{Q}{4\pi}\Big(\frac{1}{\epsilon_0b}+\frac{1}{\epsilon a}-\frac{1}{\epsilon b}\Big).\]</p></details></div>
+  </section>
+  <footer class="source">Adapted from Griffiths, <em>Introduction to Electrodynamics</em> (4th ed.), §4.4, and the chapter notes at <a href="https://peppyhare.github.io/r/notes/griffiths/ch4-4/">peppyhare.github.io</a>.</footer>
+  <nav class="pager" aria-label="Lesson navigation"><a href="g-4-3.html">Previous: The Electric Displacement</a><a href="g-6-1.html">Next: Magnetization</a></nav>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const PI4 = 4 * Math.PI;
+
+  function fit(c) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h, ctx };
+  }
+
+  function arrow(ctx, x1, y1, x2, y2, color, lw) {
+    ctx.save();
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    const hl = 6 + lw;
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(a - 0.4), y2 - hl * Math.sin(a - 0.4));
+    ctx.lineTo(x2 - hl * Math.cos(a + 0.4), y2 - hl * Math.sin(a + 0.4));
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  // Slider readouts
+  [['mQ', 'mQv'], ['ma', 'mav'], ['mb', 'mbv'], ['me', 'mev'], ['s7e', 's7ev'], ['s7E', 's7Ev'],
+   ['xc', 'xcv'], ['xd', 'xdv'], ['xq', 'xqv'], ['ew', 'ewv'], ['erho', 'erhov'], ['eR', 'eRv']]
+    .forEach(([id, out]) => {
+      const f = () => { $(out).textContent = $(id).value; };
+      $(id).addEventListener('input', f);
+      f();
+    });
+
+  // generic plot
+  function plot(cv, o) {
+    const { w, h, ctx } = fit(cv);
+    const pad = 18;
+    const X = (x) => pad + (x - o.xmin) / (o.xmax - o.xmin) * (w - 2 * pad);
+    const Y = (y) => h - pad - (y - o.ymin) / (o.ymax - o.ymin) * (h - 2 * pad);
+    const ink = css('--ink'), muted = css('--muted'), rule = css('--rule');
+    ctx.clearRect(0, 0, w, h);
+    if (o.ymin < 0 && o.ymax > 0) {
+      ctx.strokeStyle = rule; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(X(o.xmin), Y(0)); ctx.lineTo(X(o.xmax), Y(0)); ctx.stroke();
+    }
+    (o.vlines || []).forEach((x) => {
+      ctx.strokeStyle = rule; ctx.setLineDash([3, 4]); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(X(x), pad); ctx.lineTo(X(x), h - pad); ctx.stroke();
+      ctx.setLineDash([]);
+    });
+    const N = 500;
+    for (const c of o.curves) {
+      ctx.strokeStyle = c.color || ink; ctx.lineWidth = c.lw || 2.5;
+      ctx.setLineDash(c.dash || []);
+      ctx.beginPath(); let pen = false;
+      for (let i = 0; i <= N; i++) {
+        const x = o.xmin + (o.xmax - o.xmin) * i / N;
+        const y = c.f(x);
+        if (!isFinite(y)) { pen = false; continue; }
+        if (!pen) { ctx.moveTo(X(x), Y(y)); pen = true; } else ctx.lineTo(X(x), Y(y));
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    (o.markers || []).forEach((m) => {
+      ctx.beginPath(); ctx.arc(X(m.x), Y(m.y), 5, 0, Math.PI * 2);
+      ctx.fillStyle = m.color || ink; ctx.fill();
+    });
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.textAlign = 'right'; ctx.fillText(o.xl || '', w - pad, h - 4);
+    ctx.textAlign = 'left'; ctx.fillText(o.yl || '', pad + 2, pad + 8);
+  }
+
+  // ---------- Example 4.5: metal sphere in a dielectric shell (ε₀ = 1) ----------
+  function drawShell() {
+    const Q = +$('mQ').value, a = +$('ma').value;
+    let b = +$('mb').value;
+    if (b <= a + 0.05) b = a + 0.05;
+    const er = +$('me').value;
+    const E = (r) => (r < a ? NaN : r < b ? Q / (PI4 * er * r * r) : Q / (PI4 * r * r));
+    const D = (r) => (r < a ? NaN : Q / (PI4 * r * r));
+    const ymax = 1.15 * Q / (PI4 * er * a * a);
+    plot($('sh'), {
+      xmin: 0.05, xmax: 3, ymin: 0, ymax,
+      curves: [
+        { f: E, color: css('--ink') },
+        { f: D, color: css('--pos'), dash: [5, 4], lw: 2 }
+      ],
+      vlines: [a, b], xl: 'r', yl: 'field (ε₀ = 1)'
+    });
+
+    // potential at the centre: closed form and numerical check
+    const closed = (Q / PI4) * (1 / b + 1 / (er * a) - 1 / (er * b));
+    const N = 20000, rmax = 500;
+    let numeric = 0;
+    const dr = (rmax - a) / N;
+    for (let i = 0; i < N; i++) {
+      const r = a + (i + 0.5) * dr;
+      numeric += E(r) * dr;
+    }
+    numeric += Q / (PI4 * rmax);   // the field beyond rmax contributes Q/(4π·rmax)
+    const sigOuter = (er - 1) * Q / (PI4 * er * b * b);
+    const sigInner = -(er - 1) * Q / (PI4 * er * a * a);
+    $('shOut').innerHTML =
+      `V(centre) closed form = ${closed.toFixed(5)}<br>` +
+      `V(centre) numerical (∫E dr from a) = ${numeric.toFixed(5)}<br>` +
+      `bound surface charge: σ_b(b) = ${sigOuter.toFixed(5)}, σ_b(a) = ${sigInner.toFixed(5)}<br>` +
+      `D is the same for all r &gt; a; E is reduced by εᵣ inside the dielectric`;
+  }
+
+  // ---------- Example 4.7: field inside a dielectric sphere ----------
+  function drawS7() {
+    const er = +$('s7e').value, E0 = +$('s7E').value;
+    plot($('s7'), {
+      xmin: 1, xmax: 10, ymin: 0, ymax: 1.1,
+      curves: [{ f: (e) => 3 / (e + 2), color: css('--ink') }],
+      markers: [{ x: er, y: 3 / (er + 2), color: css('--pos') }],
+      xl: 'εᵣ', yl: 'E_in / E₀'
+    });
+    const Ein = 3 * E0 / (er + 2);
+    $('s7Out').innerHTML =
+      `E_in = 3E₀/(εᵣ + 2) = ${Ein.toFixed(4)}<br>` +
+      `ratio to E₀ = ${(3 / (er + 2)).toFixed(4)} &nbsp; (1 for εᵣ = 1, and → 0 as εᵣ → ∞)`;
+  }
+
+  // ---------- Example 4.8: point charge above a dielectric (image charge) ----------
+  function drawImg() {
+    const chi = +$('xc').value, d = +$('xd').value, q = +$('xq').value;
+    const { w, h, ctx } = fit($('img'));
+    const L = 2;
+    const s = w / (2 * L);
+    const X = (x) => w / 2 + x * s, Y = (z) => h / 2 - z * s;
+    const ink = css('--ink'), pos = css('--pos'), neg = css('--neg'), muted = css('--muted');
+    ctx.clearRect(0, 0, w, h);
+    // dielectric (z < 0)
+    ctx.fillStyle = 'rgba(45,95,139,0.14)';
+    ctx.fillRect(0, Y(0), w, h - Y(0));
+    ctx.strokeStyle = ink; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, Y(0)); ctx.lineTo(w, Y(0)); ctx.stroke();
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace'; ctx.textAlign = 'left';
+    ctx.fillText('dielectric χₑ', 10, Y(-1.5));
+    ctx.fillText('vacuum', 10, Y(1.5));
+
+    const qb = -chi / (chi + 2) * q;
+    // real charge (above) and image (below, dashed outline)
+    ctx.beginPath(); ctx.arc(X(0), Y(d), 12, 0, Math.PI * 2);
+    ctx.fillStyle = q >= 0 ? pos : neg; ctx.fill();
+    ctx.beginPath(); ctx.arc(X(0), Y(-d), 12, 0, Math.PI * 2);
+    ctx.setLineDash([4, 3]); ctx.strokeStyle = qb >= 0 ? pos : neg; ctx.lineWidth = 2; ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = muted; ctx.fillText('image q_b', X(0) + 18, Y(-d) + 4);
+
+    const F = (1 / PI4) * q * qb / (4 * d * d);
+    const dir = F < 0 ? 'attractive (toward the dielectric)' : F > 0 ? 'repulsive' : 'zero';
+    $('imgOut').innerHTML =
+      `image charge q_b = −χₑ/(χₑ+2) · q = ${qb.toFixed(4)}<br>` +
+      `force on q: F_z = q·q_b/(4π(2d)²) = ${F.toFixed(5)}<br>` +
+      `The force is ${dir}.`;
+  }
+
+  // ---------- Example 4.9: energies W₁ and W₂ ----------
+  function drawEnergy() {
+    const er = +$('ew').value, rho = +$('erho').value, R = +$('eR').value;
+    const pre = (2 * Math.PI / 9) * rho * rho * Math.pow(R, 5);
+    const W1 = pre * (1 / (5 * er * er) + 1);
+    const W2 = pre * (1 / (5 * er) + 1);
+    $('enOut').innerHTML =
+      `W₁ (electrostatic, molecules fixed) = ${W1.toFixed(5)}<br>` +
+      `W₂ (total, molecules respond) = ${W2.toFixed(5)}<br>` +
+      `W₁ &lt; W₂ for εᵣ &gt; 1: the difference, ${(W2 - W1).toFixed(5)}, is the work of stretching the molecules`;
+  }
+
+  // ---------- Wiring ----------
+  function updateAll() {
+    drawShell();
+    drawS7();
+    drawImg();
+    drawEnergy();
+  }
+  ['mQ', 'ma', 'mb', 'me'].forEach((id) => $(id).addEventListener('input', drawShell));
+  ['s7e', 's7E'].forEach((id) => $(id).addEventListener('input', drawS7));
+  ['xc', 'xd', 'xq'].forEach((id) => $(id).addEventListener('input', drawImg));
+  ['ew', 'erho', 'eR'].forEach((id) => $(id).addEventListener('input', drawEnergy));
+  window.addEventListener('resize', updateAll);
+
+  // Quiz
+  document.querySelectorAll('.quiz .q').forEach((q) => {
+    q.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const ok = b.dataset.ok === '1';
+        q.querySelectorAll('button').forEach((x) => {
+          x.disabled = true;
+          if (x.dataset.ok === '1') x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        q.querySelector('.fb').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.dataset.why;
+      });
+    });
+  });
+
+  updateAll();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">MG4DSCPHY201 · Electromagnetic Theory · 4 credits · 60 hours<br>This page is maintained by: <strong>Dr. Noble P. Abraham</strong>, Mar Thoma College, Tiruvalla</div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

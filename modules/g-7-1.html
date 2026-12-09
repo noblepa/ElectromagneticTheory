@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electromotive Force · Electromagnetic Theory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/units.css">
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"}};</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Electromagnetic Theory</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">Syllabus</a><a href="../modules/module-1.html">Module 1</a><a href="../modules/module-2.html">Module 2</a><a href="../modules/module-3.html">Module 3</a><a href="../modules/module-4.html" aria-current="page">Module 4</a><a href="../resources.html">Resources</a></nav>
+  </div>
+</header>
+<main id="main"><noscript><p class="fig-note">The interactive explorers on this page need JavaScript. The text and figures are still available.</p></noscript>
+
+<div class="unit">
+  <p class="crumbs"><a href="module-4.html">Module 4 · Maxwell’s Equations</a> › Electromotive Force</p>
+  <h1>Electromotive Force</h1>
+  <p class="lede">A current needs a push, and that push is measured by the line integral of the driving force around a loop. Motion through a magnetic field is one way to supply it, and the flux rule gives the answer in one line.</p>
+  <div class="meta"><span>Unit 4.1</span><span>Griffiths §7.1</span><span><a href="../about.html#co6">CO 6</a></span></div>
+  
+  <div class="goals"><h2>Syllabus coverage</h2><p><strong>Unit 4.1 Electromagnetic induction.</strong> Ohm’s law, electromotive force, motional emf. Electromagnetic induction, Faraday’s law, induced electric field.</p>
+    <h2>By the end of this lesson you should be able to</h2><ul><li>State Ohm’s law, find the resistance of a uniform conductor and write the Joule heating.</li><li>Define the emf as a line integral of the force per unit charge.</li><li>Find the motional emf of a moving conductor and state the flux rule.</li></ul></div>
+  
+
+<section id="ohm">
+  <h2>7.1.1 Ohm’s law</h2>
+  <p>For most substances the current density is proportional to the force per unit charge, <span>\(\vec{J} = \sigma\vec{f}\)</span>, where σ is the conductivity. Inside a conductor with no magnetic contribution, <span>\(\vec{f} = \vec{E}\)</span>, giving Ohm’s law, <span>\(\vec{J} = \sigma\vec{E}\)</span>. Metals have enormous conductivity and insulators very small, and the resistivity is its reciprocal, <span>\(\rho = 1/\sigma\)</span>.</p>
+  <p>Ohm’s law is not a fundamental law but a rule of thumb that holds well for many materials. A constant field produces a constant current, which seems to clash with Newton’s second law, since the charges accelerate. The resolution is that collisions reset the motion over a short mean free path, so the drift velocity is steady. A simple collision model reproduces the structure of the result, although it is not an accurate formula for σ.</p>
+
+  <div class="example">
+    <p class="tag">Example 7.1</p>
+    <p class="question">A cylindrical resistor of cross-section A and length L, made of material with conductivity σ, has a potential difference V across its ends. What current flows?</p>
+    <p>The field inside is uniform, so the current density is uniform, and <span>\(I = JA = \sigma EA = (\sigma A/L)V\)</span>. Writing <span>\(V = IR\)</span> identifies the resistance <span>\(R = L/\sigma A\)</span>. The power dissipated is <span>\(P = VI = I^2R\)</span>, the Joule heating law. The explorer below lets you change the geometry and see the current and power.</p>
+
+    <div class="panel">
+      <canvas id="res" class="fig" aria-label="Resistor bar with uniform field lines"></canvas>
+      <div class="legend"><span class="ink">uniform E inside the resistor</span></div>
+      <div class="row"><label for="rs">conductivity σ</label><input type="range" id="rs" min="0.2" max="5" step="0.1" value="1"><output id="rsv" for="rs"></output></div>
+      <div class="row"><label for="ra">area A</label><input type="range" id="ra" min="0.2" max="3" step="0.05" value="1"><output id="rav" for="ra"></output></div>
+      <div class="row"><label for="rl">length L</label><input type="range" id="rl" min="0.5" max="4" step="0.05" value="2"><output id="rlv" for="rl"></output></div>
+      <div class="row"><label for="rV">voltage V</label><input type="range" id="rV" min="0.5" max="10" step="0.1" value="4"><output id="rVv" for="rV"></output></div>
+      <div id="resOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <p class="hint">Units are arbitrary but consistent: current, resistance and power follow directly from σ, A, L and V. Doubling the length halves the current for the same voltage.</p>
+  </div>
+</section>
+
+<section id="emf">
+  <h2>7.1.2 Electromotive force</h2>
+  <p>In a circuit the force per unit charge has two parts: the source force <span>\(\vec{f}_S\)</span>, confined to the battery, and the electrostatic force <span>\(\vec{E}\)</span> that spreads the influence of the source around the loop. The electromotive force, or emf, is the line integral of the total force around the loop:</p>
+  <p>\[ \mathcal{E} = \oint\vec{f}\cdot d\vec{l} = \oint\vec{f}_S\cdot d\vec{l} \]</p>
+  <p>The second form holds because the electrostatic part integrates to zero around any loop. The name is old and misleading. It is an integral of a force per unit charge, not a force, but emf is too well established to change. For an ideal battery the potential difference between its terminals equals the emf, so a 6 V battery holds one terminal six volts above the other.</p>
+  <p>Why is the current the same around the whole loop? Any imbalance piles up charge, and the resulting electrostatic field pushes against the imbalance until the currents match. The process is fast enough that the current can be treated as uniform even at radio frequencies.</p>
+</section>
+
+<section id="motional">
+  <figure class="sfig"><svg viewBox="0 0 640 215" role="img" aria-label="A battery loop: the source force f_s pumps charge up inside the battery against E; the electrostatic field E drives it round the rest of the circuit, so ∮E·dl = 0 and the emf comes from ∮f_s·dl."><defs><marker id="ai111" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,3L0,6z" fill="currentColor"/></marker><marker id="aa111" viewBox="0 0 8 6" refX="7" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0,0L8,3L0,6z" style="fill:var(--accent)"/></marker></defs><rect x="120" y="45" width="410" height="120" fill="none" style="stroke:currentColor" stroke-width="2.4"/><rect x="95" y="80" width="50" height="50" style="fill:var(--accent-soft);stroke:currentColor" stroke-width="1.8"/><line x1="110" y1="122" x2="110" y2="88" style="stroke:var(--accent)" stroke-width="2.2" marker-end="url(#aa111)"/><line x1="130" y1="88" x2="130" y2="122" style="stroke:#c2410c" stroke-width="2.2" marker-end="url(#aa111)"/><text x="110" y="146" text-anchor="middle" font-size="13" fill="currentColor">f</text><text x="130" y="146" text-anchor="middle" font-size="13" fill="currentColor">E</text><rect x="522" y="85" width="16" height="40" style="fill:var(--wash);stroke:currentColor" stroke-width="1.6"/><text x="560" y="110" text-anchor="start" font-size="14" fill="currentColor">R</text><path d="M250.0,45.0 L241.0,48.2 L241.0,41.8z" style="fill:currentColor"/><path d="M400.0,45.0 L391.0,48.2 L391.0,41.8z" style="fill:currentColor"/><path d="M530.0,60.0 L526.8,51.0 L533.2,51.0z" style="fill:currentColor"/><path d="M400.0,165.0 L409.0,161.8 L409.0,168.2z" style="fill:currentColor"/><path d="M250.0,165.0 L259.0,161.8 L259.0,168.2z" style="fill:currentColor"/><text x="320" y="200" text-anchor="middle" font-size="12" fill="currentColor">f (blue): source force, only inside the battery.  E (orange): everywhere, and opposite to f inside it.</text></svg><figcaption>A battery loop: the source force f_s pumps charge up inside the battery against E; the electrostatic field E drives it round the rest of the circuit, so ∮E·dl = 0 and the emf comes from ∮f_s·dl.</figcaption></figure>
+<h2>7.1.3 Motional emf and the flux rule</h2>
+  <p>A generator produces emf by moving wire through a magnetic field. Take a rectangular loop with one side of length h sliding along rails at speed v in a uniform field B. Each charge on the moving segment feels the magnetic force <span>\(q\vec{v}\times\vec{B}\)</span>, whose vertical component drives the current, so the emf is</p>
+  <p>\[ \mathcal{E} = vBh \]</p>
+  <p>The magnetic force does no work, so the energy comes from whoever pulls the loop. The pulling force per unit charge balances the magnetic drag, and the power it supplies equals <span>\(I^2R = \mathcal{E}^2/R\)</span>.</p>
+  <p>The same emf follows from a much shorter rule. With flux <span>\(\Phi = \int\vec{B}\cdot d\vec{a}\)</span> through the loop, a loop of width x in the field has <span>\(\Phi = Bhx\)</span>. As the rod moves, x decreases, and</p>
+  <p>\[ \mathcal{E} = -\frac{d\Phi}{dt} \]</p>
+  <p>This is the flux rule. It holds for loops of any shape, moving in any way through nonuniform fields, and it can be derived directly from the Lorentz force. The explorer below moves the rod and checks the two calculations against each other.</p>
+
+  <div class="panel">
+    <canvas id="mot" class="fig" aria-label="Rectangular loop with a sliding rod in a magnetic field"></canvas>
+    <div class="legend"><span class="ink">B points into the page (×)</span><span class="pos">moving rod</span></div>
+    <div class="row"><label for="mB">field B</label><input type="range" id="mB" min="0.2" max="2" step="0.05" value="1"><output id="mBv" for="mB"></output></div>
+    <div class="row"><label for="mh">width h</label><input type="range" id="mh" min="0.3" max="2" step="0.05" value="1"><output id="mhv" for="mh"></output></div>
+    <div class="row"><label for="mv">speed v</label><input type="range" id="mv" min="0.1" max="1.5" step="0.05" value="0.6"><output id="mvv" for="mv"></output></div>
+    <div class="row"><label for="mR">resistance R</label><input type="range" id="mR" min="0.5" max="5" step="0.1" value="2"><output id="mRv" for="mR"></output></div>
+    <div class="btns">
+      <button class="btn" id="mPlay">play</button>
+      <button class="btn" id="mReset">reset</button>
+    </div>
+    <div id="motOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <p class="hint">Units are arbitrary. The readout shows the emf vBh, the flux Φ = Bhx, and the numerical derivative −dΦ/dt. The last two agree, which is the flux rule. The power for the pulling force equals the Joule heating I²R.</p>
+
+  <div class="example">
+    <p class="tag">Example 7.4</p>
+    <p class="question">A metal disk of radius a spins at angular velocity ω in a uniform field B pointing up along the axis. A resistor connects the axle to a sliding contact on the rim. What current flows?</p>
+    <p>Each point at distance s from the axis moves at speed ωs, so the magnetic force per unit charge is <span>\(\omega sB\,\hat{s}\)</span>, radially outward. Integrating from the axle to the rim gives</p>
+    <p>\[ \mathcal{E} = \int_0^a \omega sB\,ds = \frac{\omega Ba^2}{2}, \qquad I = \frac{\omega Ba^2}{2R} \]</p>
+    <p>The flux rule cannot be applied directly here, because the current spreads over the whole disk rather than following a single path.</p>
+
+    <div class="panel">
+      <canvas id="disk" class="fig" style="height:220px" aria-label="Spinning disk with a radial spoke"></canvas>
+      <div class="legend"><span class="ink">radial spoke rotating at ω</span></div>
+      <div class="row"><label for="dw">angular velocity ω</label><input type="range" id="dw" min="0.2" max="4" step="0.1" value="1.5"><output id="dwv" for="dw"></output></div>
+      <div class="row"><label for="dB">field B</label><input type="range" id="dB" min="0.2" max="2" step="0.05" value="1"><output id="dBv" for="dB"></output></div>
+      <div class="row"><label for="da">radius a</label><input type="range" id="da" min="0.5" max="2" step="0.05" value="1"><output id="dav" for="da"></output></div>
+      <div class="row"><label for="dR">resistance R</label><input type="range" id="dR" min="0.5" max="5" step="0.1" value="2"><output id="dRv" for="dR"></output></div>
+      <div id="diskOut" class="readout" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </div>
+</section>
+
+<section id="check">
+  <h2>Check yourself</h2>
+  <div class="quiz">
+    <div class="q" data-why="The flux rule states that the emf around a loop equals minus the rate of change of magnetic flux through it, which is what the sliding-rod calculation reproduces.">
+      <p class="stem">For a single loop of wire, the motional emf is</p>
+      <button data-ok="0">zero whenever the loop is not carrying current.</button>
+      <button data-ok="1">𝓔 = −dΦ/dt, the negative rate of change of flux through the loop.</button>
+      <button data-ok="0">B times the flux through the loop.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="The magnetic force is perpendicular to each charge's motion and never does work; the pulling agent supplies the energy, which the resistor turns into heat.">
+      <p class="stem">When a rod slides along rails in a magnetic field and drives a current through a resistor, where does the energy dissipated in the resistor come from?</p>
+      <button data-ok="0">The magnetic force, which does work on the charges.</button>
+      <button data-ok="1">The person pulling the rod, since magnetic forces do no work.</button>
+      <button data-ok="0">The stored magnetic energy of the field, which runs out.</button>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-why="For a uniform cylinder, uniform E gives uniform J, so I = σAV/L, and the resistance is L/σA.">
+      <p class="stem">The resistance of a uniform cylinder with length L, cross-section A and conductivity σ is</p>
+      <button data-ok="0">σA/L.</button>
+      <button data-ok="1">L/σA.</button>
+      <button data-ok="0">σL/A.</button>
+      <p class="fb"></p>
+    </div>
+  </div>
+</section>
+
+<section id="takeaways">
+  <h2>Keep in mind</h2>
+  <ul class="takeaways">
+    <li>Ohm’s law J = σE, with resistance R = L/σA for a uniform cylinder and Joule heating P = I²R.</li>
+    <li>The emf is the line integral of the total force per unit charge around a loop. For a battery it equals the terminal voltage.</li>
+    <li>Moving a conductor through a magnetic field produces motional emf vBh, and the magnetic force does no work.</li>
+    <li>The flux rule 𝓔 = −dΦ/dt holds for loops of any shape moving through nonuniform fields, provided the current follows a single closed path.</li>
+  </ul>
+</section>
+
+
+  <section id="practice" class="practice">
+    <h2>Exam practice</h2>
+    <p>Questions in the style of the end semester paper: 3 marks for short answers, 5 marks for short essays. Try each before opening the answer.</p>
+    <div class="q"><p class="mark">3 marks</p><p>State Ohm’s law and find the resistance of a cylinder of length \(L\), cross-section \(A\) and conductivity \(\sigma\).</p><details><summary>Show answer</summary><p>\(\vec J=\sigma\vec E\). For a uniform cylinder with potential difference \(V\) across its ends, \(E=V/L\) and \(I=JA=\sigma AV/L\), so \(R=V/I=L/\sigma A\). The Joule heating power is \(P=VI=I^2R\).</p></details></div><div class="q"><p class="mark">3 marks</p><p>Define the electromotive force. Why does the electrostatic field not contribute to the emf around a loop?</p><details><summary>Show answer</summary><p>\(\mathcal E=\oint\vec f\cdot d\vec l\), the line integral of the total force per unit charge around the loop. Since \(\vec f=\vec f_S+\vec E\) and \(\oint\vec E\cdot d\vec l=0\) for an electrostatic field, \(\mathcal E=\oint\vec f_S\cdot d\vec l\), which comes only from the source (battery, generator). For an ideal battery the emf equals the terminal voltage.</p></details></div><div class="q"><p class="mark">5 marks</p><p>A rod of length \(h\) slides at speed \(v\) along rails joined by a resistor \(R\), in a uniform field \(B\) perpendicular to the plane of the circuit. Find the emf and the current, show that the flux rule gives the same emf, and say where the dissipated energy comes from.</p><details><summary>Show answer</summary><p>The magnetic force on a charge in the rod is \(qvB\) along the rod, so \(\mathcal E=vBh\) and \(I=vBh/R\).</p><p>The flux through the circuit is \(\Phi=Bhx\), where \(x\) is the length of the circuit. With \(dx/dt=-v\) (the circuit shrinks as the rod moves toward the resistor), \(-d\Phi/dt=Bhv\), the same result. The flux rule \(\mathcal E=-d\Phi/dt\) holds for a single closed current path.</p><p>The magnetic force does no work. The current in the rod feels a drag force \(IhB\), and the person pulling the rod must supply \(P=IhB\,v=I^2R\), which equals the Joule heating in the resistor.</p></details></div>
+  </section>
+  <footer class="source">Adapted from Griffiths, <em>Introduction to Electrodynamics</em> (4th ed.), §7.1, and the chapter notes at <a href="https://peppyhare.github.io/r/notes/griffiths/ch7-1/">peppyhare.github.io</a>.</footer>
+  <nav class="pager" aria-label="Lesson navigation"><a href="module-4.html">Module 4 overview</a><a href="g-7-2.html">Next: Electromagnetic Induction</a></nav>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+  function fit(c) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = c.clientWidth, h = c.clientHeight;
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    const ctx = c.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h, ctx };
+  }
+
+  function arrow(ctx, x1, y1, x2, y2, color, lw) {
+    ctx.save();
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    const hl = 6 + lw;
+    ctx.beginPath(); ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(a - 0.4), y2 - hl * Math.sin(a - 0.4));
+    ctx.lineTo(x2 - hl * Math.cos(a + 0.4), y2 - hl * Math.sin(a + 0.4));
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  [['rs', 'rsv'], ['ra', 'rav'], ['rl', 'rlv'], ['rV', 'rVv'], ['mB', 'mBv'], ['mh', 'mhv'], ['mv', 'mvv'], ['mR', 'mRv'],
+   ['dw', 'dwv'], ['dB', 'dBv'], ['da', 'dav'], ['dR', 'dRv']].forEach(([id, out]) => {
+    const f = () => { $(out).textContent = $(id).value; };
+    $(id).addEventListener('input', f);
+    f();
+  });
+
+  // ---------- Example 7.1: resistor ----------
+  function drawRes() {
+    const sig = +$('rs').value, A = +$('ra').value, L = +$('rl').value, V = +$('rV').value;
+    const { w, h, ctx } = fit($('res'));
+    const ink = css('--ink'), pos = css('--pos'), neg = css('--neg'), card = css('--card');
+    ctx.clearRect(0, 0, w, h);
+    // resistor drawn as a bar; its drawn length scales with L, its height with √A
+    const px = 60, sc = (w - 2 * px) / 4.5;
+    const barL = L * sc, barH = Math.max(14, Math.sqrt(A) * 46);
+    const x0 = (w - barL) / 2, y0 = h / 2 - barH / 2;
+    ctx.fillStyle = card; ctx.strokeStyle = ink; ctx.lineWidth = 2;
+    ctx.fillRect(x0, y0, barL, barH); ctx.strokeRect(x0, y0, barL, barH);
+    // uniform field arrows
+    for (let i = 1; i < 6; i++) {
+      const x = x0 + barL * i / 6;
+      arrow(ctx, x - 10, h / 2, x + 14, h / 2, ink, 1.5);
+    }
+    // electrodes
+    ctx.fillStyle = pos; ctx.fillRect(x0 - 8, y0 - 6, 8, barH + 12);
+    ctx.fillStyle = neg; ctx.fillRect(x0 + barL, y0 - 6, 8, barH + 12);
+    ctx.fillStyle = ink; ctx.font = '13px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+    ctx.fillText('+V', x0 - 14, y0 - 12);
+    ctx.fillText('0', x0 + barL + 14, y0 - 12);
+
+    const R = L / (sig * A);
+    const I = V / R;
+    const P = V * I;
+    const J = sig * V / L;
+    $('resOut').innerHTML =
+      `E = V/L = ${(V / L).toFixed(4)} (uniform)<br>` +
+      `J = σE = ${J.toFixed(4)}<br>` +
+      `I = σAV/L = ${I.toFixed(4)}<br>` +
+      `R = L/σA = ${R.toFixed(4)}<br>` +
+      `P = VI = I²R = ${P.toFixed(4)}`;
+  }
+
+  // ---------- Motional emf: sliding rod and flux rule ----------
+  let mx = null, mAnim = null, mRunning = false;
+  const X0 = 2.2;                 // initial loop width (rail separation) in world units
+
+  function mState() { if (mx === null) mx = X0; return mx; }
+
+  function drawMot() {
+    const B = +$('mB').value, h = +$('mh').value, v = +$('mv').value, R = +$('mR').value;
+    const x = mState();
+    const { w, h: H, ctx } = fit($('mot'));
+    const ink = css('--ink'), pos = css('--pos'), muted = css('--muted');
+    ctx.clearRect(0, 0, w, H);
+    // world: width in x from 0 to 3, height h drawn to scale
+    const sc = (w - 80) / 3.2;
+    const ox = 40, oy = H / 2 + (h * sc) / 2;
+    const Xp = (xx) => ox + xx * sc;
+    const Yp = (yy) => oy - yy * sc;
+    // field region shading (B into the page)
+    ctx.fillStyle = 'rgba(184,67,42,0.06)';
+    ctx.fillRect(ox, oy - h * sc - 10, 3 * sc, h * sc + 20);
+    ctx.fillStyle = muted; ctx.font = '12px "IBM Plex Mono", monospace';
+    for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) ctx.fillText('×', ox + (i + 0.5) * sc / 2 + 2, oy - (j + 0.5) * h * sc / 3);
+    // loop: rails at y = 0 and y = h, rod at x
+    ctx.strokeStyle = ink; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(Xp(0), Yp(0)); ctx.lineTo(Xp(x), Yp(0));                    // bottom rail
+    ctx.moveTo(Xp(0), Yp(h)); ctx.lineTo(Xp(x), Yp(h));                    // top rail
+    ctx.moveTo(Xp(0), Yp(0)); ctx.lineTo(Xp(0), Yp(h));                    // left end (resistor side)
+    ctx.stroke();
+    // rod
+    ctx.strokeStyle = pos; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(Xp(x), Yp(0)); ctx.lineTo(Xp(x), Yp(h)); ctx.stroke();
+    // velocity arrow for the rod
+    arrow(ctx, Xp(x) + 6, Yp(h / 2), Xp(x) + 6 + 40 * v, Yp(h / 2), pos, 1.5);
+    ctx.fillStyle = ink; ctx.font = '13px "IBM Plex Mono", monospace';
+    ctx.fillText('R', Xp(0) - 22, Yp(h / 2) + 4);
+
+    const emf = v * B * h;
+    const flux = B * h * x;
+    // numerical −dΦ/dt by a finite difference along the motion x(t) = x − v·dt
+    const dt = 1e-4;
+    const fluxLater = B * h * (x - v * dt);
+    const dPhidt = (fluxLater - flux) / dt;
+    const emfFlux = -dPhidt;
+    const I = emf / R, P = emf * emf / R;
+    $('motOut').innerHTML =
+      `loop width x = ${x.toFixed(3)}, flux Φ = Bhx = ${flux.toFixed(4)}<br>` +
+      `emf from motion vBh = ${emf.toFixed(4)}<br>` +
+      `emf from flux rule −dΦ/dt = ${emfFlux.toFixed(4)}<br>` +
+      `current I = 𝓔/R = ${I.toFixed(4)}, power I²R = ${P.toFixed(4)} (supplied by the puller)`;
+  }
+
+  function mTick() {
+    if (!mRunning) return;
+    const v = +$('mv').value;
+    mx = mState() - v * 0.016;
+    if (mx <= 0.2) { mx = 0.2; mRunning = false; $('mPlay').textContent = 'play'; }
+    drawMot();
+    mAnim = requestAnimationFrame(mTick);
+  }
+  $('mPlay').addEventListener('click', () => {
+    mRunning = !mRunning;
+    $('mPlay').textContent = mRunning ? 'pause' : 'play';
+    if (mRunning) { if (mAnim) cancelAnimationFrame(mAnim); mAnim = requestAnimationFrame(mTick); }
+  });
+  $('mReset').addEventListener('click', () => {
+    mRunning = false; $('mPlay').textContent = 'play';
+    mx = X0; drawMot();
+  });
+  ['mB', 'mh', 'mv', 'mR'].forEach((id) => $(id).addEventListener('input', drawMot));
+
+  // ---------- Example 7.4: Faraday disk ----------
+  let diskAng = 0, diskAnim = null;
+  function drawDisk() {
+    const om = +$('dw').value, B = +$('dB').value, a = +$('da').value, R = +$('dR').value;
+    const { w, h, ctx } = fit($('disk'));
+    const ink = css('--ink'), pos = css('--pos'), card = css('--card'), muted = css('--muted');
+    ctx.clearRect(0, 0, w, h);
+    const cx = w / 2, cy = h / 2, rp = Math.min(w, h) * 0.38 * (a / 2);
+    ctx.beginPath(); ctx.arc(cx, cy, rp, 0, Math.PI * 2);
+    ctx.fillStyle = card; ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke();
+    // spoke
+    ctx.strokeStyle = pos; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + rp * Math.cos(diskAng), cy - rp * Math.sin(diskAng)); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fillStyle = ink; ctx.fill();
+    ctx.fillStyle = muted; ctx.font = '13px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+    ctx.fillText('B out of the page (points up)', cx, h - 8);
+
+    const emf = om * B * a * a / 2;
+    const I = emf / R;
+    const vRim = om * a;
+    $('diskOut').innerHTML =
+      `speed at the rim v = ωa = ${vRim.toFixed(4)}<br>` +
+      `emf 𝓔 = ∫₀ᵃ ωBs ds = ωBa²/2 = ${emf.toFixed(4)}<br>` +
+      `current I = ωBa²/2R = ${I.toFixed(4)}`;
+  }
+
+  function diskTick() {
+    const om = +$('dw').value;
+    diskAng = (diskAng + om * 0.03) % (2 * Math.PI);
+    drawDisk();
+    diskAnim = requestAnimationFrame(diskTick);
+  }
+  $('dw').addEventListener('input', drawDisk);
+  ['dB', 'da', 'dR'].forEach((id) => $(id).addEventListener('input', drawDisk));
+
+  // ---------- Wiring ----------
+  function updateAll() { drawRes(); drawMot(); drawDisk(); }
+  ['rs', 'ra', 'rl', 'rV'].forEach((id) => $(id).addEventListener('input', drawRes));
+  window.addEventListener('resize', updateAll);
+
+  // Quiz
+  document.querySelectorAll('.quiz .q').forEach((q) => {
+    q.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (q.dataset.done) return;
+        q.dataset.done = '1';
+        const ok = b.dataset.ok === '1';
+        q.querySelectorAll('button').forEach((x) => {
+          x.disabled = true;
+          if (x.dataset.ok === '1') x.classList.add('right');
+          else if (x === b) x.classList.add('wrong');
+        });
+        q.querySelector('.fb').textContent = (ok ? 'Correct. ' : 'Not quite. ') + q.dataset.why;
+      });
+    });
+  });
+
+  updateAll();
+  diskAnim = requestAnimationFrame(diskTick);
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">MG4DSCPHY201 · Electromagnetic Theory · 4 credits · 60 hours<br>This page is maintained by: <strong>Dr. Noble P. Abraham</strong>, Mar Thoma College, Tiruvalla</div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
